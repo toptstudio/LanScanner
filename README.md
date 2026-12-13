@@ -2,7 +2,8 @@
 
 **See every device on your Wi-Fi — instantly, from your browser.**
 
-No installs. No servers. No tracking. Just open the page and scan.
+No installs. No servers. No tracking.
+Just open the page and scan.
 
 [**Try it live**](https://toptstudio.github.io/LanScanner/)
 
@@ -84,7 +85,7 @@ Download `index.html`, double-click it, and scan. It runs entirely offline.
 
 ## How it works (the 30-second version)
 
-1. **Detect** — WebRTC reveals your local IPv4 address (no permissions needed)
+1. **Detect** — WebRTC reveals your local IPv4 address
 2. **Derive** — Extracts your `/24` subnet automatically (e.g. `192.168.1.x`)
 3. **Probe** — Fires concurrent `fetch` requests at each host with a configurable timeout
 4. **Classify** — Fast reset = device online; HTTP response = service alive; timeout = offline
@@ -134,8 +135,9 @@ Close the tab and nothing persists. Your network stays your business.
 
 ## Tech stack
 
-    HTML5 • CSS3 (custom properties, Grid, Flexbox) • Vanilla JavaScript (ES2020)
-
+- ✅ HTML5
+- ✅ CSS3
+- ✅ Vanilla JavaScript
 - ✅ Zero dependencies
 - ✅ Zero build tools
 - ✅ Zero `node_modules`
