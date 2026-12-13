@@ -1,4 +1,4 @@
-# 📡 LanScanner
+# LanScanner
 
 **See every device on your Wi-Fi — instantly, from your browser.**
 
@@ -18,7 +18,7 @@ If you've ever wondered *"who's on my Wi-Fi?"* or *"why won't my printer show up
 
 ---
 
-## ✨ What makes it smart
+## What makes it smart
 
 Most scanners are either heavy desktop apps, sketchy "free" utilities that phone home, or CLI tools that expect you to know what `nmap -sn` means.
 
@@ -33,7 +33,7 @@ Most scanners are either heavy desktop apps, sketchy "free" utilities that phone
 
 ---
 
-## 🔍 Features at a glance
+## Features at a glance
 
 | Feature | What it means for you |
 |---|---|
@@ -50,18 +50,18 @@ Most scanners are either heavy desktop apps, sketchy "free" utilities that phone
 
 ---
 
-## 🎯 What you can use it for
+## What you can use it for
 
-- 🔎 **Find devices on your Wi-Fi** — phones, tablets, smart TVs, printers, cameras
-- 🛠 **Troubleshoot a device** — is that printer actually reachable right now?
-- 🏠 **Audit your home network** — spot unexpected devices and unknown IPs
-- 📶 **Check your router's DHCP leases** — see what got which IP
-- 🧪 **Test connectivity** before buying a new smart home gadget
-- 📚 **Learn network basics** — clean, readable, dependency-free code
+- **Find devices on your Wi-Fi** — phones, tablets, smart TVs, printers, cameras
+- **Troubleshoot a device** — is that printer actually reachable right now?
+- **Audit your home network** — spot unexpected devices and unknown IPs
+- **Check your router's DHCP leases** — see what got which IP
+- **Test connectivity** before buying a new smart home gadget
+- **Learn network basics** — clean, readable, dependency-free code
 
 ---
 
-## 🚀 How to use it
+## How to use it
 
 ### Option 1 — Just open it (no setup)
 
@@ -69,9 +69,9 @@ Download `index.html`, double-click it, and scan. It runs entirely offline.
 
 ### Option 2 — Use the live version
 
-👉 **[toptstudio.github.io/LanScanner](https://toptstudio.github.io/LanScanner/)**
+**[Click Here](https://toptstudio.github.io/LanScanner/)**
 
-> 💡 **Best in Chrome or Edge** on the same Wi-Fi you want to scan. Firefox restricts LAN probes from HTTPS pages by default.
+> **Best in Chrome or Edge** on the same Wi-Fi you want to scan. Firefox restricts LAN probes from HTTPS pages by default.
 
 ### Option 3 — Host your own copy
 
@@ -82,7 +82,7 @@ Download `index.html`, double-click it, and scan. It runs entirely offline.
 
 ---
 
-## 🧠 How it works (the 30-second version)
+## How it works (the 30-second version)
 
 1. **Detect** — WebRTC reveals your local IPv4 address (no permissions needed)
 2. **Derive** — Extracts your `/24` subnet automatically (e.g. `192.168.1.x`)
@@ -94,7 +94,7 @@ No port-scan libraries. No server. No WebSockets. Just the browser's Fetch API d
 
 ---
 
-## ⚙️ Settings explained
+## Settings explained
 
 | Setting | What it does |
 |---|---|
@@ -107,7 +107,7 @@ No port-scan libraries. No server. No WebSockets. Just the browser's Fetch API d
 
 ---
 
-## 🔐 Privacy & security
+## Privacy & security
 
 LanScanner **never contacts any server** except the devices on your own local network that you explicitly ask it to scan.
 
@@ -122,7 +122,7 @@ Close the tab and nothing persists. Your network stays your business.
 
 ---
 
-## ⚠️ Honest limitations
+## Honest limitations
 
 - **Browser policy is the biggest variable.** Some browsers (especially Firefox) restrict `http://` LAN probes from HTTPS pages. **Chrome and Edge** handle it best.
 - **It's a discovery tool, not a vulnerability scanner.** It tells you which IPs respond — not what ports are open or what software is running.
@@ -132,21 +132,21 @@ Close the tab and nothing persists. Your network stays your business.
 
 ---
 
-## 🛠️ Tech stack
+## Tech stack
 
     HTML5 • CSS3 (custom properties, Grid, Flexbox) • Vanilla JavaScript (ES2020)
 
 - ✅ Zero dependencies
 - ✅ Zero build tools
 - ✅ Zero `node_modules`
-- ✅ ~30 KB single file
+- ✅ ~20 KB single file
 - ✅ No framework, no bundler, no transpiler
 
 Just clean, hand-written code.
 
 ---
 
-## 🎨 Design notes
+## Design notes
 
 - Hand-tuned **light and dark palettes** — both WCAG-friendly on every badge
 - Automatic theme switching via `prefers-color-scheme`
@@ -156,7 +156,7 @@ Just clean, hand-written code.
 
 ---
 
-## ❓ FAQ
+## FAQ
 
 **Is it free?**
 Yes. Free, open-source, MIT licensed.
@@ -181,13 +181,13 @@ Scanning **your own** network is fine. Scanning networks you don't own or have p
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Ideas, PRs, and issues are welcome! If you find a browser where LAN scanning works unexpectedly well (or poorly), please [open an issue](https://github.com/toptstudio/LanScanner/issues) with your browser, OS, and result.
 
 ---
 
-## 📄 License
+## License
 
 **MIT** — free to use, modify, and redistribute. A ⭐ is appreciated if this saved you time.
 
