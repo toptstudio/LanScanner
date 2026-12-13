@@ -4,7 +4,7 @@
 
 No installs. No servers. No tracking. Just open the page and scan.
 
-[**Try it live →**](https://toptstudio.github.io/LanScanner/)
+[**Try it live**](https://toptstudio.github.io/LanScanner/)
 
 ---
 
