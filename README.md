@@ -2,10 +2,10 @@
 
 **See every device on your Wi-Fi — instantly, from your browser.**
 
-No installs. No servers. No tracking.
+No install. No backend. No tracking.
 Just open the page and scan.
 
-[**GitHub Pages**](https://toptstudio.github.io/LanScanner/) · [**Cloudflare Workers**](https://lanscanner.toptstudio.workers.dev/)
+[**GitHub Pages**](https://toptstudio.github.io/LanScanner/) · [**Cloudflare Workers (after deployment)**](https://lanscanner.toptstudio.workers.dev/)
 
 ---
 
@@ -89,7 +89,7 @@ From the repository root, deploy with Wrangler:
 npx wrangler deploy
 ```
 
-The project uses `wrangler.jsonc` to publish its static files. The Worker URL is [lanscanner.toptstudio.workers.dev](https://lanscanner.toptstudio.workers.dev/).
+The project uses `wrangler.jsonc` to publish its static files. After deployment, the Worker URL will be [lanscanner.toptstudio.workers.dev](https://lanscanner.toptstudio.workers.dev/).
 
 ---
 
@@ -120,7 +120,7 @@ No port-scan libraries. No server. No WebSockets. Just the browser's Fetch API d
 
 ## Privacy & security
 
-LanScanner **never contacts any server** except the devices on your own local network that you explicitly ask it to scan.
+LanScanner runs its scanning logic in your browser. It sends probes only to the local IP addresses you choose to scan; it does not upload scan results to an application backend.
 
 - ❌ No analytics
 - ❌ No external CDNs
