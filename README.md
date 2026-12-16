@@ -5,8 +5,9 @@
 No install. No backend. No tracking.
 Just open the page and scan.
 
-[**GitHub Pages**](https://toptstudio.github.io/LanScanner/) ·
-[**Cloudflare**](https://lanscanner.toptstudio.workers.dev/)
+- [**GitHub Pages**](https://toptstudio.github.io/LanScanner/)
+
+- [**Cloudflare**](https://lanscanner.toptstudio.workers.dev/)
 
 ---
 
@@ -54,18 +55,18 @@ Most scanners are either heavy desktop apps, sketchy "free" utilities that phone
 
 ## What you can use it for
 
-- **Find devices on your Wi-Fi** — phones, tablets, smart TVs, printers, cameras
-- **Troubleshoot a device** — is that printer actually reachable right now?
-- **Audit your home network** — spot unexpected devices and unknown IPs
-- **Check your router's DHCP leases** — see what got which IP
+- **Find devices on your Wi-Fi** phones, tablets, smart TVs, printers, cameras
+- **Troubleshoot a device** is that printer actually reachable right now?
+- **Audit your home network** spot unexpected devices and unknown IPs
+- **Check your router's DHCP leases** see what got which IP
 - **Test connectivity** before buying a new smart home gadget
-- **Learn network basics** — clean, readable, dependency-free code
+- **Learn network basics** clean, readable, dependency-free code
 
 ---
 
 ## How to use it
 
-### Option 1 — Just open it (no setup)
+### Option 1 — Just open it
 
 Download `index.html`, double-click it, and scan. It runs entirely offline.
 
@@ -77,11 +78,11 @@ Download `index.html`, double-click it, and scan. It runs entirely offline.
 
 ## How it works (the 30-second version)
 
-1. **Detect** — WebRTC reveals your local IPv4 address
-2. **Derive** — Extracts your `/24` subnet automatically (e.g. `192.168.1.x`)
-3. **Probe** — Fires concurrent `fetch` requests at each host with a configurable timeout
-4. **Classify** — Fast reset = device online; HTTP response = service alive; timeout = offline
-5. **Render** — Sorts and displays every responding device with live status badges
+1. **Detect** WebRTC reveals your local IPv4 address
+2. **Derive** Extracts your subnet automatically
+3. **Probe** Fires concurrent requests at each host with a configurable timeout
+4. **Classify** Fast reset = device online; HTTP response = service alive; timeout = offline
+5. **Render** Sorts and displays every responding device with live status badges
 
 No port-scan libraries. No server. No WebSockets. Just the browser's Fetch API doing its job.
 
@@ -91,10 +92,10 @@ No port-scan libraries. No server. No WebSockets. Just the browser's Fetch API d
 
 | Setting | What it does |
 |---|---|
-| **First / Last Host** | Restrict the scan range (e.g. `1`–`100` to scan just the first 100 IPs) |
-| **Probe Timeout** | How long to wait for each host to respond (100–5000 ms) |
-| **Concurrent Probes** | How many hosts to probe at once (1–64) |
-| **Nearby Hosts Radius** | Prioritize hosts around your own IP (± N addresses) |
+| **First / Last Host** | Restrict the scan range |
+| **Probe Timeout** | How long to wait for each host to respond |
+| **Concurrent Probes** | How many hosts to probe at once |
+| **Nearby Hosts Radius** | Prioritize hosts around your own IP |
 
 **Recommended defaults** work great for most home networks. Only tweak if you know why.
 
