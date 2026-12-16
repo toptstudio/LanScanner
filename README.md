@@ -5,7 +5,7 @@
 No installs. No servers. No tracking.
 Just open the page and scan.
 
-[**Try it live**](https://toptstudio.github.io/LanScanner/)
+[**GitHub Pages**](https://toptstudio.github.io/LanScanner/) · [**Cloudflare Workers**](https://lanscanner.toptstudio.workers.dev/)
 
 ---
 
@@ -76,10 +76,20 @@ Download `index.html`, double-click it, and scan. It runs entirely offline.
 
 ### Option 3 — Host your own copy
 
-1. Fork or clone this repo
-2. Push `index.html` to the root of your own repo
-3. **Settings → Pages → Source: `main` / `/ (root)`**
-4. Live in ~60 seconds
+1. Fork or clone the full repository.
+2. Open **Settings → Pages**.
+3. Select **Deploy from a branch**, then choose `LanScanner` and `/ (root)`.
+4. Save and open the published Pages URL.
+
+### Option 4 — Cloudflare Workers
+
+From the repository root, deploy with Wrangler:
+
+```bash
+npx wrangler deploy
+```
+
+The project uses `wrangler.jsonc` to publish its static files. The Worker URL is [lanscanner.toptstudio.workers.dev](https://lanscanner.toptstudio.workers.dev/).
 
 ---
 

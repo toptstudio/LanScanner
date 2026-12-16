@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
 <title>LAN Device Explorer</title>
-<link rel="icon" type="image/svg+xml" href="/LanScanner/icon.svg">
-<link rel="apple-touch-icon" href="/LanScanner/icon-192.png">
-<link rel="manifest" href="/LanScanner/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <script>(function(){const d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light')})();</script>
 <style>
 *{box-sizing:border-box}
@@ -125,7 +125,7 @@ function buildGatewayCandidates(){const out=[];const seen=new Set();const add=(i
 function probeRouterHost(ip,timeoutMs){return new Promise((resolve)=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);const t0=performance.now();fetch(`http://${ip}/`,{mode:'no-cors',cache:'no-store',signal:controller.signal,redirect:'follow'}).then(()=>{clearTimeout(timer);resolve({ip,ok:true,ms:Math.round(performance.now()-t0)})}).catch((e)=>{clearTimeout(timer);resolve({ip,ok:false,ms:Math.round(performance.now()-t0),reason:e.name==='AbortError'?'timeout':'unreachable'})})})}
 let diagRunning=false;async function runBackgroundDiagnosis(){if(diagRunning)return;diagRunning=true;try{const candidates=buildGatewayCandidates();const results=await Promise.all(candidates.map(ip=>probeRouterHost(ip,1200)));netDiag.checks++;netDiag.lastCheck=new Date().toISOString();netDiag.probes=results.slice(-12);const hit=results.filter(r=>r.ok).sort((a,b)=>a.ms-b.ms)[0];if(hit){netDiag.gateway='http://'+hit.ip+'/';netDiag.reachable=true;log(`[diag] router main host reachable on :80 → ${netDiag.gateway} (${hit.ms} ms)`)}else{netDiag.reachable=false;log('[diag] no router main host answered on port 80')}}finally{diagRunning=false}}
 setTimeout(runBackgroundDiagnosis,1200);setInterval(runBackgroundDiagnosis,45000);window.addEventListener('online',()=>setTimeout(runBackgroundDiagnosis,800));
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('/LanScanner/sw.js').then(()=>{}).catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>{}).catch(()=>{})})}
 </script>
 </body>
 </html>

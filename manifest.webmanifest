@@ -1,28 +1,28 @@
 {
   "name": "LanScanner — LAN Device Explorer",
   "short_name": "LanScanner",
-  "description": "Free browser-based LAN network scanner. Find every device on your Wi-Fi — no install, no server, no tracking.",
-  "start_url": "/LanScanner/",
-  "scope": "/LanScanner/",
+  "description": "Free browser-based LAN network scanner. Find devices on your local network.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#2563eb",
   "theme_color": "#2563eb",
   "icons": [
     {
-      "src": "/LanScanner/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/LanScanner/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/LanScanner/icon-maskable-512.png",
+      "src": "./icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
