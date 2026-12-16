@@ -72,9 +72,9 @@ self.addEventListener('fetch', (event) => {
         return response;
       } catch {
         return (
-          await cache.match(request) ||
-          await cache.match(ROOT_URL) ||
-          await cache.match(INDEX_URL) ||
+          await cache.match(request, { ignoreSearch: true, ignoreVary: true }) ||
+          await cache.match(ROOT_URL, { ignoreVary: true }) ||
+          await cache.match(INDEX_URL, { ignoreVary: true }) ||
           new Response('This page is not available offline.', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
@@ -87,7 +87,7 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = await cache.match(request);
+    const cached = await cache.match(request, { ignoreSearch: true, ignoreVary: true });
     if (cached) return cached;
 
     try {
