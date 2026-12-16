@@ -74,25 +74,6 @@ Download `index.html`, double-click it, and scan. It runs entirely offline.
 
 > **Best in Chrome or Edge** on the same Wi-Fi you want to scan. Firefox restricts LAN probes from HTTPS pages by default.
 
-### Option 3 — Host your own copy
-
-1. Fork or clone the full repository.
-2. Open **Settings → Pages**.
-3. Select **Deploy from a branch**, then choose `LanScanner` and `/ (root)`.
-4. Save and open the published Pages URL.
-
-### Option 4 — Cloudflare Workers
-
-From the repository root, deploy with Wrangler:
-
-```bash
-npx wrangler deploy
-```
-
-The project uses `wrangler.jsonc` to publish its static files. After deployment, the Worker URL will be [lanscanner.toptstudio.workers.dev](https://lanscanner.toptstudio.workers.dev/).
-
----
-
 ## How it works (the 30-second version)
 
 1. **Detect** — WebRTC reveals your local IPv4 address
