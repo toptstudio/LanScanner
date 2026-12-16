@@ -1,22 +1,35 @@
 const CACHE_PREFIX = 'lanscanner_';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
+const CACHE_NAME = CACHE_PREFIX + 'v3';
 const APP_ROOT = new URL('./', self.registration.scope);
-const appURL = (path) => new URL(path, APP_ROOT).href;
-
+const ROOT_URL = APP_ROOT.href;
+const INDEX_URL = new URL('index.html', APP_ROOT).href;
 const APP_SHELL = [
-  appURL('./'),
-  appURL('index.html'),
-  appURL('manifest.webmanifest'),
-  appURL('icon.svg'),
-  appURL('icon-192.png'),
-  appURL('icon-512.png'),
-  appURL('icon-maskable-512.png')
+  new URL('manifest.webmanifest', APP_ROOT).href,
+  new URL('icon.svg', APP_ROOT).href,
+  new URL('icon-192.png', APP_ROOT).href,
+  new URL('icon-512.png', APP_ROOT).href,
+  new URL('icon-maskable-512.png', APP_ROOT).href
 ];
+
+async function cacheOptionalAsset(cache, url) {
+  try {
+    const response = await fetch(new Request(url, { cache: 'reload' }));
+    if (response.ok && response.type === 'basic') {
+      await cache.put(url, response);
+    }
+  } catch {}
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    const response = await fetch(new Request(INDEX_URL, { cache: 'reload' }));
+    if (!response.ok || response.type !== 'basic') {
+      throw new Error('The application shell could not be cached.');
+    }
+    await cache.put(INDEX_URL, response.clone());
+    await cache.put(ROOT_URL, response.clone());
+    await Promise.all(APP_SHELL.map((url) => cacheOptionalAsset(cache, url)));
     await self.skipWaiting();
   })());
 });
@@ -38,21 +51,30 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const requestURL = new URL(request.url);
-  if (requestURL.origin !== self.location.origin) return;
+  if (
+    requestURL.origin !== self.location.origin ||
+    !requestURL.href.startsWith(APP_ROOT.href)
+  ) return;
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
       try {
         const response = await fetch(request);
-        if (response && response.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          await cache.put(request, response.clone());
+        if (response.ok && response.type === 'basic') {
+          try {
+            await cache.put(request, response.clone());
+            if (requestURL.href === ROOT_URL) {
+              await cache.put(ROOT_URL, response.clone());
+            }
+          } catch {}
         }
         return response;
       } catch {
         return (
-          await caches.match(request) ||
-          await caches.match(appURL('index.html')) ||
+          await cache.match(request) ||
+          await cache.match(ROOT_URL) ||
+          await cache.match(INDEX_URL) ||
           new Response('This page is not available offline.', {
             status: 503,
             headers: { 'Content-Type': 'text/plain; charset=utf-8' }
@@ -64,14 +86,16 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith((async () => {
-    const cached = await caches.match(request);
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
     if (cached) return cached;
 
     try {
       const response = await fetch(request);
-      if (response && response.ok && response.type === 'basic') {
-        const cache = await caches.open(CACHE_NAME);
-        await cache.put(request, response.clone());
+      if (response.ok && response.type === 'basic') {
+        try {
+          await cache.put(request, response.clone());
+        } catch {}
       }
       return response;
     } catch {
