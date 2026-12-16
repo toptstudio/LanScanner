@@ -5,7 +5,8 @@
 No install. No backend. No tracking.
 Just open the page and scan.
 
-[**GitHub Pages**](https://toptstudio.github.io/LanScanner/) · [**Cloudflare Workers (after deployment)**](https://lanscanner.toptstudio.workers.dev/)
+[**GitHub Pages**](https://toptstudio.github.io/LanScanner/) ·
+[**Cloudflare**](https://lanscanner.toptstudio.workers.dev/)
 
 ---
 
