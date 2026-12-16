@@ -1,191 +1,63 @@
 # LanScanner
 
-**See every device on your Wi-Fi — instantly, from your browser.**
+A free browser-based LAN scanner for checking which devices respond on your Wi-Fi or local network.
 
-No install. No backend. No tracking.
-Just open the page and scan.
+**Open LanScanner:** [GitHub Pages](https://toptstudio.github.io/LanScanner/) · [Cloudflare](https://lanscanner.toptstudio.workers.dev/)
 
-- [**GitHub Pages**](https://toptstudio.github.io/LanScanner/)
+## What it does
 
-- [**Cloudflare**](https://lanscanner.toptstudio.workers.dev/)
+LanScanner checks IPv4 addresses on the local network your device is connected to. It detects the local IPv4 address exposed by the browser, derives the corresponding /24 subnet, probes the selected host range with HTTP requests and displays responding addresses as results arrive.
 
----
+The scanner runs in the browser. It does not require an account or an application backend, and scan results are not uploaded to a LanScanner server.
 
-## What is LanScanner?
+## Features
 
-LanScanner is a **free network scanner that runs entirely in your browser**. It finds every active device connected to your Wi-Fi — phones, laptops, smart TVs, printers, IoT gadgets, routers — without installing any software, without a backend, and without sending a single byte of your data anywhere.
+- Automatic local IPv4 address detection where the browser permits it
+- Host range selection from 1 to 254 within the detected /24 subnet
+- Concurrent HTTP probes with an adjustable timeout
+- Nearby-host-first scan order
+- Live results table with response status
+- Light and dark color schemes
+- Responsive layout for desktop and mobile browsers
+- Service-worker caching for the hosted app shell after its first successful online load
 
-It's one HTML file. Open it. Hit scan. Done.
+## Using the scanner
 
-If you've ever wondered *"who's on my Wi-Fi?"* or *"why won't my printer show up?"* — this is the tool for you.
+1. Open LanScanner in a browser on the Wi-Fi or LAN you are authorized to check.
+2. Set the first and last host values. The default range checks host addresses 1 through 254 in the detected /24 subnet.
+3. Adjust the probe timeout and concurrent probe count if needed.
+4. Select **Begin Discovery** and review the results as they appear.
 
----
+The local IP detection step must succeed before host probes begin. Browser permissions and network security settings can prevent local network requests.
 
-## What makes it smart
+## Understanding the results
 
-Most scanners are either heavy desktop apps, sketchy "free" utilities that phone home, or CLI tools that expect you to know what `nmap -sn` means.
+LanScanner uses browser HTTP requests to check port 80 on selected IPv4 addresses.
 
-**LanScanner takes a different path:**
-
-- **It lives in your browser.** No install. No admin rights. No terminal. Works on Windows, macOS, Linux, Android, iOS.
-- **It scans in parallel.** Probes up to 254 hosts at once — the whole subnet in seconds, not minutes.
-- **It's smart about where to look first.** Starts with hosts closest to your own IP, so results appear instantly instead of waiting for a full sweep.
-- **It stays out of your way.** No pop-ups, no upsells, no sign-up walls. Just the tool.
-- **It's honest about its limits.** If the browser blocks the scan, it tells you exactly why — not a vague spinner.
-- **It works offline.** Download the file, double-click, scan. No internet required.
-
----
-
-## Features at a glance
-
-| Feature | What it means for you |
+| Result | Meaning |
 |---|---|
-| **Auto IP detection** | Finds your own IP and subnet automatically — no configuration, no prompts |
-| **Parallel host probing** | Scans up to 254 addresses concurrently — full subnet in seconds |
-| **Neighbor-first strategy** | Probes devices near your IP first, so results show up instantly |
-| **Live results table** | Sorted IP list updates in real time with status badges |
-| **Dark & light mode** | Follows your system theme automatically — both hand-tuned |
-| **Mobile responsive** | Works beautifully on phones, tablets, laptops, and ultrawide monitors |
-| **Custom scan range** | Scan all 254 hosts, or narrow it down to a slice for speed |
-| **Tunable timeout** | Slow network? Crank it up. Fast LAN? Drop it to 100 ms |
-| **Privacy-first** | No cookies, no analytics, no third-party scripts — ever |
-| **Single-file deploy** | Host anywhere: GitHub Pages, USB stick, Netlify, your own server |
+| Online | The browser request completed with a response. |
+| Active | The request failed quickly, which can indicate that the host is reachable but port 80 is closed. |
+| Responded | The request returned a delayed network error; the host may be reachable. |
+| Timeout | No response arrived before the selected timeout. This does not prove that the device is offline. |
 
----
+These results are best-effort. They are not a complete inventory of every device on the network.
 
-## What you can use it for
+## Limitations
 
-- **Find devices on your Wi-Fi** phones, tablets, smart TVs, printers, cameras
-- **Troubleshoot a device** is that printer actually reachable right now?
-- **Audit your home network** spot unexpected devices and unknown IPs
-- **Check your router's DHCP leases** see what got which IP
-- **Test connectivity** before buying a new smart home gadget
-- **Learn network basics** clean, readable, dependency-free code
+- The scan uses the detected /24 subnet and does not accept arbitrary CIDR ranges.
+- It checks HTTP reachability on port 80; it does not scan other ports.
+- It does not identify hostnames, device models or MAC addresses.
+- Devices that block requests or do not answer browser HTTP probes may not appear.
+- Browser security policies, local network permissions, guest Wi-Fi isolation and firewalls can affect the scan.
+- The app interface can load from its offline cache after a successful online visit. Finding devices still requires an active connection to the local network.
 
----
+Use LanScanner only on networks you own or have permission to test.
 
-## How to use it
+## Privacy
 
-### Option 1 — Just open it
+Scanning takes place in the browser. Requests are sent to the local IP addresses in the selected range. The project does not include analytics, advertising scripts, cookies or a service that receives scan results.
 
-Download `index.html`, double-click it, and scan. It runs entirely offline.
+## Source code and issues
 
-### Option 2 — Use the live version
-
-**[Click Here](https://toptstudio.github.io/LanScanner/)**
-
-> **Best in Chrome or Edge** on the same Wi-Fi you want to scan. Firefox restricts LAN probes from HTTPS pages by default.
-
-## How it works (the 30-second version)
-
-1. **Detect** WebRTC reveals your local IPv4 address
-2. **Derive** Extracts your subnet automatically
-3. **Probe** Fires concurrent requests at each host with a configurable timeout
-4. **Classify** Fast reset = device online; HTTP response = service alive; timeout = offline
-5. **Render** Sorts and displays every responding device with live status badges
-
-No port-scan libraries. No server. No WebSockets. Just the browser's Fetch API doing its job.
-
----
-
-## Settings explained
-
-| Setting | What it does |
-|---|---|
-| **First / Last Host** | Restrict the scan range |
-| **Probe Timeout** | How long to wait for each host to respond |
-| **Concurrent Probes** | How many hosts to probe at once |
-| **Nearby Hosts Radius** | Prioritize hosts around your own IP |
-
-**Recommended defaults** work great for most home networks. Only tweak if you know why.
-
----
-
-## Privacy & security
-
-LanScanner runs its scanning logic in your browser. It sends probes only to the local IP addresses you choose to scan; it does not upload scan results to an application backend.
-
-- ❌ No analytics
-- ❌ No external CDNs
-- ❌ No cookies
-- ❌ No telemetry
-- ❌ No third-party scripts
-- ✅ 100% client-side execution
-
-Close the tab and nothing persists. Your network stays your business.
-
----
-
-## Honest limitations
-
-- **Browser policy is the biggest variable.** Some browsers (especially Firefox) restrict `http://` LAN probes from HTTPS pages. **Chrome and Edge** handle it best.
-- **It's a discovery tool, not a vulnerability scanner.** It tells you which IPs respond — not what ports are open or what software is running.
-- **Not all devices respond.** Hosts with firewalls or that only answer ICMP (ping) may stay silent. That's normal.
-- **Your own network only.** Use this on networks you own or have explicit permission to scan. Never scan public Wi-Fi or third-party networks.
-- **Mixed content rules apply.** If you host this on HTTPS (like GitHub Pages), your browser may prompt or block `http://` LAN probes. That's a browser security policy — not a bug in the code.
-
----
-
-## Tech stack
-
-- ✅ HTML5
-- ✅ CSS3
-- ✅ Vanilla JavaScript
-- ✅ Zero dependencies
-- ✅ Zero build tools
-- ✅ Zero `node_modules`
-- ✅ ~20 KB single file
-- ✅ No framework, no bundler, no transpiler
-
-Just clean, hand-written code.
-
----
-
-## Design notes
-
-- Hand-tuned **light and dark palettes** — both WCAG-friendly on every badge
-- Automatic theme switching via `prefers-color-scheme`
-- Touch-optimized mobile layout — pan-y scroll only, pinch-zoom locked, horizontal swipe disabled
-- Monospace typography for IP addresses; system fonts everywhere else for a native feel
-- Smooth transitions, no layout shift, no jarring redraws
-
----
-
-## FAQ
-
-**Is it free?**
-Yes. Free, open-source, MIT licensed.
-
-**Do I need to install anything?**
-No. Runs entirely in your browser. No install, no admin rights, no terminal.
-
-**Does it work on my phone?**
-Yes — fully responsive and touch-optimized for Android and iOS.
-
-**Can it scan networks I'm not on?**
-No. Browsers can only reach devices on the network the host machine is currently connected to.
-
-**Is my data sent to a server?**
-No. Everything happens in your tab. Nothing leaves your device.
-
-**Why doesn't it find all my devices?**
-Some devices don't answer HTTP probes. Browser-based scanning is best-effort, not exhaustive.
-
-**Is it legal?**
-Scanning **your own** network is fine. Scanning networks you don't own or have permission to scan may violate policy or law. Use responsibly.
-
----
-
-## Contributing
-
-Ideas, PRs, and issues are welcome! If you find a browser where LAN scanning works unexpectedly well (or poorly), please [open an issue](https://github.com/toptstudio/LanScanner/issues) with your browser, OS, and result.
-
----
-
-## License
-
-**MIT** — free to use, modify, and redistribute. A ⭐ is appreciated if this saved you time.
-
----
-
-**Built for people who want to know what's on their network — without installing anything to find out.**
+LanScanner is a single-page HTML application with a service worker and web app manifest. To report a problem or suggest a change, [open an issue on GitHub](https://github.com/toptstudio/LanScanner/issues).
