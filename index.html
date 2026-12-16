@@ -4,7 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>LAN Device Explorer</title>
+<title>LanScanner | Discover Devices on Your Wi-Fi</title>
+<meta name="google-site-verification" content="ViTr8FLhE26he7eZkgC0wPBn3iAiixocOQ7C7f8VST4">
+<meta name="description" content="Discover devices connected to your local network with LanScanner, a free browser-based LAN scanner. Scan nearby IPv4 hosts, view live results, and use the app offline after its first visit.">
+<meta name="keywords" content="LAN scanner, local network scanner, Wi-Fi device discovery, find devices on Wi-Fi, network discovery, IPv4 scanner, browser network tool">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Topt Studio">
+<link rel="canonical" href="https://toptstudio.github.io/LanScanner/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LanScanner">
+<meta property="og:title" content="LanScanner | Discover Devices on Your Wi-Fi">
+<meta property="og:description" content="Discover devices connected to your local network with LanScanner, a free browser-based LAN scanner. Scan nearby IPv4 hosts, view live results, and use the app offline after its first visit.">
+<meta property="og:url" content="https://toptstudio.github.io/LanScanner/">
+<meta property="og:image" content="https://toptstudio.github.io/LanScanner/icon-512.png">
+<meta property="og:image:alt" content="LanScanner app icon">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LanScanner | Discover Devices on Your Wi-Fi">
+<meta name="twitter:description" content="Discover devices connected to your local network with LanScanner, a free browser-based LAN scanner. Scan nearby IPv4 hosts, view live results, and use the app offline after its first visit.">
+<meta name="twitter:image" content="https://toptstudio.github.io/LanScanner/icon-512.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"LanScanner — LAN Device Explorer","url":"https://toptstudio.github.io/LanScanner/","description":"Free browser-based LAN scanner to discover active devices on your local network.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and a modern browser. Local network probing depends on browser security policies.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Automatic local IPv4 detection","Parallel IPv4 host discovery","Nearby-host-first scanning","Live device results","Adjustable host range and probe timeout","Offline app shell after the first online visit","No account or backend required"],"author":{"@type":"Organization","name":"Topt Studio","url":"https://github.com/toptstudio"},"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is LanScanner free?","acceptedAnswer":{"@type":"Answer","text":"Yes. LanScanner is free to use in a modern web browser."}},{"@type":"Question","name":"Does LanScanner need to be installed?","acceptedAnswer":{"@type":"Answer","text":"No. Open the website in a supported browser. The app can also be installed as a web app where supported."}},{"@type":"Question","name":"Does LanScanner work offline?","acceptedAnswer":{"@type":"Answer","text":"After the app has loaded online and its service worker has finished caching the app shell, the interface can open offline. Device discovery still requires access to the local network."}},{"@type":"Question","name":"Are scan results uploaded?","acceptedAnswer":{"@type":"Answer","text":"LanScanner runs its scanning logic in the browser and does not upload scan results to an application backend."}},{"@type":"Question","name":"Why are some devices not found?","acceptedAnswer":{"@type":"Answer","text":"Some devices do not respond to browser-based HTTP probes, and browser network security rules can limit local network requests. Results are best-effort."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to discover devices on your local network with LanScanner","description":"Use LanScanner in your browser to check which IPv4 hosts respond on your local network.","totalTime":"PT1M","tool":[{"@type":"HowToTool","name":"Modern web browser"}],"step":[{"@type":"HowToStep","name":"Connect to your local network","text":"Connect your device to the Wi-Fi or LAN that you are authorized to scan."},{"@type":"HowToStep","name":"Set the scan range","text":"Open LanScanner and choose the first and last host, probe timeout, concurrency, and nearby-host radius."},{"@type":"HowToStep","name":"Begin discovery","text":"Select Begin Discovery. LanScanner detects the local IPv4 address and probes the selected host range."},{"@type":"HowToStep","name":"Review responding devices","text":"Review the live results table to see which addresses responded to the browser probes."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LanScanner","item":"https://toptstudio.github.io/LanScanner/"}]}</script>
+
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -125,7 +148,7 @@ function buildGatewayCandidates(){const out=[];const seen=new Set();const add=(i
 function probeRouterHost(ip,timeoutMs){return new Promise((resolve)=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);const t0=performance.now();fetch(`http://${ip}/`,{mode:'no-cors',cache:'no-store',signal:controller.signal,redirect:'follow'}).then(()=>{clearTimeout(timer);resolve({ip,ok:true,ms:Math.round(performance.now()-t0)})}).catch((e)=>{clearTimeout(timer);resolve({ip,ok:false,ms:Math.round(performance.now()-t0),reason:e.name==='AbortError'?'timeout':'unreachable'})})})}
 let diagRunning=false;async function runBackgroundDiagnosis(){if(diagRunning)return;diagRunning=true;try{const candidates=buildGatewayCandidates();const results=await Promise.all(candidates.map(ip=>probeRouterHost(ip,1200)));netDiag.checks++;netDiag.lastCheck=new Date().toISOString();netDiag.probes=results.slice(-12);const hit=results.filter(r=>r.ok).sort((a,b)=>a.ms-b.ms)[0];if(hit){netDiag.gateway='http://'+hit.ip+'/';netDiag.reachable=true;log(`[diag] router main host reachable on :80 → ${netDiag.gateway} (${hit.ms} ms)`)}else{netDiag.reachable=false;log('[diag] no router main host answered on port 80')}}finally{diagRunning=false}}
 setTimeout(runBackgroundDiagnosis,1200);setInterval(runBackgroundDiagnosis,45000);window.addEventListener('online',()=>setTimeout(runBackgroundDiagnosis,800));
-if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})})}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(registration=>{registration.update().catch(()=>{})}).catch(error=>console.error('Service worker registration failed:',error))})}
 </script>
 </body>
 </html>

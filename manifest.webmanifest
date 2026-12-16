@@ -1,13 +1,17 @@
 {
   "name": "LanScanner — LAN Device Explorer",
   "short_name": "LanScanner",
-  "description": "Free browser-based LAN network scanner. Find devices on your local network.",
+  "description": "Free browser-based LAN scanner to discover devices on your local network.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#2563eb",
   "theme_color": "#2563eb",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
