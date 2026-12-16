@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
 <title>Free LAN Scanner – Find Devices on Your Wi-Fi | LanScanner</title>
 <meta name="google-site-verification" content="ViTr8FLhE26he7eZkgC0wPBn3iAiixocOQ7C7f8VST4">
@@ -67,9 +67,9 @@
 <script>(function(){const d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',d?'dark':'light')})();</script>
 <style>
 *{box-sizing:border-box}
-:root{--bg-body:#f4f6f9;--bg-card:#fff;--bg-elevated:#f7f9fc;--bg-hover:#eef2f7;--border:#dbe2ea;--border-active:#2563eb;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#94a3b8;--accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:#dbeafe;--on-accent:#fff;--status-online:#15803d;--status-online-bg:#e6f7ec;--status-warning:#b45309;--status-warning-bg:#fdf3d7;--status-error:#b91c1c;--status-error-bg:#fdeaea;--status-unknown:#64748b;--status-unknown-bg:#eef2f7;--stop:#d97706;--stop-hover:#b45309;--stop-disabled-bg:#e2e8f0;--stop-disabled-fg:#94a3b8;--shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.05);--font-mono:'JetBrains Mono','Fira Code','SFMono-Regular',Menlo,Consolas,monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--radius:10px;--radius-sm:6px}
-[data-theme="dark"]{--bg-body:#0b0f14;--bg-card:#141a21;--bg-elevated:#1a212b;--bg-hover:#212a36;--border:#2a3441;--border-active:#4d9fff;--text-primary:#e6edf5;--text-secondary:#9aa8b8;--text-muted:#6b7a8c;--accent:#1f6feb;--accent-hover:#175ec9;--accent-soft:#16304d;--on-accent:#fff;--status-online:#3fb950;--status-online-bg:#12281a;--status-warning:#e3a008;--status-warning-bg:#2c2310;--status-error:#f85149;--status-error-bg:#331a1c;--status-unknown:#6b7a8c;--status-unknown-bg:#1a212b;--stop:#d97706;--stop-hover:#f08c1a;--stop-disabled-bg:#232c38;--stop-disabled-fg:#5b6878;--shadow:0 1px 2px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.32)}
-html,body{overscroll-behavior-x:none;overscroll-behavior-y:auto;touch-action:pan-y;-ms-touch-action:pan-y}
+:root{--bg-body:#f4f6f9;--bg-card:#fff;--bg-elevated:#f7f9fc;--bg-hover:#eef2f7;--border:#dbe2ea;--border-active:#2563eb;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#5f6b7a;--accent:#2563eb;--accent-hover:#1d4ed8;--accent-soft:#dbeafe;--on-accent:#fff;--status-online:#15803d;--status-online-bg:#e6f7ec;--status-warning:#b45309;--status-warning-bg:#fdf3d7;--status-error:#b91c1c;--status-error-bg:#fdeaea;--status-unknown:#64748b;--status-unknown-bg:#eef2f7;--stop:#d97706;--stop-hover:#b45309;--stop-disabled-bg:#e2e8f0;--stop-disabled-fg:#94a3b8;--shadow:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.05);--font-mono:'JetBrains Mono','Fira Code','SFMono-Regular',Menlo,Consolas,monospace;--font-sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--radius:10px;--radius-sm:6px}
+[data-theme="dark"]{--bg-body:#0b0f14;--bg-card:#141a21;--bg-elevated:#1a212b;--bg-hover:#212a36;--border:#2a3441;--border-active:#4d9fff;--text-primary:#e6edf5;--text-secondary:#9aa8b8;--text-muted:#8b9aaa;--accent:#1f6feb;--accent-hover:#175ec9;--accent-soft:#16304d;--on-accent:#fff;--status-online:#3fb950;--status-online-bg:#12281a;--status-warning:#e3a008;--status-warning-bg:#2c2310;--status-error:#f85149;--status-error-bg:#331a1c;--status-unknown:#6b7a8c;--status-unknown-bg:#1a212b;--stop:#d97706;--stop-hover:#f08c1a;--stop-disabled-bg:#232c38;--stop-disabled-fg:#5b6878;--shadow:0 1px 2px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.32)}
+html,body{overscroll-behavior-x:none;overscroll-behavior-y:auto}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--font-sans);background:var(--bg-body);color:var(--text-primary);max-width:1100px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:24px 16px 60px;overflow-x:hidden;transition:background .25s,color .25s}
 .banner{display:flex;align-items:center;gap:10px;background:var(--bg-card);border-radius:var(--radius);padding:12px 16px;margin-top:0;margin-bottom:16px;box-shadow:var(--shadow);font-size:.9em;border:1px solid var(--border);color:var(--text-secondary)}
@@ -129,16 +129,17 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:3px}
 </style>
 </head>
 <body>
+<main id="main-content">
 <div class="banner ready" id="banner"><div class="dot"></div><div id="bannerText">Idle</div></div>
 <div class="cards-row">
 <div class="card">
 <h2>Discovery Range</h2>
 <div class="grid cols-4">
-<div><label>First Host</label><input type="number" id="startHost" value="1" min="1" max="254"></div>
-<div><label>Last Host</label><input type="number" id="endHost" value="254" min="1" max="254"></div>
-<div><label>Probe Timeout (ms)</label><input type="number" id="timeoutMs" value="700" min="100" max="5000" step="100"></div>
-<div><label>Concurrent Probes</label><input type="number" id="parallel" value="24" min="1" max="64"></div>
-<div><label>Nearby Hosts Radius</label><input type="number" id="neighborRadius" value="10" min="0" max="50"></div>
+<div><label for="startHost">First Host</label><input type="number" id="startHost" value="1" min="1" max="254"></div>
+<div><label for="endHost">Last Host</label><input type="number" id="endHost" value="254" min="1" max="254"></div>
+<div><label for="timeoutMs">Probe Timeout (ms)</label><input type="number" id="timeoutMs" value="700" min="100" max="5000" step="100"></div>
+<div><label for="parallel">Concurrent Probes</label><input type="number" id="parallel" value="24" min="1" max="64"></div>
+<div><label for="neighborRadius">Nearby Hosts Radius</label><input type="number" id="neighborRadius" value="10" min="0" max="50"></div>
 </div>
 <div class="action-row">
 <button id="scanBtn" onclick="startScan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/></svg>Begin Discovery</button>
@@ -161,8 +162,9 @@ progress::-moz-progress-bar{background:var(--accent);border-radius:3px}
 </div>
 </div>
 </div>
+</main>
 <script>
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',(e)=>{document.documentElement.setAttribute('data-theme',e.matches?'dark':'light')});document.addEventListener('gesturestart',(e)=>{e.preventDefault()});document.addEventListener('gesturechange',(e)=>{e.preventDefault()});document.addEventListener('gestureend',(e)=>{e.preventDefault()});document.addEventListener('touchmove',(e)=>{if(e.touches.length>1){e.preventDefault()}},{passive:false});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',(e)=>{document.documentElement.setAttribute('data-theme',e.matches?'dark':'light')});
 let scanAbort=false,currentResults=[],detectedOwnIp=null,detectedSubnet=null;const scanEventLog=[];
 function log(msg){scanEventLog.push({t:new Date().toISOString(),msg});if(scanEventLog.length>500)scanEventLog.shift()}
 function banner(text,kind){document.getElementById('bannerText').textContent=text;document.getElementById('banner').className='banner'+(kind?' '+kind:'')}
@@ -180,7 +182,7 @@ const netDiag={gateway:null,reachable:false,lastCheck:null,checks:0,probes:[]};w
 function buildGatewayCandidates(){const out=[];const seen=new Set();const add=(ip)=>{if(!ip||!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||seen.has(ip))return;seen.add(ip);out.push(ip)};const subnet=detectedSubnet||'';const myIp=detectedOwnIp||'';if(/^\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(subnet))add(subnet+'.1');if(myIp.split('.').length===4)add(myIp.split('.').slice(0,3).join('.')+'.1');['192.168.0.1','192.168.1.1','192.168.2.1','10.0.0.1','10.0.1.1','172.16.0.1'].forEach(add);return out}
 function probeRouterHost(ip,timeoutMs){return new Promise((resolve)=>{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),timeoutMs);const t0=performance.now();fetch(`http://${ip}/`,{mode:'no-cors',cache:'no-store',signal:controller.signal,redirect:'follow'}).then(()=>{clearTimeout(timer);resolve({ip,ok:true,ms:Math.round(performance.now()-t0)})}).catch((e)=>{clearTimeout(timer);resolve({ip,ok:false,ms:Math.round(performance.now()-t0),reason:e.name==='AbortError'?'timeout':'unreachable'})})})}
 let diagRunning=false;async function runBackgroundDiagnosis(){if(diagRunning)return;diagRunning=true;try{const candidates=buildGatewayCandidates();const results=await Promise.all(candidates.map(ip=>probeRouterHost(ip,1200)));netDiag.checks++;netDiag.lastCheck=new Date().toISOString();netDiag.probes=results.slice(-12);const hit=results.filter(r=>r.ok).sort((a,b)=>a.ms-b.ms)[0];if(hit){netDiag.gateway='http://'+hit.ip+'/';netDiag.reachable=true;log(`[diag] router main host reachable on :80 → ${netDiag.gateway} (${hit.ms} ms)`)}else{netDiag.reachable=false;log('[diag] no router main host answered on port 80')}}finally{diagRunning=false}}
-setTimeout(runBackgroundDiagnosis,1200);setInterval(runBackgroundDiagnosis,45000);window.addEventListener('online',()=>setTimeout(runBackgroundDiagnosis,800));
+
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(registration=>{registration.update().catch(()=>{})}).catch(error=>console.error('Service worker registration failed:',error))})}
 </script>
 </body>
