@@ -1,8 +1,0 @@
-README.md
-LICENSE
-wrangler.jsonc
-.assetsignore
-.gitignore
-.git/
-node_modules/
-.wrangler/
