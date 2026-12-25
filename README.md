@@ -2,7 +2,7 @@
 
 A free browser-based LAN scanner for checking which devices respond on your Wi-Fi or local network.
 
-- [Website]([https://toptstudio.github.io/LanScanner/](http://lanscanner.toptstudio.xyz/))
+- [Official website](https://lanscanner.toptstudio.xyz/)
 
 ## What it does
 
