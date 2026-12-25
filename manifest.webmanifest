@@ -2,7 +2,7 @@
   "name": "LanScanner — LAN Device Explorer",
   "short_name": "LanScanner",
   "description": "Find devices on your Wi-Fi or local network with this free browser-based IPv4 scanner.",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
