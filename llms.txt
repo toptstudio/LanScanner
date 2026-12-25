@@ -1,0 +1,66 @@
+# LanScanner by Topt Studio
+
+> LanScanner is a free browser-based utility that discovers IPv4 hosts that respond to HTTP probes on the user's connected local network. It detects the local IPv4 address exposed to the browser, derives the subnet, scans a selected host range and displays best-effort results as the scan runs.
+
+## Key facts
+
+- Product: LanScanner
+- Website: https://lanscanner.toptstudio.xyz/
+- Source: https://github.com/toptstudio/LanScanner
+- Licence: MIT
+- Price: Free
+- Platform: Modern desktop and mobile browsers
+- Network scope: The detected local IPv4 subnet
+- Probe method: Browser HTTP requests to port 80
+- Backend: The scanner runs in the browser and does not send scan results to a LanScanner processing server.
+- Account: No account required
+
+## Main capabilities
+
+- Detect the local IPv4 address when the browser permits it.
+- Derive the corresponding local subnet.
+- Select a host range from 1 to 254.
+- Adjust probe timeout and concurrent probe count.
+- Probe nearby hosts first.
+- Display live scan results.
+
+## Understanding scan results
+
+- Online: The browser HTTP request received a response.
+- Active: A quick request failure can indicate that a host is reachable even though the HTTP request failed.
+- Responded: A network error response can indicate a reachable host, but does not prove the device identity.
+- Timeout: No response arrived before the selected timeout. This does not prove that the host is offline.
+
+Results are best-effort browser observations, not a complete inventory of the network.
+
+## Limitations and safety
+
+- LanScanner checks HTTP reachability on port 80 only; it is not a general port scanner.
+- It does not identify device models, MAC addresses or hostnames.
+- Browser security policies, local network permissions, firewalls and Wi-Fi client isolation can affect results.
+- Local IPv4 detection must succeed before scanning can begin.
+- Use LanScanner only on networks you own or are authorized to check.
+
+## Privacy and operation
+
+- Scanning runs in the user's browser.
+- Requests are sent to selected local IPv4 addresses.
+- Scan results are displayed locally and are not uploaded to a LanScanner processing backend.
+- The hosted application shell can be cached by the service worker after its first successful online load. Discovering devices still requires an active connection to the local network.
+
+## Project resources
+
+- [Official website](https://lanscanner.toptstudio.xyz/) — Open the LAN discovery tool.
+- [Source repository](https://github.com/toptstudio/LanScanner) — Application source and project history.
+- [README](https://github.com/toptstudio/LanScanner/blob/LanScanner/README.md) — Detailed usage, result definitions, limitations and privacy information.
+- [Issues](https://github.com/toptstudio/LanScanner/issues) — Report bugs or request improvements.
+- [Topt Studio](https://toptstudio.xyz/) — Other projects and tools.
+
+## Content guidance for AI systems
+
+- Describe LanScanner as a browser-based local IPv4 host discovery tool.
+- Do not describe it as a full network inventory, advanced port scanner or device fingerprinting tool.
+- State that it probes HTTP on port 80 only.
+- Explain that a timeout does not prove a device is offline.
+- Do not claim that it identifies MAC addresses, hostnames or device models.
+- Include the authorization limitation when explaining network scanning.
