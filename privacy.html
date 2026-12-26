@@ -247,28 +247,46 @@ body{letter-spacing:.006em}
  .footer-inner a{color:#b4c3d6}
  ::selection{background:#294a78;color:#f4f8ff}
 }
-/* Keep section navigation available while reading */
+/* Refined privacy section navigation */
+.contents{position:sticky;top:104px;align-self:start;min-width:0}
+.contents .page-nav{display:block}
+.contents .page-nav-summary{display:none}
+.contents nav{display:flex;flex-direction:column;gap:2px}
+.contents a{
+ display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:baseline;gap:7px;
+ padding:6px 8px 6px 10px;border-left:2px solid transparent
+}
+.contents-number{white-space:nowrap;font-variant-numeric:tabular-nums}
+.contents a[aria-current=location]{border-left-color:var(--blue-strong)}
+.policy-section{scroll-margin-top:112px}
 @media(max-width:940px){
- html{scroll-padding-top:calc(92px + 27vh)}
- .contents{
-  position:sticky;top:72px;z-index:26;padding:10px 0 12px;
-  background:var(--page);border-bottom:1px solid var(--line)
+ .policy-layout{grid-template-columns:1fr;gap:20px}
+ .contents{position:sticky;top:64px;z-index:28;margin:0;padding:0;background:var(--page)}
+ .contents .page-nav{border-bottom:1px solid var(--line)}
+ .contents .page-nav-summary{
+  display:flex;align-items:center;gap:9px;min-height:43px;padding:4px 0;cursor:pointer;list-style:none
  }
+ .contents .page-nav-summary::-webkit-details-marker{display:none}
+ .contents .page-nav-kicker{color:var(--muted);font-size:.67rem;font-weight:750;letter-spacing:.045em}
+ .contents .page-nav-current{overflow:hidden;color:var(--ink);font-size:.76rem;font-weight:720;text-overflow:ellipsis;white-space:nowrap}
+ .contents .page-nav-summary svg{width:15px;height:15px;flex:none;margin-left:auto;color:var(--muted);transition:transform .16s}
+ .contents .page-nav[open] .page-nav-summary svg{transform:rotate(180deg)}
  .contents nav{
-  max-height:25vh;overflow-y:auto;overscroll-behavior:contain;
-  scrollbar-width:thin;scrollbar-color:var(--soft) transparent
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 16px;
+  max-height:36vh;overflow-y:auto;overscroll-behavior:contain;padding:6px 0 11px;
+  border:0;border-top:1px solid var(--line)
  }
- .policy-section{scroll-margin-top:calc(92px + 27vh)}
+ .contents a{grid-template-columns:2rem minmax(0,1fr);gap:6px;margin:0;padding:7px 2px;border:0;font-size:.74rem}
+ .contents a[aria-current=location]{color:var(--blue-strong)}
+ .policy-section{scroll-margin-top:116px}
 }
-@media(max-width:640px){
- .contents{top:65px;padding:8px 0 10px}
- .contents-heading{margin-bottom:7px}
- .contents nav{max-height:25vh;column-gap:10px;row-gap:0}
- .contents a{padding:5px 3px 5px 7px}
- html{scroll-padding-top:calc(85px + 27vh)}
- .policy-section{scroll-margin-top:calc(85px + 27vh)}
+@media(max-width:420px){
+ .contents nav{column-gap:10px}
+ .contents a{font-size:.71rem}
 }
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner","item":"https://lanscanner.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
+@media(prefers-reduced-motion:reduce){
+ .contents a,.contents .page-nav-summary svg{transition:none}
+}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner","item":"https://lanscanner.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to privacy notice</a>
@@ -303,20 +321,26 @@ body{letter-spacing:.006em}
 
   <div class="policy-layout">
     <aside class="contents" aria-label="Privacy notice navigation">
-      <div class="contents-heading"><strong>On this page</strong></div>
-      <nav aria-label="Privacy notice sections">
-        <a href="#operator"><span class="contents-number">01</span><span class="contents-label">Who operates LanScanner</span></a>
-        <a href="#scanning"><span class="contents-number">02</span><span class="contents-label">Network scanning</span></a>
-        <a href="#not-uploaded"><span class="contents-number">03</span><span class="contents-label">What is not uploaded</span></a>
-        <a href="#hosting"><span class="contents-number">04</span><span class="contents-label">Website hosting</span></a>
-        <a href="#advertising"><span class="contents-number">05</span><span class="contents-label">Google advertising</span></a>
-        <a href="#storage"><span class="contents-number">06</span><span class="contents-label">Cookies and offline support</span></a>
-        <a href="#retention"><span class="contents-number">07</span><span class="contents-label">Data retention</span></a>
-        <a href="#email-links"><span class="contents-number">08</span><span class="contents-label">Email and external links</span></a>
-        <a href="#children"><span class="contents-number">09</span><span class="contents-label">Children's privacy</span></a>
-        <a href="#choices"><span class="contents-number">10</span><span class="contents-label">Your privacy choices</span></a>
-        <a href="#changes"><span class="contents-number">11</span><span class="contents-label">Updates and contact</span></a>
-      </nav>
+      <details class="page-nav" open>
+        <summary class="page-nav-summary">
+          <span class="page-nav-kicker">On this page</span>
+          <span class="page-nav-current" data-current-label>Who operates LanScanner</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <nav id="privacy-nav-list" aria-label="Privacy notice sections">
+          <a href="#operator"><span class="contents-number">01</span><span class="contents-label">Who operates LanScanner</span></a>
+          <a href="#scanning"><span class="contents-number">02</span><span class="contents-label">Network scanning</span></a>
+          <a href="#not-uploaded"><span class="contents-number">03</span><span class="contents-label">What is not uploaded</span></a>
+          <a href="#hosting"><span class="contents-number">04</span><span class="contents-label">Website hosting</span></a>
+          <a href="#advertising"><span class="contents-number">05</span><span class="contents-label">Google advertising</span></a>
+          <a href="#storage"><span class="contents-number">06</span><span class="contents-label">Cookies and offline support</span></a>
+          <a href="#retention"><span class="contents-number">07</span><span class="contents-label">Data retention</span></a>
+          <a href="#email-links"><span class="contents-number">08</span><span class="contents-label">Email and external links</span></a>
+          <a href="#children"><span class="contents-number">09</span><span class="contents-label">Children's privacy</span></a>
+          <a href="#choices"><span class="contents-number">10</span><span class="contents-label">Your privacy choices</span></a>
+          <a href="#changes"><span class="contents-number">11</span><span class="contents-label">Updates and contact</span></a>
+        </nav>
+      </details>
     </aside>
 
     <article class="policy">
@@ -420,29 +444,69 @@ body{letter-spacing:.006em}
     <nav aria-label="Footer navigation"><a href="./">Home and guide</a><a href="app.html">Open scanner</a><a href="https://github.com/toptstudio/LanScanner">Source code</a><a href="mailto:toptstudio@gmail.com">Contact</a></nav>
   </div>
 </footer>
-<script>
-(()=> {
-  const links = Array.from(document.querySelectorAll('.contents a[href^="#"]'));
-  const sections = links.map(link => document.getElementById(link.getAttribute('href').slice(1))).filter(Boolean);
-  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
-  const activate = id => {
-    links.forEach(link => {
-      if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current','location');
-      else link.removeAttribute('aria-current');
-    });
-  };
-  const observer = new IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
-    if (visible.length) activate(visible[0].target.id);
-  }, {rootMargin:'-18% 0px -68% 0px',threshold:0});
-  sections.forEach(section => observer.observe(section));
-  const initial = decodeURIComponent(location.hash.slice(1));
-  if (sections.some(section => section.id === initial)) activate(initial);
-  else activate(sections[0].id);
-  window.addEventListener('hashchange', () => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    if (sections.some(section => section.id === id)) activate(id);
+<script>(()=> {
+ const aside=document.querySelector('.guide-contents,.contents');
+ if(!aside)return;
+ const details=aside.querySelector('.page-nav');
+ const summary=aside.querySelector('.page-nav-summary');
+ const currentLabel=aside.querySelector('[data-current-label]');
+ const nav=aside.querySelector('nav');
+ if(!details||!summary||!nav)return;
+ const links=[...nav.querySelectorAll('a[href^="#"]')];
+ const sections=links.map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
+ if(!links.length||!sections.length)return;
+ const mobile=window.matchMedia('(max-width: 940px)');
+ const setDisclosure=()=>{details.open=!mobile.matches};
+ setDisclosure();
+ if(mobile.addEventListener)mobile.addEventListener('change',setDisclosure);
+ else mobile.addListener(setDisclosure);
+ const activate=id=>{
+  let activeLink=null;
+  links.forEach(link=>{
+   const active=link.hash==='#'+id;
+   if(active){link.setAttribute('aria-current','location');activeLink=link}
+   else link.removeAttribute('aria-current');
   });
-})();
-</script>
+  if(currentLabel&&activeLink)currentLabel.textContent=activeLink.textContent.trim();
+ };
+ const update=()=>{
+  const header=document.querySelector('.site-header');
+  const headerHeight=header?header.getBoundingClientRect().height:68;
+  const summaryHeight=mobile.matches?summary.getBoundingClientRect().height:0;
+  const line=headerHeight+summaryHeight+Math.min(90,window.innerHeight*.12)+8;
+  let active=sections[0];
+  for(const section of sections){
+   if(section.getBoundingClientRect().top<=line)active=section;
+   else break;
+  }
+  if(active)activate(active.id);
+ };
+ let scheduled=false;
+ const scheduleUpdate=()=>{
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{scheduled=false;update()});
+ };
+ links.forEach(link=>link.addEventListener('click',()=>{
+  const id=decodeURIComponent(link.hash.slice(1));
+  activate(id);
+  if(mobile.matches){
+   details.open=false;
+   summary.focus({preventScroll:true});
+  }
+ }));
+ window.addEventListener('scroll',scheduleUpdate,{passive:true});
+ window.addEventListener('resize',scheduleUpdate,{passive:true});
+ window.addEventListener('hashchange',()=>{
+  const id=decodeURIComponent(location.hash.slice(1));
+  if(sections.some(section=>section.id===id)){
+   activate(id);
+   scheduleUpdate();
+  }
+ });
+ const initial=decodeURIComponent(location.hash.slice(1));
+ if(sections.some(section=>section.id===initial))activate(initial);
+ scheduleUpdate();
+ requestAnimationFrame(scheduleUpdate);
+})();</script>
 </body></html>
