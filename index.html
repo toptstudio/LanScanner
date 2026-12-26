@@ -415,10 +415,10 @@ body{letter-spacing:.006em}
 }
 @media(max-width:940px){
  .content.guide-layout{grid-template-columns:1fr;gap:18px}
- .guide-contents{top:64px;z-index:28;margin:0;padding:0;background:var(--page)}
+ .guide-contents{top:72px;z-index:28;margin:0;padding:0;background:var(--page)}
  .guide-contents .page-nav{border-bottom:1px solid var(--line)}
  .guide-contents .page-nav-summary{
-  display:flex;align-items:center;gap:9px;min-height:43px;padding:4px 0;cursor:pointer;list-style:none
+  display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 8px;cursor:pointer;list-style:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent
  }
  .guide-contents .page-nav-summary::-webkit-details-marker{display:none}
  .guide-contents .page-nav-kicker{color:#8492a6;font-size:.67rem;font-weight:750;letter-spacing:.045em}
@@ -426,14 +426,15 @@ body{letter-spacing:.006em}
  .guide-contents .page-nav-summary svg{width:15px;height:15px;flex:none;margin-left:auto;color:#7788a0;transition:transform .16s}
  .guide-contents .page-nav[open] .page-nav-summary svg{transform:rotate(180deg)}
  .guide-contents nav{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 18px;
-  max-height:34vh;overflow-y:auto;overscroll-behavior:contain;padding:6px 0 11px;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;
+  max-height:min(52vh,360px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:8px 0 12px;
   border:0;border-top:1px solid var(--line)
  }
- .guide-contents a{margin:0;padding:7px 2px;border:0;color:var(--muted);font-size:.74rem}
+ .guide-contents a{display:flex;align-items:center;min-height:44px;margin:0;padding:9px 8px;border:0;color:var(--muted);font-size:.74rem;line-height:1.4;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .guide-contents a[aria-current=location]{color:var(--blue);font-weight:760}
- .guide-sections .section{scroll-margin-top:116px}
+ .guide-sections .section{scroll-margin-top:124px}
 }
+@media(max-width:700px){.guide-contents{top:65px}}
 @media(max-width:420px){
  .guide-contents nav{column-gap:11px}
  .guide-contents a{font-size:.72rem}
@@ -712,12 +713,14 @@ body{letter-spacing:.006em}
   scheduled=true;
   requestAnimationFrame(()=>{scheduled=false;update()});
  };
- links.forEach(link=>link.addEventListener('click',()=>{
+ links.forEach(link=>link.addEventListener('click',event=>{
   const id=decodeURIComponent(link.hash.slice(1));
   activate(id);
   if(mobile.matches){
-   details.open=false;
-   summary.focus({preventScroll:true});
+   requestAnimationFrame(()=>{
+    details.open=false;
+    if(event.detail===0)summary.focus({preventScroll:true});
+   });
   }
  }));
  window.addEventListener('scroll',scheduleUpdate,{passive:true});
