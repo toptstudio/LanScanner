@@ -1,13 +1,13 @@
 {
-  "name": "LanScanner — LAN Device Explorer",
+  "name": "LanScanner — Local Network Scanner",
   "short_name": "LanScanner",
-  "description": "Find devices on your Wi-Fi or local network with this free browser-based IPv4 scanner.",
+  "description": "Browser-based IPv4 reachability checks for devices on your Wi-Fi or local network.",
   "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#2563eb",
-  "theme_color": "#2563eb",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
   "categories": [
     "utilities",
     "productivity"
