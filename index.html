@@ -633,7 +633,7 @@ th{background:var(--surface-subtle)}
       </div>
       <ol class="steps">
         <li><h3>Connect to your Wi-Fi or LAN</h3><p>Open LanScanner in a current browser on a device connected to the network you are authorized to check.</p></li>
-        <li><h3>Set the host range</h3><p>The scanner detects the local IPv4 subnet when browser support allows it. Choose the first and last host values from 1 to 254.</p></li>
+        <li><h3>Set the host range</h3><p>The scanner reads a local IPv4 address and builds its scan range from the first three octets (a /24 assumption). Choose the first and last host values from 1 to 254; networks with other subnet masks may not be covered correctly.</p></li>
         <li><h3>Begin discovery</h3><p>Adjust the timeout and concurrent probes, select Begin Discovery and review the addresses that respond as the scan runs.</p></li>
       </ol>
       <div class="permission-note"><strong>Scan responsibly.</strong> Only check networks you own or have permission to inspect. Browser security settings, local-network permissions and router isolation can affect discovery.</div>
@@ -673,7 +673,7 @@ th{background:var(--surface-subtle)}
         </div>
         <ul class="limit-list">
           <li>Checks HTTP reachability on port 80, not every TCP or UDP port.</li>
-          <li>Uses the detected local subnet; arbitrary CIDR ranges are not supported.</li>
+          <li>Assumes a /24 subnet based on the first three IPv4 octets; other subnet masks may produce incomplete or incorrect ranges. Arbitrary CIDR ranges are not supported.</li>
           <li>Does not identify hostnames, device models or MAC addresses.</li>
           <li>Devices that block requests or do not answer browser HTTP probes may not appear.</li>
           <li>Browser security policies, local-network permissions and router settings can affect discovery.</li>
@@ -688,7 +688,7 @@ th{background:var(--surface-subtle)}
         <p>Local network discovery depends on browser support, device settings and the rules on your Wi-Fi or router.</p>
       </div>
       <div class="faq-list">
-        <details><summary>The local IP address is not detected</summary><p>Try a current browser, reload while connected to the target network and review browser permissions. Some browsers limit the local network information exposed to web pages.</p></details>
+        <details><summary>The local IP address is not detected</summary><p>Try a current browser and reload while connected to the target network. Some browsers hide the private IPv4 address behind an mDNS hostname; browser permissions can also limit network access.</p></details>
         <details><summary>Known devices do not appear</summary><p>Confirm that the devices are on the same subnet and that the Wi-Fi does not enable client isolation. A device that does not answer HTTP requests on port 80 may not appear as Online.</p></details>
         <details><summary>The scan is slow</summary><p>Test a smaller host range first. Increase concurrency gradually and choose a timeout that gives slower devices enough time to respond.</p></details>
         <details><summary>Results change between scans</summary><p>Network conditions, device sleep states, firewalls and temporary request failures can change the outcome. Treat the list as a best-effort snapshot, not a permanent inventory.</p></details>
@@ -714,8 +714,9 @@ th{background:var(--surface-subtle)}
       <div class="faq-list">
         <details><summary>Does LanScanner find every device?</summary><p>No. It checks selected IPv4 addresses using browser HTTP requests on port 80. Devices that do not respond to those requests may not appear.</p></details>
         <details><summary>Does it perform a port scan?</summary><p>No. It checks HTTP reachability on port 80 only. It does not scan other ports or perform a security audit.</p></details>
+        <details><summary>Why is Chrome asking to access my local network?</summary><p>Recent Chrome versions can require Local network permission before a website can send requests to devices on your Wi-Fi. Allow access when starting a scan. If it was blocked earlier, change this site’s Local network permission in Chrome site settings and reload.</p></details>
         <details><summary>Why can a reachable device appear as Active or Responded?</summary><p>Those labels describe quick or delayed request errors. They can indicate reachability, but they are not conclusive device status.</p></details>
-        <details><summary>Why is my local IP address not detected?</summary><p>Some browsers limit the local network information exposed to web pages. Try a current browser, reload while connected to the target network and review any local-network permissions.</p></details>
+        <details><summary>Why is my local IP address not detected?</summary><p>Some browsers hide the private IPv4 address behind an mDNS hostname or restrict local network information. Try a current browser and reload while connected to the target network. A scan cannot start unless the browser exposes a usable private IPv4 address.</p></details>
         <details><summary>Can I scan a network I do not own?</summary><p>Only scan networks where you have permission to perform these checks.</p></details>
       </div>
     </section>
