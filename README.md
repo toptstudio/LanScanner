@@ -13,7 +13,7 @@ The scanner runs in the browser. It does not require an account or an applicatio
 ## Features
 
 - Automatic local IPv4 address detection where the browser permits it
-- Host range selection from 1 to 254 within the detected subnet
+- Configurable host offsets within a selected IPv4 subnet prefix (/16–/30)
 - Concurrent HTTP probes with an adjustable timeout
 - Nearby-host-first scan order
 - Live results table with response status
@@ -28,7 +28,7 @@ The scanner runs in the browser. It does not require an account or an applicatio
 3. Adjust the probe timeout and concurrent probe count if needed.
 4. Select **Begin Discovery** and review the results as they appear.
 
-The local IP detection step must succeed before host probes begin. Browser permissions and network security settings can prevent local network requests. Recent Chrome versions may ask for Local network permission before probes can reach devices on your Wi-Fi; allow access for the site to scan.
+The scanner attempts to detect a private IPv4 address through browser WebRTC. When the address is not exposed, enter it manually. The browser does not expose the subnet mask, so confirm the configurable CIDR prefix before scanning. Recent Chrome versions may ask for Local network permission; allow it for the site to scan.
 
 ## Understanding the results
 
@@ -36,19 +36,18 @@ LanScanner uses browser HTTP requests to check port 80 on selected IPv4 addresse
 
 | Result | Meaning |
 |---|---|
-| Online | The browser request completed with a response. |
-| Active | The request failed quickly, which can indicate that the host is reachable but port 80 is closed. |
-| Responded | The request returned a delayed network error; the host may be reachable. |
-| Timeout | No response arrived before the selected timeout. This does not prove that the device is offline. |
+| Responded | The browser request completed on port 80. The browser does not expose the response status to this cross-origin check. |
+| Timeout | No response arrived before the selected timeout. The host may be offline, filtered or too slow to answer. |
+| Unconfirmed | The browser could not confirm a response. A permission block, browser restriction, closed port or network error may be responsible. |
 
 These results are best-effort. They are not a complete inventory of every device on the network.
 
 ## Limitations
 
-- The scan assumes a /24 network by using the first three IPv4 octets; networks with other subnet masks may produce incomplete or incorrect results. Arbitrary CIDR ranges are not supported.
+- The scan accepts a private IPv4 address and a configurable /16–/30 CIDR prefix. The browser does not provide the subnet mask automatically; users must confirm the prefix. Each run is limited to 4,096 selected host offsets.
 - It checks HTTP reachability on port 80; it does not scan other ports.
 - It does not identify hostnames, device models or MAC addresses.
-- Devices that block requests or do not answer browser HTTP probes may not appear.
+- Devices that block requests or do not answer browser HTTP probes may not appear. Failed browser requests are reported as Unconfirmed rather than treated as proof that a device is active or offline.
 - Browser security policies, local network permissions, guest Wi-Fi isolation and firewalls can affect the scan.
 - The app interface can load from its offline cache after a successful online visit. Finding devices still requires an active connection to the local network.
 
