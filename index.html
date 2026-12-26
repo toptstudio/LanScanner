@@ -511,6 +511,26 @@ th{background:var(--surface-subtle)}
 @media(prefers-reduced-motion:reduce){
  .faq-list summary:after{transform:translateY(-50%)}
 }
+
+.outbound-dialog{width:min(440px,calc(100% - 28px));max-width:440px;max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px rgba(12,24,40,.25)}
+.outbound-dialog::backdrop{background:rgba(8,16,29,.52);backdrop-filter:blur(3px)}
+.outbound-dialog-content{padding:23px 24px 17px}
+.outbound-dialog h2{margin:0 0 9px;color:var(--ink);font-size:1.13rem;font-weight:780;line-height:1.3;letter-spacing:-.025em}
+.outbound-dialog p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.7}
+.outbound-dialog-destination{display:block;overflow-wrap:anywhere;margin-top:13px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--blue);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;line-height:1.55;white-space:normal}
+.outbound-dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;padding:0 24px 21px}
+.outbound-dialog-actions button{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:9px;font:inherit;font-size:.81rem;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.outbound-dialog-actions button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.outbound-stay{border-color:var(--line)!important;background:var(--paper);color:var(--ink)}
+.outbound-stay:hover{border-color:var(--blue)!important;background:var(--page)}
+.outbound-continue{border-color:var(--button-blue)!important;background:var(--button-blue);color:var(--button-text)}
+.outbound-continue:hover{border-color:var(--blue-hover)!important;background:var(--blue-hover)}
+@media(max-width:640px){
+ .outbound-dialog{width:calc(100% - 24px);border-radius:13px}
+ .outbound-dialog-content{padding:20px 18px 15px}
+ .outbound-dialog-actions{padding:0 18px 18px}
+ .outbound-dialog-actions button{flex:1}
+}
 </style></head>
 
 <body>
@@ -738,6 +758,17 @@ th{background:var(--surface-subtle)}
     <nav aria-label="Footer navigation"><a href="https://toptstudio.xyz/">Topt Studio</a><a href="privacy.html">Privacy</a><a href="#about">About</a><a href="mailto:toptstudio@gmail.com">Contact</a><a href="https://github.com/toptstudio/LanScanner">Source code</a></nav>
   </div>
 </footer>
+<dialog class="outbound-dialog" id="outboundDialog" aria-labelledby="outboundDialogTitle" aria-describedby="outboundDialogMessage">
+  <div class="outbound-dialog-content">
+    <h2 id="outboundDialogTitle">Leave LanScanner?</h2>
+    <p id="outboundDialogMessage">You are about to open a destination outside LanScanner. Continue only if you intended to open this link.</p>
+    <code class="outbound-dialog-destination" id="outboundDestination"></code>
+  </div>
+  <div class="outbound-dialog-actions">
+    <button type="button" class="outbound-stay" id="outboundStay">Stay here</button>
+    <button type="button" class="outbound-continue" id="outboundContinue">Continue</button>
+  </div>
+</dialog>
 
 <script>(()=> {
  const aside=document.querySelector('.guide-contents,.contents');
@@ -865,4 +896,80 @@ th{background:var(--surface-subtle)}
  }
 })();</script>
 
+<script>(()=> {
+ const dialog=document.getElementById('outboundDialog');
+ const title=document.getElementById('outboundDialogTitle');
+ const message=document.getElementById('outboundDialogMessage');
+ const destinationLabel=document.getElementById('outboundDestination');
+ const stay=document.getElementById('outboundStay');
+ const proceed=document.getElementById('outboundContinue');
+ if(!dialog||!title||!message||!destinationLabel||!stay||!proceed)return;
+
+ let pending=null;
+ const openDestination=(url,newTab,isEmail,isPhone)=>{
+  pending={href:url.href,newTab:newTab&&!isEmail&&!isPhone};
+  if(isEmail){
+   title.textContent='Open your email app?';
+   message.textContent='This will open your email app to continue to the address below.';
+   destinationLabel.textContent=url.href;
+  }else if(isPhone){
+   title.textContent='Open your phone app?';
+   message.textContent='This will open your phone app using the number below.';
+   destinationLabel.textContent=url.href;
+  }else{
+   title.textContent='Leave LanScanner?';
+   message.textContent='You are about to open this external destination. Continue only if you intended to visit it.';
+   destinationLabel.textContent=url.href;
+  }
+  if(typeof dialog.showModal==='function'){
+   dialog.showModal();
+   stay.focus();
+   return;
+  }
+  const confirmed=window.confirm(message.textContent+'\n\n'+url.href);
+  const next=pending;
+  pending=null;
+  if(confirmed&&next)navigate(next);
+ };
+ const navigate=target=>{
+  if(target.newTab){
+   window.open(target.href,'_blank','noopener,noreferrer');
+  }else{
+   window.location.assign(target.href);
+  }
+ };
+ const confirmLink=event=>{
+  if(event.defaultPrevented)return;
+  const anchor=event.target instanceof Element?event.target.closest('a[href]'):null;
+  if(!anchor||anchor.hasAttribute('download'))return;
+  const rawHref=anchor.getAttribute('href');
+  if(!rawHref||rawHref.startsWith('#'))return;
+  let url;
+  try{url=new URL(rawHref,window.location.href)}
+  catch{return}
+  const isEmail=url.protocol==='mailto:';
+  const isPhone=url.protocol==='tel:';
+  const isWeb=(url.protocol==='http:'||url.protocol==='https:')&&url.origin!==window.location.origin;
+  if(!isEmail&&!isPhone&&!isWeb)return;
+  event.preventDefault();
+  if(pending&&dialog.open)return;
+  const newTab=anchor.target==='_blank'||event.metaKey||event.ctrlKey||event.shiftKey||event.button===1;
+  openDestination(url,newTab,isEmail,isPhone);
+ };
+ document.addEventListener('click',confirmLink);
+ document.addEventListener('auxclick',event=>{
+  if(event.button===1)confirmLink(event);
+ });
+ stay.addEventListener('click',()=>{
+  pending=null;
+  dialog.close();
+ });
+ proceed.addEventListener('click',()=>{
+  const target=pending;
+  pending=null;
+  dialog.close();
+  if(target)navigate(target);
+ });
+ dialog.addEventListener('close',()=>{pending=null});
+})();</script>
 </body></html>
