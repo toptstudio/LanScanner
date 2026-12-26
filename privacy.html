@@ -1,14 +1,260 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Privacy information for LanScanner, including browser processing, local network activity and third-party advertising services."><link rel="canonical" href="https://lanscanner.toptstudio.xyz/privacy.html"><title>Privacy Policy | LanScanner</title><style>:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#17212b;--muted:#526170;--line:#dce3ea;--accent:#2563eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{width:min(100% - 32px,850px);margin:auto}.top{padding:24px 0}.top a{color:var(--accent);text-decoration:none;font-weight:700}.paper{margin:22px 0 56px;padding:clamp(22px,5vw,42px);border:1px solid var(--line);border-radius:18px;background:var(--paper)}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;letter-spacing:-.04em;margin:0 0 8px}h2{font-size:1.2rem;margin:28px 0 8px}p{margin:0 0 14px}li{margin:5px 0}.muted{color:var(--muted);font-size:.9rem}footer{padding:0 0 35px;color:var(--muted);font-size:.9rem}footer a{margin-right:14px}
-/* Breadcrumb navigation */
-.breadcrumbs{margin:0 auto 14px;padding:12px 0 10px;font-size:.84rem;line-height:1.5;color:inherit}
-.breadcrumbs ol{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:0;padding:0;list-style:none}
-.breadcrumbs li{display:inline-flex;align-items:center;min-width:0}
-.breadcrumbs li+li::before{content:"›";margin:0 10px;opacity:.55}
-.breadcrumbs a{color:inherit;text-decoration:none;text-underline-offset:3px}
-.breadcrumbs a:hover{text-decoration:underline}
-.breadcrumbs [aria-current="page"]{font-weight:650;opacity:1}
-@media(max-width:600px){.breadcrumbs{font-size:.8rem;padding:10px 0 8px;margin-bottom:10px}.breadcrumbs li+li::before{margin-inline:7px}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f6f9"><meta name="author" content="Topt Studio"><meta name="robots" content="index,follow"><meta name="description" content="Privacy notice for LanScanner, covering local network scanning, browser storage, GitHub Pages hosting and Google AdSense advertising."><link rel="canonical" href="https://lanscanner.toptstudio.xyz/privacy.html"><title>Privacy Notice | LanScanner</title><meta property="og:type" content="website"><meta property="og:site_name" content="LanScanner"><meta property="og:title" content="Privacy Notice | LanScanner"><meta property="og:description" content="How LanScanner handles local network checks, browser storage, website hosting and Google advertising."><meta property="og:url" content="https://lanscanner.toptstudio.xyz/privacy.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Privacy Notice | LanScanner"><meta name="twitter:description" content="How LanScanner handles local network checks, browser storage, website hosting and Google advertising."><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><style>
+:root{color-scheme:light;--page:#f4f6f9;--paper:#fff;--ink:#142238;--muted:#5f6d80;--line:#dce3ec;--blue:#2563eb;--blue-dark:#1d4ed8;--blue-soft:#edf3ff;--navy:#14243a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}
+a,button{-webkit-tap-highlight-color:transparent}
+::selection{background:#dce8ff;color:#14243a}
+.wrap{width:min(1120px,calc(100% - 44px));margin-inline:auto}
+.skip-link{position:absolute;z-index:60;top:-60px;left:14px;padding:10px 14px;border-radius:9px;background:#fff;color:var(--ink);box-shadow:0 4px 16px rgba(15,23,42,.15)}
+.skip-link:focus{top:12px}
+.site-header{position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(220,227,236,.9);background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:70px}
+.brand{display:inline-flex;align-items:center;gap:11px;min-width:0;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:11px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:850;letter-spacing:-.04em}
+.brand-name{display:block;color:#14243a;font-size:.98rem;font-weight:800;line-height:1.15;letter-spacing:-.035em}
+.brand-by{display:block;margin-top:3px;color:#748196;font-size:.67rem;font-weight:550;line-height:1.2}
+.nav{display:flex;align-items:center;gap:23px}
+.nav a:not(.button){color:#58677b;font-size:.83rem;font-weight:650;text-decoration:none}
+.nav a:not(.button):hover{color:var(--blue)}
+.nav a[aria-current=page]{color:#1d4ed8!important}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 15px;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-size:.84rem;font-weight:750;line-height:1.2;box-shadow:0 5px 13px rgba(37,99,235,.16);transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+.button:hover{transform:translateY(-1px);border-color:var(--blue-dark);background:var(--blue-dark);box-shadow:0 8px 17px rgba(37,99,235,.2)}
+.button svg{width:15px;height:15px;flex:none}
+main{padding-bottom:64px}
+.page-intro{max-width:780px;margin:52px auto 30px}
+.page-intro h1{margin:0 0 13px;color:#14243a;font-size:clamp(2.5rem,5.4vw,3.8rem);font-weight:790;line-height:1.04;letter-spacing:-.065em;text-wrap:balance}
+.intro-copy{max-width:68ch;margin:0;color:#5d6b7f;font-size:1.02rem;line-height:1.78}
+.updated-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;color:#68768a;font-size:.76rem}
+.updated-label{display:inline-flex;align-items:center;min-height:26px;padding:4px 8px;border:1px solid #dce5f1;border-radius:6px;background:#fff;color:#44566f;font-weight:700}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 auto 34px;border-block:1px solid #dfe5ed}
+.summary-item{padding:16px 19px}
+.summary-item+.summary-item{border-left:1px solid #dfe5ed}
+.summary-item strong{display:block;color:#263a54;font-size:.8rem;font-weight:760}
+.summary-item p{margin:4px 0 0;color:#647389;font-size:.73rem;line-height:1.55}
+.policy-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:26px;align-items:start}
+.contents{position:sticky;top:92px;padding:17px 15px;border:1px solid #dfe5ed;border-radius:12px;background:#fff}
+.contents strong{display:block;margin:0 0 10px;color:#283b55;font-size:.78rem;font-weight:800}
+.contents nav{display:grid;gap:3px}
+.contents a{display:block;padding:7px 9px;border-radius:7px;color:#5c6c81;font-size:.74rem;font-weight:620;line-height:1.4;text-decoration:none}
+.contents a:hover{background:#f0f5ff;color:#1f56b6}
+.contents a:focus-visible{background:#eef4ff}
+.policy{min-width:0;padding:clamp(22px,4vw,38px);border:1px solid #dfe5ed;border-radius:15px;background:var(--paper);box-shadow:0 8px 24px rgba(20,38,64,.035)}
+.policy-section{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid #e9edf2;scroll-margin-top:96px}
+.policy-section:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.policy h2{margin:0 0 11px;color:#1c304b;font-size:1.22rem;font-weight:770;line-height:1.3;letter-spacing:-.03em}
+.policy h3{margin:19px 0 7px;color:#30445f;font-size:.94rem;font-weight:750;line-height:1.45}
+.policy p{max-width:72ch;margin:0 0 12px;color:#58697e;font-size:.88rem;line-height:1.8}
+.policy p:last-child{margin-bottom:0}
+.policy ul{display:grid;gap:8px;margin:10px 0 14px;padding-left:21px;color:#58697e}
+.policy li{padding-left:3px;font-size:.86rem;line-height:1.75}
+.policy a{color:#2159b9;font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}
+.policy a:hover{color:#153f8e}
+.notice{margin:15px 0 0;padding:14px 16px;border:1px solid #dce6f4;border-radius:9px;background:#f1f6ff;color:#465d7b;font-size:.81rem;line-height:1.7}
+.notice strong{color:#204d94}
+.data-list{display:grid;gap:0;margin:13px 0 0;border-top:1px solid #e8edf3}
+.data-row{display:grid;grid-template-columns:165px minmax(0,1fr);gap:17px;padding:13px 0;border-bottom:1px solid #e8edf3}
+.data-row dt{color:#30445f;font-size:.81rem;font-weight:750}
+.data-row dd{margin:0;color:#5d6d81;font-size:.82rem;line-height:1.7}
+.policy-end{padding:20px;border:1px solid #dce5f1;border-radius:11px;background:#f8faff}
+.policy-end p{margin:0}
+.site-footer{padding:22px 0 31px;border-top:1px solid #dfe5ed;color:#778599;font-size:.75rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.footer-inner nav{display:flex;flex-wrap:wrap;gap:15px}
+.footer-inner a{color:#63738a;text-decoration:none}
+.footer-inner a:hover{color:var(--blue);text-decoration:underline}
+:focus-visible{outline:3px solid #76a0ed;outline-offset:3px}
+@media(max-width:900px){
+.page-intro{margin-top:39px}
+.policy-layout{grid-template-columns:1fr;gap:13px}
+.contents{position:static;padding:13px 14px}
+.contents nav{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin}
+.contents a{flex:none;padding:7px 10px;border:1px solid #e3e9f1;border-radius:999px;background:#fff;white-space:nowrap}
+.contents strong{margin-bottom:8px}
+}
+@media(max-width:620px){
+.wrap{width:calc(100% - 28px)}
+.header-inner{min-height:64px}
+.brand-mark{width:35px;height:35px}
+.brand-name{font-size:.92rem}
+.brand-by{font-size:.64rem}
+.nav{gap:0}
+.nav a:not(.button){display:none}
+.nav .button{min-height:39px;padding:8px 11px;font-size:.76rem}
+main{padding-bottom:48px}
+.page-intro{margin:30px auto 22px}
+.page-intro h1{font-size:clamp(2.2rem,10vw,3.05rem)}
+.intro-copy{font-size:.91rem;line-height:1.75}
+.updated-line{margin-top:15px;font-size:.72rem}
+.summary{grid-template-columns:1fr;margin-bottom:22px}
+.summary-item{padding:12px 3px}
+.summary-item+.summary-item{border-top:1px solid #dfe5ed;border-left:0}
+.summary-item p{font-size:.7rem}
+.policy{padding:21px 18px;border-radius:12px}
+.policy-section{padding-bottom:21px;margin-bottom:21px}
+.policy h2{font-size:1.11rem}
+.policy p,.policy li{font-size:.82rem;line-height:1.75}
+.policy h3{font-size:.88rem}
+.data-row{grid-template-columns:1fr;gap:3px;padding:11px 0}
+.data-row dt{font-size:.77rem}
+.data-row dd{font-size:.79rem}
+.notice{padding:12px 13px;font-size:.77rem}
+.footer-inner{align-items:flex-start;flex-direction:column;gap:10px}
+.footer-inner nav{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner","item":"https://lanscanner.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
-</head><body><header class="wrap top"><a href="./">← LanScanner</a></header><main class="wrap">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="https://toptstudio.xyz/">Topt Studio</a></li><li><a href="./">LanScanner</a></li><li aria-current="page">Privacy Policy</li></ol></nav>
-<article class="paper"><h1>Privacy Policy</h1><p class="muted">For LanScanner · Last updated: December 25, 2026</p><p>This notice explains how the LanScanner website and browser tool handle information. The tool is operated by Topt Studio. The website does not require a user account to use the core tool.</p><h2>How the tool handles your information</h2><p>When a visitor starts a scan, the browser sends HTTP requests directly to the local IPv4 addresses within the selected range. Local devices, routers or firewalls may receive and log these requests. Scan results are displayed in the browser and are not uploaded to a LanScanner application server.</p><p>Processing in your browser does not mean that the entire website is offline. Your browser still requests the website files and any third-party resources loaded by a page. Your browser, operating system, network provider or other services may process technical information as part of normal web use.</p><h2>Google advertising and third-party services</h2><p>The informational homepage may load Google AdSense advertising code. If advertising is enabled and ads are served, Google and its advertising partners may use cookies, device identifiers, IP addresses or similar technologies to provide, measure and protect advertising, subject to their own policies and applicable law. The application page is kept separate from the guide page and does not load the AdSense script.</p><p>Learn more about <a href="https://policies.google.com/technologies/ads">how Google uses information from sites or apps that use its services</a> and manage ad personalization through <a href="https://myadcenter.google.com/">Google My Ad Center</a>.</p><h2>Cookies, browser storage and offline support</h2><p>The site may use browser caching and service-worker storage to make the application shell available after a successful visit. This data is stored by the browser on your device. Google advertising services may use their own cookies or similar technologies when ads are served. Browser settings allow you to manage or clear locally stored site data and cookies.</p><h2>Information shared with Topt Studio</h2><p>The core tool does not ask you to create an account or submit the files you work with to a Topt Studio processing server. When you contact Topt Studio by email, the information in your message and email address will be used to respond to your request.</p><h2>External websites</h2><p>The site may link to GitHub, Google services and other external websites. Those services are operated by their respective providers and have separate privacy notices. Review those notices before using external services.</p><h2>Children's privacy</h2><p>The tool is a general-purpose utility and is not designed to collect personal information from children. Do not submit personal or sensitive information through external services or communications unless necessary.</p><h2>Changes to this notice</h2><p>This policy may be updated when site features, advertising arrangements or legal requirements change. The latest update date is shown at the top of this page.</p><h2>Contact</h2><p>For questions about this privacy notice, contact <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p></article></main><footer class="wrap">© 2026 Topt Studio · <a href="./">Home and guide</a><a href="app.html">Open the tool</a><a href="mailto:toptstudio@gmail.com">Contact</a></footer></body></html>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to privacy notice</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="LanScanner home">
+      <span class="brand-mark" aria-hidden="true">LS</span>
+      <span><span class="brand-name">LanScanner</span><span class="brand-by">by Topt Studio</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="./">Home</a>
+      <a href="./#how-to">How it works</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a class="button" href="app.html">Open scanner
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+<main id="main-content" class="wrap">
+  <header class="page-intro">
+    <h1>Privacy, explained clearly.</h1>
+    <p class="intro-copy">This notice explains what happens when you visit LanScanner, run a local network check, or use the informational pages. The scanner works in your browser, but website hosting and advertising can still involve third-party services.</p>
+    <div class="updated-line"><span class="updated-label">Privacy notice</span><span>Last updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+  </header>
+
+  <section class="summary" aria-label="Privacy at a glance">
+    <div class="summary-item"><strong>Network scans</strong><p>Run in your browser. Scan results are not sent to a LanScanner application server.</p></div>
+    <div class="summary-item"><strong>Website hosting</strong><p>The public site is published with GitHub Pages, which has its own privacy practices.</p></div>
+    <div class="summary-item"><strong>Advertising</strong><p>Google AdSense is loaded on the informational homepage, not in the scanner or this notice.</p></div>
+  </section>
+
+  <div class="policy-layout">
+    <aside class="contents">
+      <strong>On this page</strong>
+      <nav aria-label="Privacy notice contents">
+        <a href="#operator">Who operates LanScanner</a>
+        <a href="#scanning">Network scanning</a>
+        <a href="#not-uploaded">What is not uploaded</a>
+        <a href="#hosting">Website hosting</a>
+        <a href="#advertising">Google advertising</a>
+        <a href="#storage">Cookies and storage</a>
+        <a href="#retention">Retention</a>
+        <a href="#email-links">Email and external links</a>
+        <a href="#children">Children</a>
+        <a href="#choices">Your choices</a>
+        <a href="#changes">Changes and contact</a>
+      </nav>
+    </aside>
+
+    <article class="policy">
+      <section class="policy-section" id="operator">
+        <h2>Who operates LanScanner</h2>
+        <p>LanScanner is a browser-based local IPv4 reachability utility operated by Topt Studio. The website does not require an account to use the scanner. This notice covers the public website, the informational homepage and the browser tool at <a href="app.html">app.html</a>.</p>
+      </section>
+
+      <section class="policy-section" id="scanning">
+        <h2>What happens when you scan your network</h2>
+        <p>The scanner performs its checks from your browser. It does not send your selected host range to a Topt Studio scanning service.</p>
+        <dl class="data-list">
+          <div class="data-row"><dt>Local address detection</dt><dd>The app asks the browser for local IPv4 information so it can derive the subnet. Browser privacy protections may hide or limit this information, and detection may fail on some devices.</dd></div>
+          <div class="data-row"><dt>Host checks</dt><dd>When discovery runs, the browser sends HTTP requests to addresses in the selected host range on port 80. The requests go to those local network addresses, not to a LanScanner application server.</dd></div>
+          <div class="data-row"><dt>Router checks</dt><dd>The app also makes best-effort HTTP checks against likely gateway or router addresses to see whether a web interface responds. These checks can include the detected subnet's likely gateway and a short list of common private gateway addresses.</dd></div>
+          <div class="data-row"><dt>Results and diagnostics</dt><dd>Response states, timings and diagnostic entries are held in the page while it is open so the interface can display them. The current app code does not save scan results to an account or upload them to a Topt Studio processing endpoint.</dd></div>
+        </dl>
+        <p class="notice"><strong>Local network visibility:</strong> Devices, routers, firewalls or other equipment on your network may receive and log the HTTP requests. Their logging and retention are controlled by those devices and their providers, not by LanScanner.</p>
+      </section>
+
+      <section class="policy-section" id="not-uploaded">
+        <h2>What the scanner does not upload</h2>
+        <p>The current scanner implementation has no account system or application backend for collecting scan results. It does not send the discovered addresses, response states or in-page diagnostic log to Topt Studio servers. The app source also does not use first-party cookies, Local Storage, Session Storage or IndexedDB to save scan results.</p>
+        <p>This does not mean that every part of visiting the website is local. Your browser still requests website files from the hosting provider, and the informational homepage loads a third-party advertising script as described below.</p>
+      </section>
+
+      <section class="policy-section" id="hosting">
+        <h2>Website hosting and technical request information</h2>
+        <p>LanScanner is published using GitHub Pages. When your browser requests the site, GitHub may process technical and usage information as part of providing and securing its service. GitHub's privacy statement describes information that can include IP address, device and session details, request dates and times, referring sites, pages viewed and links clicked.</p>
+        <p>GitHub operates this hosting service independently of Topt Studio. Its handling, security measures and retention practices are described in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+      </section>
+
+      <section class="policy-section" id="advertising">
+        <h2>Google advertising and third-party services</h2>
+        <p>The informational homepage (<a href="./">index.html</a>) loads the Google AdSense advertising tag. The scanner page (<a href="app.html">app.html</a>) and this privacy page do not include that AdSense tag in their current source.</p>
+        <p>When a page loads Google advertising code, your browser may send information such as the page URL and IP address to Google. Google may set or read cookies and use similar technologies for advertising delivery, ad measurement, fraud prevention and, depending on available settings, ad personalization. AdSense documentation explains that cookies can be used to help select relevant ads, measure campaign performance and avoid repeatedly showing ads.</p>
+        <p>Google-certified advertising partners or other vendors may also process information or use cookies, web beacons, IP addresses or similar identifiers in connection with ads, depending on the ad request and applicable settings. Topt Studio does not control the data practices of those providers.</p>
+        <ul>
+          <li><a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a></li>
+          <li><a href="https://support.google.com/adsense/answer/7549925">How AdSense uses cookies</a></li>
+          <li><a href="https://myadcenter.google.com/">Google My Ad Center and ad personalization controls</a></li>
+        </ul>
+        <p>Turning off ad personalization does not necessarily stop all advertising-related processing. Google explains that information may still be used for purposes such as measuring ads and preventing fraud or abuse.</p>
+      </section>
+
+      <section class="policy-section" id="storage">
+        <h2>Cookies, browser storage and offline support</h2>
+        <h3>LanScanner's browser storage</h3>
+        <p>The app registers a service worker. The service worker uses the browser's Cache Storage to keep copies of same-origin pages and selected application files so the site shell can be available after a successful visit. This is browser-managed file caching; it is separate from the scan results and diagnostic entries held in page memory.</p>
+        <p>The current scanner code does not intentionally create first-party cookies or store scan data in Local Storage, Session Storage or IndexedDB. Clearing the site's stored data in your browser removes its cached files and may mean the pages need to be loaded online again before offline access is available.</p>
+        <h3>Advertising technologies</h3>
+        <p>Google advertising code on the informational homepage may use cookies and similar technologies as described in Google's documentation. Your browser settings can control or clear cookies, although blocking them may affect advertising features and does not necessarily prevent all requests to third-party services.</p>
+      </section>
+
+      <section class="policy-section" id="retention">
+        <h2>How long information is kept</h2>
+        <ul>
+          <li><strong>Scan data:</strong> Results and diagnostic entries are held in the open page's memory and are cleared when the page is reloaded or closed. They are not stored in a LanScanner user account or application database.</li>
+          <li><strong>Cached website files:</strong> Browser Cache Storage may keep website and app files until the cache is updated or you clear the site's stored data.</li>
+          <li><strong>Hosting and advertising:</strong> GitHub, Google and any participating advertising providers set their own retention periods under their respective policies.</li>
+          <li><strong>Network equipment:</strong> Your router, firewall or local devices may keep their own request logs under settings we cannot control.</li>
+        </ul>
+        <p>Topt Studio does not set a retention period for data held independently by those third-party providers or by your local network equipment.</p>
+      </section>
+
+      <section class="policy-section" id="email-links">
+        <h2>Email and links to other websites</h2>
+        <p>If you email Topt Studio, we receive the email address and the information you choose to include in your message. We use it to read and respond to your enquiry. Your email provider also handles the message under its own privacy and retention practices.</p>
+        <p>LanScanner links to external services such as GitHub and Google. When you follow those links, the provider's own website and privacy notice apply. A link from LanScanner does not mean that Topt Studio controls that external service.</p>
+      </section>
+
+      <section class="policy-section" id="children">
+        <h2>Children's privacy</h2>
+        <p>LanScanner is a general-purpose network utility and is not designed to collect personal information from children. The scanner does not ask users to create an account or submit personal details. Parents or guardians should supervise children's use of network tools and external websites.</p>
+      </section>
+
+      <section class="policy-section" id="choices">
+        <h2>Your choices and privacy requests</h2>
+        <ul>
+          <li>Use your browser's privacy settings to manage cookies and clear LanScanner's cached site data.</li>
+          <li>Use <a href="https://myadcenter.google.com/">Google My Ad Center</a> to review Google's ad personalization settings. These settings affect Google's advertising personalization, not every form of technical processing.</li>
+          <li>Choose not to use the scanner if you do not want it to send HTTP requests to local network addresses.</li>
+          <li>For questions or privacy requests relating to LanScanner, contact Topt Studio using the email address below. We will review and respond to requests as required by applicable law.</li>
+        </ul>
+        <p>Privacy rights and consent requirements can differ depending on where you live. This notice describes the current website implementation; it does not replace any choices or notices that a third-party provider must present under its own policies.</p>
+      </section>
+
+      <section class="policy-section" id="changes">
+        <h2>Changes and contact</h2>
+        <p>This notice may be updated if the website, scanner, hosting arrangements or advertising services change. The date at the top of this page indicates when the notice was last revised.</p>
+        <div class="policy-end"><p>Questions about this notice or how LanScanner handles information? Email <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p></div>
+      </section>
+    </article>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Topt Studio · LanScanner</span>
+    <nav aria-label="Footer navigation"><a href="./">Home and guide</a><a href="app.html">Open scanner</a><a href="https://github.com/toptstudio/LanScanner">Source code</a><a href="mailto:toptstudio@gmail.com">Contact</a></nav>
+  </div>
+</footer>
+</body></html>
