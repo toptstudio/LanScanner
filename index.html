@@ -634,6 +634,11 @@ th{background:var(--surface-subtle)}
  .guide-contents a[aria-current=location]{border-left-color:#9bbaff}
  .steps li:before{color:#a9c5ff}
 }
+
+.steps li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:start}
+.steps li:before{content:counter(step,decimal-leading-zero);display:block;grid-column:1;grid-row:1 / span 2;margin:2px 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--blue);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.7rem;font-weight:760;line-height:1.35;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.steps h3{grid-column:2;align-self:start;margin:0 0 3px}
+.steps p{grid-column:2;margin:0}
 </style></head>
 
 <body>
