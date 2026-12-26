@@ -389,33 +389,58 @@ body{letter-spacing:.006em}
  .footer-inner a{color:#adbed3}
  ::selection{background:#294a78;color:#f4f8ff}
 }
-/* Persistent in-page navigation */
-.guide-contents{
- position:sticky;top:72px;z-index:24;margin:0 0 45px;padding:12px 0 14px;
- background:var(--page);border-bottom:1px solid var(--line)
+/* Refined guide section navigation */
+.content.guide-layout{
+ width:min(1160px,100%);display:grid;grid-template-columns:188px minmax(0,1fr);
+ gap:clamp(30px,5vw,72px);align-items:start
 }
-.guide-contents-heading{margin-bottom:8px;color:#61738a;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.guide-contents nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 17px}
-.guide-contents a{display:block;min-width:0;padding:5px 0;color:#5b6d84;font-size:.77rem;font-weight:650;line-height:1.45;text-decoration:none;transition:color .15s}
-.guide-contents a:hover,.guide-contents a[aria-current=location]{color:#1e56ad}
-.guide-contents a[aria-current=location]{font-weight:780}
+.guide-sections{width:100%;max-width:930px;min-width:0}
+.guide-contents{position:sticky;top:104px;align-self:start;min-width:0;margin:0;padding:0;background:transparent}
+.guide-contents .page-nav{display:block}
+.guide-contents .page-nav-summary{display:none}
+.guide-contents nav{display:flex;flex-direction:column;gap:2px;padding-left:0;border-left:1px solid var(--line)}
+.guide-contents a{
+ display:block;min-width:0;margin-left:-1px;padding:7px 10px;border-left:2px solid transparent;
+ color:#738198;font-size:.76rem;font-weight:610;line-height:1.45;text-decoration:none;transition:color .15s,border-color .15s
+}
+.guide-contents a:hover{color:#315f9f}
+.guide-contents a[aria-current=location]{border-left-color:#4778bd;color:#244f8d;font-weight:750}
 .guide-contents a:focus-visible{outline:2px solid #4d7dce;outline-offset:3px}
-.section{scroll-margin-top:174px}
+.guide-sections .section{scroll-margin-top:112px}
 @media(prefers-color-scheme:dark){
- .guide-contents{background:var(--page);border-color:#2b3b51}
- .guide-contents-heading{color:#a4b5ca}
- .guide-contents a{color:#b3c2d5}
- .guide-contents a:hover,.guide-contents a[aria-current=location]{color:#b8ceff}
+ .guide-contents nav{border-color:#34445a}
+ .guide-contents a{color:#9cacc1}
+ .guide-contents a:hover,.guide-contents a[aria-current=location]{color:#b6ccf5}
+ .guide-contents a[aria-current=location]{border-left-color:#8eaff0}
 }
-@media(max-width:700px){
- .guide-contents{top:65px;margin-bottom:34px;padding:9px 0 11px}
- .guide-contents-heading{margin-bottom:5px}
- .guide-contents nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 13px;max-height:24vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
- .guide-contents a{padding:6px 0;font-size:.74rem}
- html{scroll-padding-top:calc(92px + 25vh)}
- .section{scroll-margin-top:calc(92px + 25vh)}
+@media(max-width:940px){
+ .content.guide-layout{grid-template-columns:1fr;gap:18px}
+ .guide-contents{top:64px;z-index:28;margin:0;padding:0;background:var(--page)}
+ .guide-contents .page-nav{border-bottom:1px solid var(--line)}
+ .guide-contents .page-nav-summary{
+  display:flex;align-items:center;gap:9px;min-height:43px;padding:4px 0;cursor:pointer;list-style:none
+ }
+ .guide-contents .page-nav-summary::-webkit-details-marker{display:none}
+ .guide-contents .page-nav-kicker{color:#8492a6;font-size:.67rem;font-weight:750;letter-spacing:.045em}
+ .guide-contents .page-nav-current{overflow:hidden;color:var(--ink);font-size:.76rem;font-weight:720;text-overflow:ellipsis;white-space:nowrap}
+ .guide-contents .page-nav-summary svg{width:15px;height:15px;flex:none;margin-left:auto;color:#7788a0;transition:transform .16s}
+ .guide-contents .page-nav[open] .page-nav-summary svg{transform:rotate(180deg)}
+ .guide-contents nav{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 18px;
+  max-height:34vh;overflow-y:auto;overscroll-behavior:contain;padding:6px 0 11px;
+  border:0;border-top:1px solid var(--line)
+ }
+ .guide-contents a{margin:0;padding:7px 2px;border:0;color:var(--muted);font-size:.74rem}
+ .guide-contents a[aria-current=location]{color:var(--blue);font-weight:760}
+ .guide-sections .section{scroll-margin-top:116px}
 }
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
+@media(max-width:420px){
+ .guide-contents nav{column-gap:11px}
+ .guide-contents a{font-size:.72rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .guide-contents a,.guide-contents .page-nav-summary svg{transition:none}
+}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
 </head>
 
 <body>
@@ -511,19 +536,26 @@ body{letter-spacing:.006em}
     </div>
   </section>
 
-  <div class="content">
+  <div class="content guide-layout">
     <aside class="guide-contents" aria-label="Guide section navigation">
-      <div class="guide-contents-heading">On this page</div>
-      <nav aria-label="Guide sections">
-        <a href="#how-to"><span>How it works</span></a>
-        <a href="#results"><span>Result guide</span></a>
-        <a href="#limits"><span>Limitations</span></a>
-        <a href="#troubleshooting"><span>Troubleshooting</span></a>
-        <a href="#privacy"><span>Privacy</span></a>
-        <a href="#faq"><span>FAQs</span></a>
-        <a href="#about"><span>About</span></a>
-      </nav>
+      <details class="page-nav" open>
+        <summary class="page-nav-summary">
+          <span class="page-nav-kicker">On this page</span>
+          <span class="page-nav-current" data-current-label>How it works</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <nav id="guide-nav-list" aria-label="Guide sections">
+          <a href="#how-to"><span>How it works</span></a>
+          <a href="#results"><span>Result guide</span></a>
+          <a href="#limits"><span>Limitations</span></a>
+          <a href="#troubleshooting"><span>Troubleshooting</span></a>
+          <a href="#privacy"><span>Privacy</span></a>
+          <a href="#faq"><span>FAQs</span></a>
+          <a href="#about"><span>About</span></a>
+        </nav>
+      </details>
     </aside>
+    <div class="guide-sections">
     <section class="section" id="how-to">
       <div class="section-heading">
         <h2>From network to results in three steps.</h2>
@@ -627,6 +659,7 @@ body{letter-spacing:.006em}
       </div>
       <p class="about-meta">LanScanner is a Topt Studio browser utility for lightweight local IPv4 reachability checks. Questions: <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>. <a href="https://github.com/toptstudio/LanScanner">View the source code</a>.</p>
     </section>
+    </div>
   </div>
 </main>
 <footer class="site-footer">
@@ -636,26 +669,70 @@ body{letter-spacing:.006em}
   </div>
 </footer>
 
-<script>
-(()=> {
- const nav=document.querySelector('.guide-contents nav');
- if(!nav||!('IntersectionObserver' in window))return;
+<script>(()=> {
+ const aside=document.querySelector('.guide-contents,.contents');
+ if(!aside)return;
+ const details=aside.querySelector('.page-nav');
+ const summary=aside.querySelector('.page-nav-summary');
+ const currentLabel=aside.querySelector('[data-current-label]');
+ const nav=aside.querySelector('nav');
+ if(!details||!summary||!nav)return;
  const links=[...nav.querySelectorAll('a[href^="#"]')];
- const sections=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
- const activate=id=>links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
- const observer=new IntersectionObserver(entries=>{
-  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-  if(visible.length)activate(visible[0].target.id);
- },{rootMargin:'-20% 0px -65% 0px',threshold:0});
- sections.forEach(s=>observer.observe(s));
- const initial=decodeURIComponent(location.hash.slice(1));
- if(sections.some(s=>s.id===initial))activate(initial);
- else if(sections[0])activate(sections[0].id);
+ const sections=links.map(link=>document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
+ if(!links.length||!sections.length)return;
+ const mobile=window.matchMedia('(max-width: 940px)');
+ const setDisclosure=()=>{details.open=!mobile.matches};
+ setDisclosure();
+ if(mobile.addEventListener)mobile.addEventListener('change',setDisclosure);
+ else mobile.addListener(setDisclosure);
+ const activate=id=>{
+  let activeLink=null;
+  links.forEach(link=>{
+   const active=link.hash==='#'+id;
+   if(active){link.setAttribute('aria-current','location');activeLink=link}
+   else link.removeAttribute('aria-current');
+  });
+  if(currentLabel&&activeLink)currentLabel.textContent=activeLink.textContent.trim();
+ };
+ const update=()=>{
+  const header=document.querySelector('.site-header');
+  const headerHeight=header?header.getBoundingClientRect().height:68;
+  const summaryHeight=mobile.matches?summary.getBoundingClientRect().height:0;
+  const line=headerHeight+summaryHeight+Math.min(90,window.innerHeight*.12)+8;
+  let active=sections[0];
+  for(const section of sections){
+   if(section.getBoundingClientRect().top<=line)active=section;
+   else break;
+  }
+  if(active)activate(active.id);
+ };
+ let scheduled=false;
+ const scheduleUpdate=()=>{
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{scheduled=false;update()});
+ };
+ links.forEach(link=>link.addEventListener('click',()=>{
+  const id=decodeURIComponent(link.hash.slice(1));
+  activate(id);
+  if(mobile.matches){
+   details.open=false;
+   summary.focus({preventScroll:true});
+  }
+ }));
+ window.addEventListener('scroll',scheduleUpdate,{passive:true});
+ window.addEventListener('resize',scheduleUpdate,{passive:true});
  window.addEventListener('hashchange',()=>{
   const id=decodeURIComponent(location.hash.slice(1));
-  if(sections.some(s=>s.id===id))activate(id);
+  if(sections.some(section=>section.id===id)){
+   activate(id);
+   scheduleUpdate();
+  }
  });
-})();
-</script>
+ const initial=decodeURIComponent(location.hash.slice(1));
+ if(sections.some(section=>section.id===initial))activate(initial);
+ scheduleUpdate();
+ requestAnimationFrame(scheduleUpdate);
+})();</script>
 
 </body></html>
