@@ -326,7 +326,6 @@ body{letter-spacing:.006em}
  .notice{padding-top:10px;font-size:.8rem}
 }
 </style><style id="privacy-footer-and-outbound-confirm">
-.contents nav a{grid-template-columns:2.2rem minmax(0,1fr);column-gap:10px}
 .footer-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
 .footer-brand{color:var(--ink);font-size:.82rem;font-weight:780;letter-spacing:-.015em;white-space:nowrap}
 .footer-inner nav{justify-content:center;gap:16px}
@@ -340,12 +339,11 @@ body{letter-spacing:.006em}
 .outbound-dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;padding:0 24px 21px}
 .outbound-dialog-actions button{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:9px;font:inherit;font-size:.81rem;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
 .outbound-dialog-actions button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.outbound-stay{border-color:var(--line-strong)!important;background:var(--surface);color:var(--ink)}
-.outbound-stay:hover{border-color:var(--blue)!important;background:var(--page)}
-.outbound-continue{border-color:var(--button-blue)!important;background:var(--button-blue);color:var(--button-text)}
-.outbound-continue:hover{border-color:var(--blue-hover)!important;background:var(--blue-hover)}
+.outbound-stay{border-color:var(--button-blue)!important;background:var(--button-blue);color:var(--button-text)}
+.outbound-stay:hover{border-color:var(--blue-hover)!important;background:var(--blue-hover)}
+.outbound-continue{border-color:#b91c1c!important;background:#b91c1c;color:#fff}
+.outbound-continue:hover{border-color:#991b1b!important;background:#991b1b}
 @media(max-width:640px){
- .contents nav a{grid-template-columns:2rem minmax(0,1fr);column-gap:9px}
  .footer-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand copyright" "nav nav";align-items:center;gap:13px 12px}
  .footer-brand{grid-area:brand}
  .footer-copyright{grid-area:copyright}
