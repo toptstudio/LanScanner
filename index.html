@@ -633,7 +633,7 @@ th{background:var(--surface-subtle)}
       </div>
       <ol class="steps">
         <li><h3>Connect to your Wi-Fi or LAN</h3><p>Open LanScanner in a current browser on a device connected to the network you are authorized to check.</p></li>
-        <li><h3>Set the host range</h3><p>The scanner reads a local IPv4 address and builds its scan range from the first three octets (a /24 assumption). Choose the first and last host values from 1 to 254; networks with other subnet masks may not be covered correctly.</p></li>
+        <li><h3>Set the host range</h3><p>The scanner tries to detect a private IPv4 address. Enter it manually when the browser hides it, then confirm the network prefix (CIDR); /24 is the default, with /16 to /30 supported. Choose the first and last host offsets within that subnet.</p></li>
         <li><h3>Begin discovery</h3><p>Adjust the timeout and concurrent probes, select Begin Discovery and review the addresses that respond as the scan runs.</p></li>
       </ol>
       <div class="permission-note"><strong>Scan responsibly.</strong> Only check networks you own or have permission to inspect. Browser security settings, local-network permissions and router isolation can affect discovery.</div>
