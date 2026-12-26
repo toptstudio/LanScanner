@@ -679,6 +679,20 @@ th{background:var(--surface-subtle)}
   align-items:center
  }
 }
+
+.steps li{grid-template-columns:28px minmax(0,1fr);column-gap:10px;row-gap:5px}
+.steps li:before{
+ display:grid;place-items:center;grid-column:1;grid-row:1 / span 2;
+ width:26px;height:26px;margin:1px 0 0;padding:0;
+ border:1px solid rgba(43,96,187,.2);border-radius:8px;
+ background:rgba(43,96,187,.08);color:var(--blue);
+ font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+ font-size:.66rem;font-weight:800;line-height:1;letter-spacing:0;
+ font-variant-numeric:tabular-nums
+}
+@media(prefers-color-scheme:dark){
+ .steps li:before{border-color:rgba(169,197,255,.22);background:rgba(169,197,255,.1);color:#a9c5ff}
+}
 </style></head>
 
 <body>
