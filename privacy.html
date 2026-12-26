@@ -355,6 +355,19 @@ body{letter-spacing:.006em}
 }
 
 .contents a{grid-template-columns:max-content minmax(0,1fr);column-gap:4px}
+
+@media(min-width:761px){
+ .nav{gap:4px;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+ .nav a:not(.button){display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 13px;border-radius:8px}
+ .nav a:not(.button):hover{background:var(--blue-soft);color:var(--blue-strong)}
+ .nav a[aria-current=page]{background:var(--blue-soft);color:var(--blue-strong)!important}
+ .nav a.button{min-height:40px;margin-left:4px;border-radius:9px}
+}
+.contents-number{display:inline-flex;align-items:center;justify-content:center;min-width:1.8em;min-height:1.55em;padding:2px 5px;border-radius:5px;background:var(--blue-soft);color:var(--blue-strong);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.64rem;font-weight:800;letter-spacing:.015em}
+.policy h2:before{display:inline-flex;align-items:center;min-height:1.55em;margin-bottom:9px;padding:3px 7px;border-radius:5px;background:var(--blue-soft);color:var(--blue-strong);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.64rem;line-height:1;letter-spacing:.025em}
+@media(prefers-color-scheme:dark){
+ .contents-number,.policy h2:before{background:#1a2d49;color:#b8ceff}
+}
 </style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to privacy notice</a>
@@ -501,7 +514,7 @@ body{letter-spacing:.006em}
       <section class="policy-section" id="changes">
         <h2>Changes and contact</h2>
         <p>This notice may be updated if the website, scanner, hosting arrangements or advertising services change. The date at the top of this page indicates when the notice was last revised.</p>
-        <div class="policy-end"><p>Questions about this notice or how LanScanner handles information?</p><p>Email <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p></div>
+        <div class="policy-end"><p>Questions about this notice or how LanScanner handles information?</p></div>
       </section>
     </article>
   </div>
