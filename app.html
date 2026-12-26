@@ -25,7 +25,9 @@ button:not(:disabled):active{transform:translateY(1px)}
 #results{width:100%;min-width:0;border-radius:0;overflow:visible}
 #results th{padding:12px 14px;font-size:.7em;letter-spacing:.06em}
 #results td{padding:13px 14px}
-#results td.ip{font-variant-numeric:tabular-nums;white-space:nowrap}
+#results td:first-child,#results th:first-child{width:55%}
+#results td:nth-child(2),#results th:nth-child(2){width:45%}
+#results td.ip{font-variant-numeric:tabular-nums;font-size:.88em}
 #results td.empty{padding:34px 14px}
 .badge{padding:4px 9px}
 progress{height:7px;margin-top:16px;border-radius:99px}
