@@ -521,15 +521,26 @@ th{background:var(--surface-subtle)}
 .outbound-dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;padding:0 24px 21px}
 .outbound-dialog-actions button{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:9px;font:inherit;font-size:.81rem;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
 .outbound-dialog-actions button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.outbound-stay{border-color:var(--line)!important;background:var(--paper);color:var(--ink)}
-.outbound-stay:hover{border-color:var(--blue)!important;background:var(--page)}
-.outbound-continue{border-color:var(--button-blue)!important;background:var(--button-blue);color:var(--button-text)}
-.outbound-continue:hover{border-color:var(--blue-hover)!important;background:var(--blue-hover)}
+.outbound-stay{border-color:var(--button-blue)!important;background:var(--button-blue);color:var(--button-text)}
+.outbound-stay:hover{border-color:var(--blue-hover)!important;background:var(--blue-hover)}
+.outbound-continue{border-color:#b91c1c!important;background:#b91c1c;color:#fff}
+.outbound-continue:hover{border-color:#991b1b!important;background:#991b1b}
 @media(max-width:640px){
  .outbound-dialog{width:calc(100% - 24px);border-radius:13px}
  .outbound-dialog-content{padding:20px 18px 15px}
  .outbound-dialog-actions{padding:0 18px 18px}
  .outbound-dialog-actions button{flex:1}
+}
+
+.footer-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
+.footer-brand{color:var(--ink);font-size:.82rem;font-weight:780;letter-spacing:-.015em;white-space:nowrap}
+.footer-inner nav{justify-content:center;gap:16px}
+.footer-copyright{color:var(--muted);font-size:.75rem;text-align:right;white-space:nowrap}
+@media(max-width:640px){
+ .footer-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand copyright" "nav nav";align-items:center;gap:13px 12px}
+ .footer-brand{grid-area:brand}
+ .footer-copyright{grid-area:copyright}
+ .footer-inner nav{grid-area:nav;justify-content:flex-start;gap:12px}
 }
 </style></head>
 
@@ -754,8 +765,9 @@ th{background:var(--surface-subtle)}
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© 2026 Topt Studio · LanScanner</span>
+    <span class="footer-brand">LanScanner</span>
     <nav aria-label="Footer navigation"><a href="https://toptstudio.xyz/">Topt Studio</a><a href="privacy.html">Privacy</a><a href="#about">About</a><a href="mailto:toptstudio@gmail.com">Contact</a><a href="https://github.com/toptstudio/LanScanner">Source code</a></nav>
+    <span class="footer-copyright">© 2026 Topt Studio</span>
   </div>
 </footer>
 <dialog class="outbound-dialog" id="outboundDialog" aria-labelledby="outboundDialogTitle" aria-describedby="outboundDialogMessage">
