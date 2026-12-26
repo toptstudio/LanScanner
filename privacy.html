@@ -1,9 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f8fc"><meta name="author" content="Topt Studio"><meta name="robots" content="index,follow"><meta name="description" content="Privacy notice for LanScanner, covering local network scanning, browser storage, GitHub Pages hosting and Google AdSense advertising."><link rel="canonical" href="https://lanscanner.toptstudio.xyz/privacy.html"><title>Privacy Notice | LanScanner</title><meta property="og:type" content="website"><meta property="og:site_name" content="LanScanner"><meta property="og:title" content="Privacy Notice | LanScanner"><meta property="og:description" content="How LanScanner handles local network checks, browser storage, website hosting and Google advertising."><meta property="og:url" content="https://lanscanner.toptstudio.xyz/privacy.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Privacy Notice | LanScanner"><meta name="twitter:description" content="How LanScanner handles local network checks, browser storage, website hosting and Google advertising."><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><style> 
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f7f9fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1827" media="(prefers-color-scheme: dark)"><meta name="author" content="Topt Studio"><meta name="robots" content="index,follow"><meta name="description" content="Privacy notice for LanScanner, covering local network scanning, browser storage, GitHub Pages hosting and Google AdSense advertising."><link rel="canonical" href="https://lanscanner.toptstudio.xyz/privacy.html"><title>Privacy Notice | LanScanner</title><meta property="og:type" content="website"><meta property="og:site_name" content="LanScanner"><meta property="og:title" content="Privacy Notice | LanScanner"><meta property="og:description" content="How LanScanner handles local network checks, browser storage, website hosting and Google advertising."><meta property="og:url" content="https://lanscanner.toptstudio.xyz/privacy.html"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Privacy Notice | LanScanner"><meta name="twitter:description" content="How LanScanner handles local network checks, browser storage, website hosting and Google advertising."><link rel="icon" type="image/svg+xml" href="./icon.svg"><link rel="manifest" href="./manifest.webmanifest"><style> 
 :root{
  color-scheme:light dark;
- --page:#f6f8fc;--surface:#fff;--ink:#15243a;--body:#4f6077;--muted:#718198;--soft:#91a0b4;
- --line:#e4eaf2;--line-strong:#d7e0eb;--blue:#245fe8;--blue-strong:#194ab8;--blue-soft:#edf3ff;
- --header:rgba(255,255,255,.88);--button-text:#fff;--focus:#76a3ff;
+ --page:#f7f9fc;--surface:#fff;--ink:#17273d;--body:#586b82;--muted:#6b7d92;--soft:#8797ab;
+ --line:#e0e7f0;--line-strong:#d4deea;--blue:#2b60bb;--blue-strong:#204f9f;--button-blue:#2b60bb;--blue-hover:#204f9f;--blue-soft:#eaf1fd;
+ --header:rgba(255,255,255,.92);--button-text:#fff;--focus:#4c7ed0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav-scroll-offset,84px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -27,7 +27,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .nav a:not(.button){color:var(--muted);font-size:.82rem;font-weight:650;text-decoration:none;transition:color .16s}
 .nav a:not(.button):hover{color:var(--blue)}
 .nav a[aria-current=page]{color:var(--blue-strong)!important}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--blue);border-radius:9px;background:var(--blue);color:var(--button-text);text-decoration:none;font-size:.82rem;font-weight:750;line-height:1.2;transition:background .16s,border-color .16s,transform .16s}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--button-blue,var(--blue));border-radius:9px;background:var(--button-blue,var(--blue));color:var(--button-text);text-decoration:none;font-size:.82rem;font-weight:750;line-height:1.2;transition:background .16s,border-color .16s,transform .16s}
 .button:hover{transform:translateY(-1px);border-color:var(--blue-strong);background:var(--blue-strong)}
 .button svg{width:15px;height:15px;flex:none}
 main{padding-bottom:88px}
@@ -85,14 +85,12 @@ main{padding-bottom:88px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(prefers-color-scheme:dark){
  :root{
-  --page:#0c1421;--surface:#111d2d;--ink:#edf3fc;--body:#b6c2d2;--muted:#91a1b6;--soft:#6f829c;
-  --line:#26364b;--line-strong:#34465e;--blue:#83aaff;--blue-strong:#a8c3ff;--blue-soft:#172844;
-  --header:rgba(12,20,33,.88);--button-text:#0c1930;--focus:#8db4ff
+
  }
  body{background:radial-gradient(ellipse 850px 440px at 7% -8%,rgba(57,112,220,.13),transparent 72%),var(--page)}
  ::selection{background:#254477;color:#f3f7ff}
  .brand-mark{filter:drop-shadow(0 4px 10px rgba(80,133,255,.2))}
- .button:hover{background:#9bb9ff;border-color:#9bb9ff}
+ .button:hover{background:var(--blue-hover,#2b5aa3);border-color:var(--blue-hover,#2b5aa3);color:var(--button-text)}
 }
 @media(max-width:940px){
  .page-intro{margin-top:48px}
@@ -228,7 +226,7 @@ body{letter-spacing:.006em}
 ::selection{background:#dce8f8;color:#152943}
 :focus-visible{outline-color:#4c7ed0}
 @media(prefers-color-scheme:dark){
- :root{--page:#0e1827;--surface:#142137;--ink:#edf4ff;--body:#b8c6d8;--muted:#a2b1c6;--soft:#8194ad;--line:#2c3c52;--line-strong:#3b4e68;--blue:#a1bdff;--blue-strong:#b4ceff;--header:rgba(14,24,39,.92);--focus:#91b4f2}
+ :root{--page:#0e1827;--surface:#142137;--ink:#edf4ff;--body:#b8c6d8;--muted:#a2b1c6;--soft:#8194ad;--line:#2c3c52;--line-strong:#3b4e68;--blue:#a1bdff;--blue-strong:#b4ceff;--button-blue:#376bbd;--blue-hover:#2b5aa3;--blue-soft:#172844;--header:rgba(14,24,39,.92);--button-text:#fff;--focus:#91b4f2}
  body{background:radial-gradient(ellipse 900px 460px at 5% -9%,rgba(62,113,208,.14),transparent 72%),var(--page);color:var(--ink)}
  .site-header{border-color:#293a51;background:var(--header)}
  .brand-name,.page-intro h1,.summary-item strong,.policy h2,.policy h3,.data-row dt{color:#edf4ff}
