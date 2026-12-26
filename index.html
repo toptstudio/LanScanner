@@ -211,6 +211,131 @@ td:first-child{width:115px}
 html{scroll-behavior:auto}
 *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Focused homepage refinement */
+:root{color-scheme:light dark}
+body{background:radial-gradient(ellipse 820px 430px at 8% -7%,rgba(52,112,235,.075),transparent 72%),var(--page)}
+.hero{margin-top:28px;gap:clamp(36px,5.7vw,78px);padding-top:clamp(34px,5vw,58px);padding-bottom:42px}
+.hero-copy{padding-left:clamp(0px,1.4vw,16px)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;color:#245bc0;font-size:.7rem;font-weight:820;letter-spacing:.13em;text-transform:uppercase}
+.hero-eyebrow:before{content:"";width:22px;height:2px;background:#3976e8}
+.hero h1{max-width:590px;font-size:clamp(2.7rem,5.1vw,4.45rem);line-height:1.015;letter-spacing:-.071em}
+.hero-lead{max-width:54ch;font-size:1.02rem;line-height:1.82}
+.hero-actions{gap:12px;margin-top:29px}
+.hero-actions .button{min-height:49px;padding-inline:20px}
+.button{border-radius:9px}
+.button.secondary{border-color:#d6e0ec;background:rgba(255,255,255,.72)}
+.button.secondary:hover{border-color:#aebfdb;background:#f9fbff;color:#1d4ed8}
+.hero-points{gap:10px 19px;margin-top:27px;padding-top:18px;border-color:#dce4ee}
+.hero-points li{font-size:.75rem}
+.scanner-preview{border:1px solid #263b57;border-radius:18px;box-shadow:0 24px 64px rgba(19,39,68,.16)}
+.preview-logo{width:32px;height:32px;object-fit:contain;background:transparent;border-radius:9px}
+.preview-topbar{padding:16px 19px}
+.preview-content{padding:19px}
+.trust-row{margin:27px auto 83px;border-color:#dbe3ed}
+.trust-item{min-height:76px}
+.trust-icon{border:0;background:transparent;color:#2864cf}
+.trust-item strong{font-size:.79rem}
+.section{margin-bottom:78px}
+.section-heading{max-width:720px;margin-bottom:27px}
+.section-heading h2{font-size:clamp(1.9rem,3.5vw,2.55rem);letter-spacing:-.055em}
+.section-heading p{font-size:.92rem;line-height:1.82}
+.steps{gap:29px}
+.steps li{padding:19px 4px 0;border-top:2px solid #b9cbe5}
+.steps h3{font-size:1rem}
+.steps p{font-size:.87rem;line-height:1.8}
+.permission-note{padding:3px 0 3px 15px;border:0;border-left:2px solid #3976e8;border-radius:0;background:transparent;color:#596c86}
+.permission-note strong{color:#244f96}
+.results-panel{border:0;border-top:1px solid #dce4ed;border-bottom:1px solid #dce4ed;border-radius:0;background:transparent;box-shadow:none}
+.results-panel-head{padding:15px 0;border-bottom:1px solid #e3e9f0}
+th,td{padding:14px 16px}
+th{background:#f2f5f9}
+.results-footnote{padding:13px 0;border-top:1px solid #e3e9f0}
+.limits-layout{gap:38px}
+.limits-copy{padding:3px 0 3px 17px;border:0;border-left:2px solid #7fa2dc;border-radius:0;background:transparent}
+.limits-copy h3{color:#28466f}
+.limit-list{gap:13px}
+.faq-list{border-color:#dce4ed}
+.faq-list details{padding:18px 2px;border-color:#e3e9f0}
+.faq-list summary{font-size:.91rem}
+.faq-list details p{font-size:.85rem;line-height:1.82}
+.privacy-panel{padding:0;border:0;border-top:1px solid #dce4ed;border-bottom:1px solid #dce4ed;border-radius:0;background:transparent}
+.privacy-panel p{font-size:.87rem}
+.privacy-panel a{font-size:.82rem}
+.final-cta{padding:31px 33px;border-radius:13px;background:linear-gradient(115deg,#14263e,#1c3454)}
+.final-cta h2{font-size:1.4rem}
+.about-meta{line-height:1.85}
+.site-footer{padding-top:25px}
+@media(prefers-color-scheme:dark){
+ :root{--page:#0c1421;--ink:#eef4fc;--muted:#a6b5c8;--line:#29384c;--blue:#85aaff;--blue-hover:#a2bdff}
+ body{background:radial-gradient(ellipse 820px 430px at 8% -7%,rgba(52,112,235,.14),transparent 72%),#0c1421;color:#eef4fc}
+ .site-header{border-color:#24344a;background:rgba(12,20,33,.9)}
+ .brand-name,.hero h1,.section-heading h2{color:#eff5ff}
+ .brand-by,.nav a:not(.button),.hero-lead,.hero-points li,.section-heading p,.steps p,.limit-list li,.faq-list details p,.about-meta{color:#a8b6ca}
+ .hero-eyebrow{color:#9bbaff}
+ .hero-eyebrow:before{background:#83aaff}
+ .button.secondary{border-color:#344964;background:#14243a;color:#e7effc}
+ .button.secondary:hover{border-color:#6c91d4;background:#1a2d49;color:#fff}
+ .hero-points,.trust-row,.trust-item+.trust-item,.faq-list,.faq-list details,.privacy-panel,.site-footer{border-color:#29384c}
+ .hero-points li:before{background:#83aaff;box-shadow:0 0 0 3px #1a2c49}
+ .trust-item strong,.steps h3,.faq-list summary{color:#e0eaf8}
+ .trust-item small,.results-panel-head span,.results-footnote,.about-meta{color:#9cacc1}
+ .trust-icon{color:#9bbaff}
+ .steps li{border-color:#506d98}
+ .permission-note{color:#b8c8dc;border-color:#7ca5ed}
+ .permission-note strong,.limits-copy h3{color:#b8d0ff}
+ .results-panel{border-color:#2b3b51}
+ .results-panel-head,.results-footnote{border-color:#29384c}
+ .results-panel-head strong{color:#e3ecf8}
+ th{background:#162337;color:#a2b2c7}
+ td{border-color:#27364a;color:#b8c5d6}
+ td:first-child{color:#e3ecf8}
+ .status.online{border-color:#23563c;background:#112d21;color:#86d2a6}
+ .status.active{border-color:#294b7b;background:#142743;color:#a8c5ff}
+ .status.responded{border-color:#67502a;background:#302719;color:#e6c27e}
+ .status.timeout{border-color:#633b3b;background:#301e22;color:#e7a0a0}
+ .limits-copy{border-color:#668ac4}
+ .limit-list li:before{border-color:#86a9e4}
+ .faq-list summary:after{color:#91b2f5}
+ .privacy-panel{background:transparent}
+ .privacy-panel p{color:#b6c4d5}
+ .privacy-panel a,.about-meta a{color:#9cbbff}
+ .final-cta{background:linear-gradient(115deg,#172a44,#1d3658)}
+ .final-cta h2{color:#f3f7ff}
+ .final-cta p{color:#c2d0e2}
+ .final-cta .button{border-color:#dce8fa;background:#e8f0ff;color:#153052}
+ .site-footer{color:#95a5ba}
+ .footer-inner a{color:#a7b6ca}
+}
+@media(max-width:980px){
+ .hero{padding-top:30px;gap:30px}
+ .hero-copy{max-width:760px}
+ .trust-row{margin-bottom:65px}
+ .section{margin-bottom:64px}
+}
+@media(max-width:700px){
+ .hero{margin-top:14px;padding:25px 0 19px;gap:22px}
+ .hero-eyebrow{margin-bottom:13px;font-size:.64rem}
+ .hero h1{font-size:clamp(2.35rem,10.6vw,3.3rem);line-height:1.045}
+ .hero-lead{font-size:.91rem;line-height:1.78}
+ .hero-actions{gap:9px;margin-top:20px}
+ .hero-points{margin-top:18px;padding-top:14px}
+ .scanner-preview{border-radius:14px}
+ .trust-row{margin:20px auto 54px}
+ .section{margin-bottom:55px}
+ .section-heading{margin-bottom:20px}
+ .section-heading h2{font-size:1.82rem}
+ .steps{gap:15px}
+ .steps li{padding-top:13px}
+ .permission-note{padding-left:12px;font-size:.77rem}
+ .results-panel-head{padding:12px 0}
+ th,td{padding:10px 11px;font-size:.74rem}
+ .results-footnote{font-size:.7rem}
+ .limits-layout{gap:17px}
+ .limits-copy{padding-left:13px}
+ .privacy-panel{align-items:flex-start;gap:10px;padding:14px 0}
+ .final-cta{padding:22px 20px}
+}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
 </head>
 
@@ -236,6 +361,7 @@ html{scroll-behavior:auto}
 <main id="main-content" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
+      <p class="hero-eyebrow">Local IPv4 reachability · Browser-based</p>
       <h1 id="hero-title">See which addresses respond on your network.</h1>
       <p class="hero-lead">LanScanner checks selected IPv4 addresses on your local Wi-Fi or LAN using browser-based HTTP requests. Open it, choose a host range and review responses as they arrive — no installation or account required.</p>
       <div class="hero-actions">
@@ -254,7 +380,7 @@ html{scroll-behavior:auto}
     <section class="scanner-preview" aria-label="Illustrative preview of the LanScanner settings and results area">
       <div class="preview-topbar">
         <div class="preview-app-brand">
-          <span class="preview-logo" aria-hidden="true">LS</span>
+          <img class="preview-logo" src="./icon.svg" alt="" aria-hidden="true" width="32" height="32">
           <span><strong>LanScanner</strong><small>Local network discovery</small></span>
         </div>
         <span class="preview-idle">Idle</span>
