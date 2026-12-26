@@ -6,7 +6,7 @@ A free browser-based LAN scanner for checking which devices respond on your Wi-F
 
 ## What it does
 
-LanScanner checks IPv4 addresses on the local network your device is connected to. It detects the local IPv4 address exposed by the browser, derives the corresponding subnet, probes the selected host range with HTTP requests and displays responding addresses as results arrive.
+LanScanner checks IPv4 addresses on the local network your device is connected to. It detects the local IPv4 address exposed by the browser, uses its first three octets as a /24 network prefix, probes the selected host range with HTTP requests and displays responding addresses as results arrive. Networks using another subnet mask may not be scanned correctly.
 
 The scanner runs in the browser. It does not require an account or an application backend, and scan results are not uploaded to a LanScanner server.
 
@@ -28,7 +28,7 @@ The scanner runs in the browser. It does not require an account or an applicatio
 3. Adjust the probe timeout and concurrent probe count if needed.
 4. Select **Begin Discovery** and review the results as they appear.
 
-The local IP detection step must succeed before host probes begin. Browser permissions and network security settings can prevent local network requests.
+The local IP detection step must succeed before host probes begin. Browser permissions and network security settings can prevent local network requests. Recent Chrome versions may ask for Local network permission before probes can reach devices on your Wi-Fi; allow access for the site to scan.
 
 ## Understanding the results
 
@@ -45,7 +45,7 @@ These results are best-effort. They are not a complete inventory of every device
 
 ## Limitations
 
-- The scan uses the detected subnet and does not accept arbitrary CIDR ranges.
+- The scan assumes a /24 network by using the first three IPv4 octets; networks with other subnet masks may produce incomplete or incorrect results. Arbitrary CIDR ranges are not supported.
 - It checks HTTP reachability on port 80; it does not scan other ports.
 - It does not identify hostnames, device models or MAC addresses.
 - Devices that block requests or do not answer browser HTTP probes may not appear.
