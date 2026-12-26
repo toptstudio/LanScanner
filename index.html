@@ -450,7 +450,68 @@ body{letter-spacing:.006em}
  html{scroll-behavior:auto}
  .guide-contents a,.guide-contents .page-nav-summary svg{transition:none}
 }</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
-</head>
+<style id="surface-refinement">
+:root{
+ --surface-lift:#fff;
+ --surface-subtle:#f3f6fb;
+ --surface-line:#dce5ef;
+ --surface-shadow:0 18px 46px rgba(18,34,57,.12)
+}
+@media(prefers-color-scheme:dark){
+ :root{
+  --surface-lift:#142137;
+  --surface-subtle:#17263a;
+  --surface-line:#2b3b51;
+  --surface-shadow:0 18px 46px rgba(0,0,0,.24)
+ }
+}
+.hero h1{max-width:620px;line-height:1.04;letter-spacing:-.042em}
+.hero-lead{max-width:58ch;line-height:1.78}
+.scanner-preview{background:var(--surface-lift);border-color:var(--surface-line);border-radius:16px;box-shadow:var(--surface-shadow)}
+.preview-network{padding:13px 2px;border:0;border-bottom:1px solid var(--surface-line);border-radius:0;background:transparent}
+.preview-settings{gap:0;margin-top:2px;border-bottom:1px solid var(--surface-line)}
+.preview-setting{padding:12px 10px;border:0;border-right:1px solid var(--surface-line);border-radius:0;background:transparent}
+.preview-setting:last-child{border-right:0}
+.preview-results{margin-top:16px;border:0;border-top:1px solid var(--surface-line);border-radius:0}
+.preview-results-head{padding:12px 0;border-bottom:1px solid var(--surface-line);background:transparent}
+.preview-table-head{padding:9px 0;background:transparent}
+.preview-empty{padding:14px 0;border-top:1px solid var(--surface-line);background:transparent}
+.preview-empty-icon{border:0;background:var(--surface-subtle)}
+.preview-foot{border-top:1px solid var(--surface-line);background:transparent}
+.trust-row{border-color:var(--surface-line)}
+.trust-item+.trust-item{border-color:var(--surface-line)}
+.section-heading h2{max-width:25ch;line-height:1.12;letter-spacing:-.035em}
+.section-heading p{max-width:66ch;line-height:1.78}
+.steps{column-gap:32px}
+.steps li{border-top-width:1px}
+.permission-note{padding:14px 0 0;border:0;border-top:1px solid var(--surface-line);border-radius:0;background:transparent}
+.results-panel{border-color:var(--surface-line)}
+.results-panel-head,.results-footnote{border-color:var(--surface-line)}
+th{background:var(--surface-subtle)}
+.limits-copy{padding:16px 0 0;border:0;border-top:1px solid var(--surface-line);border-radius:0;background:transparent}
+.faq-list,.faq-list details{border-color:var(--surface-line)}
+.faq-list summary{display:flex;align-items:center;min-height:44px;padding:8px 34px 8px 0}
+.faq-list summary:after{top:50%;transform:translateY(-50%)}
+.privacy-panel{padding:18px 0;border-color:var(--surface-line)}
+.final-cta{border-radius:12px;background:#14243a;box-shadow:0 16px 36px rgba(20,36,58,.12)}
+@media(prefers-color-scheme:dark){
+ .final-cta{background:#172a44;box-shadow:0 18px 40px rgba(0,0,0,.2)}
+}
+@media(max-width:700px){
+ .preview-settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .preview-setting:nth-child(odd){border-right:1px solid var(--surface-line)}
+ .preview-setting:nth-child(even){border-right:0}
+ .preview-setting:nth-child(-n+2){border-bottom:1px solid var(--surface-line)}
+ .preview-setting:nth-child(n+3){border-bottom:0}
+ .preview-controls-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px}
+ .preview-start{width:auto;min-height:40px}
+ .faq-list summary{min-height:46px}
+ .final-cta{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .faq-list summary:after{transform:translateY(-50%)}
+}
+</style></head>
 
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
