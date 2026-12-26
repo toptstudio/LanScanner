@@ -336,7 +336,59 @@ th{background:#f2f5f9}
  .privacy-panel{align-items:flex-start;gap:10px;padding:14px 0}
  .final-cta{padding:22px 20px}
 }
-</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
+
+/* Colour and type finishing */
+:root{--page:#f6f8fc;--ink:#16263d;--muted:#596d85;--line:#dce5ef;--blue:#285fbd;--blue-hover:#1e4f9e;--blue-soft:#eaf1fd}
+body{letter-spacing:.006em}
+.hero h1{letter-spacing:-.035em;word-spacing:.008em}
+.hero-lead,.section-heading p,.steps p,.faq-list details p,.privacy-panel p,.limit-list li{letter-spacing:.008em}
+.section-heading h2{letter-spacing:-.03em}
+.brand-name{letter-spacing:-.015em}
+.brand-by,.nav a:not(.button),.hero-points li{letter-spacing:.012em}
+.preview-block-title,.preview-setting span,.preview-results-head,.preview-table-head{letter-spacing:.018em}
+.steps h3,.faq-list summary,.trust-item strong{letter-spacing:.002em}
+::selection{background:#dce8f8;color:#152943}
+:focus-visible{outline-color:#4d7dce}
+@media(prefers-color-scheme:dark){
+ :root{--page:#0e1827;--ink:#edf4ff;--muted:#b3c1d3;--line:#2b3b51;--blue:#376bbd;--blue-hover:#2b5aa3;--blue-soft:#172945}
+ body{background:radial-gradient(ellipse 840px 450px at 8% -7%,rgba(72,123,213,.13),transparent 72%),var(--page);color:var(--ink)}
+ .site-header{background:rgba(14,24,39,.92);border-color:#293a51}
+ .brand-name,.hero h1,.section-heading h2{color:#edf4ff}
+ .brand-by,.nav a:not(.button),.hero-lead,.hero-points li,.section-heading p,.steps p,.limit-list li,.faq-list details p,.about-meta{color:#b3c1d3}
+ .button{background:var(--blue);border-color:var(--blue);color:#fff}
+ .button:hover{background:var(--blue-hover);border-color:var(--blue-hover)}
+ .button.secondary{border-color:#3a4d67;background:#17263c;color:#e5eefb}
+ .button.secondary:hover{border-color:#6f91c8;background:#1c304d;color:#fff}
+ .hero-points,.trust-row,.trust-item+.trust-item,.faq-list,.faq-list details,.privacy-panel,.site-footer{border-color:#2b3b51}
+ .hero-points li:before{background:#8eb2f4;box-shadow:0 0 0 3px #1b2e4a}
+ .trust-item strong,.steps h3,.faq-list summary,.results-panel-head strong{color:#e5eefb}
+ .trust-item small,.results-panel-head span,.results-footnote{color:#9eafc4}
+ .trust-icon{color:#a8c3f5}
+ .steps li{border-color:#516e9a}
+ .permission-note{color:#c0cddd;border-color:#7095d6}
+ .permission-note strong,.limits-copy h3{color:#c0d5ff}
+ .results-panel{border-color:#2b3b51}
+ .results-panel-head,.results-footnote{border-color:#2b3b51}
+ th{background:#17263a;color:#a8b8ce}
+ td{border-color:#29394f;color:#bdc9d9}
+ td:first-child{color:#e4edf9}
+ .status.online{border-color:#286044;background:#153322;color:#9be0b7}
+ .status.active{border-color:#365d91;background:#172c49;color:#b6d0ff}
+ .status.responded{border-color:#705b35;background:#332b1d;color:#f0d08f}
+ .status.timeout{border-color:#764747;background:#352326;color:#f0b0b0}
+ .limits-copy{border-color:#668ac4}
+ .limit-list li:before{border-color:#9ab8e9}
+ .faq-list summary:after{color:#a9c5ff}
+ .privacy-panel p{color:#b9c7d8}
+ .privacy-panel a,.about-meta a{color:#afc8ff}
+ .final-cta{background:linear-gradient(115deg,#172a44,#203b60)}
+ .final-cta h2{color:#f4f8ff}
+ .final-cta p{color:#c6d3e3}
+ .final-cta .button{background:#e8f0ff;border-color:#e8f0ff;color:#153052}
+ .final-cta .button:hover{background:#d4e3ff;border-color:#d4e3ff}
+ .footer-inner a{color:#adbed3}
+ ::selection{background:#294a78;color:#f4f8ff}
+}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
 </head>
 
 <body>
@@ -361,7 +413,6 @@ th{background:#f2f5f9}
 <main id="main-content" class="wrap">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="hero-eyebrow">Local IPv4 reachability · Browser-based</p>
       <h1 id="hero-title">See which addresses respond on your network.</h1>
       <p class="hero-lead">LanScanner checks selected IPv4 addresses on your local Wi-Fi or LAN using browser-based HTTP requests. Open it, choose a host range and review responses as they arrive — no installation or account required.</p>
       <div class="hero-actions">
