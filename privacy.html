@@ -148,6 +148,71 @@ main{padding-bottom:88px}
  html{scroll-behavior:auto}
  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* Additional reading and navigation refinement */
+body{background:radial-gradient(ellipse 900px 460px at 5% -9%,rgba(48,105,222,.065),transparent 72%),var(--page)}
+.page-intro{max-width:960px;margin-top:68px;padding-bottom:36px}
+.page-intro h1{max-width:900px;font-size:clamp(2.9rem,6.2vw,4.65rem);letter-spacing:-.073em}
+.intro-copy{max-width:70ch;font-size:1.02rem;line-height:1.86}
+.summary{margin-bottom:70px;padding:21px 0}
+.summary-item{padding-inline:28px}
+.summary-item:first-child{padding-left:0}
+.summary-item strong{font-size:.85rem}
+.summary-item p{font-size:.78rem;line-height:1.72}
+.policy-layout{grid-template-columns:246px minmax(0,1fr);gap:clamp(44px,7.3vw,100px)}
+.contents{top:106px}
+.contents-heading{margin-bottom:17px}
+.contents a{padding-block:7px;font-size:.78rem}
+.policy{max-width:800px}
+.policy-section{padding-bottom:35px;margin-bottom:36px}
+.policy h2{font-size:1.55rem;line-height:1.22}
+.policy p{font-size:.93rem;line-height:1.9}
+.policy li{font-size:.9rem;line-height:1.82}
+.data-list{margin-top:22px}
+.data-row{grid-template-columns:184px minmax(0,1fr);gap:24px;padding:16px 0}
+.data-row dt{font-size:.83rem}
+.data-row dd{font-size:.87rem;line-height:1.82}
+.notice{margin-top:21px;padding-left:17px;font-size:.85rem}
+.site-footer{padding-top:28px}
+@media(prefers-color-scheme:dark){
+ body{background:radial-gradient(ellipse 900px 460px at 5% -9%,rgba(57,112,220,.13),transparent 72%),var(--page)}
+ .page-intro:before{color:#a8c3ff}
+ .updated-label{color:#a8c3ff}
+ .summary-item strong,.policy h2,.policy h3,.data-row dt{color:#edf4ff}
+ .contents strong{color:#e9f1fd}
+ .contents a[aria-current=location]{color:#b6ccff}
+ .contents a[aria-current=location] .contents-number,.policy h2:before{color:#9bbaff}
+ .policy p,.policy li,.data-row dd,.notice{color:#b7c5d7}
+ .policy a{color:#a9c4ff}
+ .data-list,.data-row{border-color:#2a394e}
+ .notice{border-color:#83aaff}
+}
+@media(max-width:940px){
+ .page-intro{margin-top:50px}
+ .summary{margin-bottom:48px}
+ .policy-layout{grid-template-columns:1fr;gap:26px}
+ .contents{position:static}
+ .contents nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:3px}
+ .policy{max-width:none}
+}
+@media(max-width:640px){
+ .page-intro{margin-top:36px;padding-bottom:27px}
+ .page-intro h1{font-size:clamp(2.35rem,10.5vw,3.45rem)}
+ .intro-copy{font-size:.92rem;line-height:1.8}
+ .summary{margin-bottom:36px;padding:7px 0}
+ .summary-item{padding:12px 0}
+ .summary-item+.summary-item{border-top:1px solid var(--line);border-left:0}
+ .policy-layout{gap:22px}
+ .contents-heading{margin-bottom:9px}
+ .contents nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px;row-gap:1px}
+ .contents a{grid-template-columns:1.65rem minmax(0,1fr);gap:4px;padding:6px 3px 6px 7px;font-size:.72rem}
+ .policy-section{padding-bottom:25px;margin-bottom:26px}
+ .policy h2{font-size:1.3rem}
+ .policy p,.policy li{font-size:.84rem;line-height:1.8}
+ .data-row{grid-template-columns:1fr;gap:3px;padding:12px 0}
+ .data-row dd{font-size:.81rem}
+ .notice{padding-left:12px;font-size:.79rem}
+}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner","item":"https://lanscanner.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>
 <body>
