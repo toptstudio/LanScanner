@@ -64,8 +64,6 @@ main{padding-bottom:74px}
 .preview-results-head span{color:#596b82;font-size:.61rem}
 .preview-table-head{display:grid;grid-template-columns:1fr 110px;padding:8px 12px;background:#fff;color:#596b82;font-size:.59rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .preview-empty{display:flex;align-items:center;gap:12px;padding:14px 12px;border-top:1px solid #edf1f5;background:#fff}
-.preview-empty-icon{display:grid;place-items:center;width:32px;height:32px;flex:none;border:1px solid #dfe7f2;border-radius:9px;background:#f6f9fd;color:#6c83a5}
-.preview-empty-icon svg{width:17px;height:17px}
 .preview-empty strong{display:block;color:#35465d;font-size:.69rem;font-weight:700}
 .preview-empty small{display:block;margin-top:3px;color:#596b82;font-size:.62rem}
 .preview-foot{padding:10px 18px;border-top:1px solid #e6ebf1;background:#fafbfd;color:#596b82;font-size:.61rem;line-height:1.5}
@@ -575,11 +573,21 @@ th{background:var(--surface-subtle)}
  .preview-results-head span{color:#a8b8cc}
  .preview-table-head{background:var(--surface-subtle);color:#b4c3d7}
  .preview-empty{border-color:var(--surface-line);background:transparent}
- .preview-empty-icon{border-color:#354a67;background:var(--surface-subtle);color:#a9c5f5}
- .preview-empty strong{color:#e5eefb}
+  .preview-empty strong{color:#e5eefb}
  .preview-empty small{color:#aebdd0}
  .preview-foot{border-color:var(--surface-line);background:transparent;color:#9eafc4}
+ .preview-topbar{background:linear-gradient(115deg,#172a44,#203b60);border-bottom:1px solid #344b68;color:#f4f8ff}
+ .preview-app-brand strong{color:#f4f8ff}
+ .preview-app-brand small{color:#b8c7da}
+ .preview-logo{filter:drop-shadow(0 2px 6px rgba(0,0,0,.32))}
+ .preview-idle{border-color:#405674;background:rgba(8,18,32,.28);color:#c4d1e1}
+ .preview-idle:before{background:#93a8c3}
+ .trust-icon{border-color:#344964;background:#192a41;color:#a9c5f5}
+ .trust-icon svg{width:18px;height:18px}
 }
+
+.trust-icon{transform:translateY(-2px)}
+.trust-icon svg{width:18px;height:18px}
 </style></head>
 
 <body>
@@ -640,7 +648,7 @@ th{background:var(--surface-subtle)}
           <div class="preview-setting"><span>Concurrent probes</span><strong>24</strong></div>
         </div>
         <div class="preview-controls-foot">
-          <span>HTTP reachability · port 80</span>
+          <span>HTTP reachability</span>
           <a class="preview-start" href="app.html">Open scanner
             <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -649,14 +657,11 @@ th{background:var(--surface-subtle)}
           <div class="preview-results-head"><strong>Discovered devices</strong><span>Results appear during a scan</span></div>
           <div class="preview-table-head"><span>Address</span><span>State</span></div>
           <div class="preview-empty">
-            <span class="preview-empty-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="2.4" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3m11 0h3M6 6l2.1 2.1m7.8 7.8L18 18m0-12-2.1 2.1M8.1 15.9 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            </span>
             <span><strong>No scan started</strong><small>Open LanScanner to check your local network.</small></span>
           </div>
         </div>
       </div>
-      <div class="preview-foot">Illustrative interface preview · no live devices or scan results shown.</div>
+      <div class="preview-foot">Illustrative interface preview</div>
     </section>
   </section>
 
@@ -666,7 +671,7 @@ th{background:var(--surface-subtle)}
       <span><strong>Browser-based</strong><small>No app installation</small></span>
     </div>
     <div class="trust-item">
-      <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 12l4-4m-4 4v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+      <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--page)"/><circle cx="15" cy="12" r="2" fill="var(--page)"/><circle cx="7" cy="18" r="2" fill="var(--page)"/><path d="M18.5 4.5 20 6l-1.5 1.5" opacity=".8"/></svg></span>
       <span><strong>Adjustable discovery</strong><small>Choose hosts and probe settings</small></span>
     </div>
     <div class="trust-item">
