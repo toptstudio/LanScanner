@@ -388,7 +388,34 @@ body{letter-spacing:.006em}
  .final-cta .button:hover{background:#d4e3ff;border-color:#d4e3ff}
  .footer-inner a{color:#adbed3}
  ::selection{background:#294a78;color:#f4f8ff}
-}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
+}
+/* Persistent in-page navigation */
+.guide-contents{
+ position:sticky;top:72px;z-index:24;margin:0 0 45px;padding:12px 0 14px;
+ background:var(--page);border-bottom:1px solid var(--line)
+}
+.guide-contents-heading{margin-bottom:8px;color:#61738a;font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.guide-contents nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 17px}
+.guide-contents a{display:block;min-width:0;padding:5px 0;color:#5b6d84;font-size:.77rem;font-weight:650;line-height:1.45;text-decoration:none;transition:color .15s}
+.guide-contents a:hover,.guide-contents a[aria-current=location]{color:#1e56ad}
+.guide-contents a[aria-current=location]{font-weight:780}
+.guide-contents a:focus-visible{outline:2px solid #4d7dce;outline-offset:3px}
+.section{scroll-margin-top:174px}
+@media(prefers-color-scheme:dark){
+ .guide-contents{background:var(--page);border-color:#2b3b51}
+ .guide-contents-heading{color:#a4b5ca}
+ .guide-contents a{color:#b3c2d5}
+ .guide-contents a:hover,.guide-contents a[aria-current=location]{color:#b8ceff}
+}
+@media(max-width:700px){
+ .guide-contents{top:65px;margin-bottom:34px;padding:9px 0 11px}
+ .guide-contents-heading{margin-bottom:5px}
+ .guide-contents nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 13px;max-height:24vh;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .guide-contents a{padding:6px 0;font-size:.74rem}
+ html{scroll-padding-top:calc(92px + 25vh)}
+ .section{scroll-margin-top:calc(92px + 25vh)}
+}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner"}]}</script>
 </head>
 
 <body>
@@ -485,6 +512,18 @@ body{letter-spacing:.006em}
   </section>
 
   <div class="content">
+    <aside class="guide-contents" aria-label="Guide section navigation">
+      <div class="guide-contents-heading">On this page</div>
+      <nav aria-label="Guide sections">
+        <a href="#how-to"><span>How it works</span></a>
+        <a href="#results"><span>Result guide</span></a>
+        <a href="#limits"><span>Limitations</span></a>
+        <a href="#troubleshooting"><span>Troubleshooting</span></a>
+        <a href="#privacy"><span>Privacy</span></a>
+        <a href="#faq"><span>FAQs</span></a>
+        <a href="#about"><span>About</span></a>
+      </nav>
+    </aside>
     <section class="section" id="how-to">
       <div class="section-heading">
         <h2>From network to results in three steps.</h2>
@@ -596,4 +635,27 @@ body{letter-spacing:.006em}
     <nav aria-label="Footer navigation"><a href="https://toptstudio.xyz/">Topt Studio</a><a href="privacy.html">Privacy</a><a href="#about">About</a><a href="mailto:toptstudio@gmail.com">Contact</a><a href="https://github.com/toptstudio/LanScanner">Source code</a></nav>
   </div>
 </footer>
+
+<script>
+(()=> {
+ const nav=document.querySelector('.guide-contents nav');
+ if(!nav||!('IntersectionObserver' in window))return;
+ const links=[...nav.querySelectorAll('a[href^="#"]')];
+ const sections=links.map(a=>document.getElementById(a.hash.slice(1))).filter(Boolean);
+ const activate=id=>links.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ const observer=new IntersectionObserver(entries=>{
+  const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+  if(visible.length)activate(visible[0].target.id);
+ },{rootMargin:'-20% 0px -65% 0px',threshold:0});
+ sections.forEach(s=>observer.observe(s));
+ const initial=decodeURIComponent(location.hash.slice(1));
+ if(sections.some(s=>s.id===initial))activate(initial);
+ else if(sections[0])activate(sections[0].id);
+ window.addEventListener('hashchange',()=>{
+  const id=decodeURIComponent(location.hash.slice(1));
+  if(sections.some(s=>s.id===id))activate(id);
+ });
+})();
+</script>
+
 </body></html>
