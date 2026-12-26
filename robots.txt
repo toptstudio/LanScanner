@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://lanscanner.toptstudio.xyz/sitemap.xml
+Sitemap: https://lanscanner.toptstudio.xyz/sitemap.txt
