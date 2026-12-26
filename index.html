@@ -561,7 +561,7 @@ th{background:var(--surface-subtle)}
       <div class="preview-content">
         <div class="preview-block-title"><span>Discovery settings</span><small>Default values</small></div>
         <div class="preview-network">
-          <div><strong>Local IPv4 subnet</strong><small>Detected when discovery starts, if your browser allows it</small></div>
+          <div><strong>Local IPv4 address</strong><small>Detected automatically when possible; manual entry is available</small></div>
           <span class="preview-auto">AUTO</span>
         </div>
         <div class="preview-settings">
@@ -672,7 +672,7 @@ th{background:var(--surface-subtle)}
         </div>
         <ul class="limit-list">
           <li>Checks HTTP reachability on port 80, not every TCP or UDP port.</li>
-          <li>Assumes a /24 subnet based on the first three IPv4 octets; other subnet masks may produce incomplete or incorrect ranges. Arbitrary CIDR ranges are not supported.</li>
+          <li>Uses a configurable IPv4 prefix (/16 to /30). The browser does not report the subnet mask, so confirm the prefix. Arbitrary CIDR network input is not supported; each scan is limited to 4,096 host offsets.</li>
           <li>Does not identify hostnames, device models or MAC addresses.</li>
           <li>Devices that block requests or do not answer browser HTTP probes may not appear.</li>
           <li>Browser security policies, local-network permissions and router settings can affect discovery.</li>
