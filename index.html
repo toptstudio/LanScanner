@@ -642,7 +642,7 @@ th{background:var(--surface-subtle)}
     <section class="section" id="results">
       <div class="section-heading">
         <h2>Know what the results actually mean.</h2>
-        <p>These labels describe the outcome of browser HTTP requests. They are useful signals, not a definitive statement about a device's overall status.</p>
+        <p>These labels describe what the browser can confirm from HTTP requests on port 80. A failed browser request does not prove that a device is offline.</p>
       </div>
       <div class="results-panel">
         <div class="results-panel-head"><strong>Result reference</strong><span>HTTP reachability · port 80</span></div>
@@ -650,14 +650,13 @@ th{background:var(--surface-subtle)}
           <table>
             <thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead>
             <tbody>
-              <tr><td><span class="status online">Online</span></td><td>The browser request completed with a response.</td></tr>
-              <tr><td><span class="status active">Active</span></td><td>The request failed quickly. The host may be reachable while port 80 is closed.</td></tr>
-              <tr><td><span class="status responded">Responded</span></td><td>A delayed network error occurred; the host may still be reachable.</td></tr>
-              <tr><td><span class="status timeout">Timeout</span></td><td>No response arrived before the selected timeout. This does not prove the device is offline.</td></tr>
+              <tr><td><span class="status online">Responded</span></td><td>The browser request completed. The device returned something on port 80, but its HTTP status is not exposed to this cross-origin check.</td></tr>
+              <tr><td><span class="status timeout">Timeout</span></td><td>No response arrived before the selected timeout. The host may be offline, filtered or too slow to answer.</td></tr>
+              <tr><td><span class="status responded">Unconfirmed</span></td><td>The browser could not confirm a response. Local-network permission, mixed-content rules, a closed port or a network error may be responsible.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="results-footnote">A device can be connected to your network and still not appear as Online if it blocks browser HTTP requests or does not answer on port 80.</p>
+        <p class="results-footnote">A device can be connected to your network and still appear as Unconfirmed if the browser cannot complete its request. The scanner cannot reliably distinguish a closed port from a browser or network block.</p>
       </div>
     </section>
 
@@ -715,7 +714,7 @@ th{background:var(--surface-subtle)}
         <details><summary>Does LanScanner find every device?</summary><p>No. It checks selected IPv4 addresses using browser HTTP requests on port 80. Devices that do not respond to those requests may not appear.</p></details>
         <details><summary>Does it perform a port scan?</summary><p>No. It checks HTTP reachability on port 80 only. It does not scan other ports or perform a security audit.</p></details>
         <details><summary>Why is Chrome asking to access my local network?</summary><p>Recent Chrome versions can require Local network permission before a website can send requests to devices on your Wi-Fi. Allow access when starting a scan. If it was blocked earlier, change this site’s Local network permission in Chrome site settings and reload.</p></details>
-        <details><summary>Why can a reachable device appear as Active or Responded?</summary><p>Those labels describe quick or delayed request errors. They can indicate reachability, but they are not conclusive device status.</p></details>
+        <details><summary>Why can a device appear as Unconfirmed?</summary><p>A browser network error cannot reliably distinguish a closed port, a blocked request, local-network permission denial or an offline device. Only a completed request is counted as a confirmed response.</p></details>
         <details><summary>Why is my local IP address not detected?</summary><p>Some browsers hide the private IPv4 address behind an mDNS hostname or restrict local network information. Try a current browser and reload while connected to the target network. A scan cannot start unless the browser exposes a usable private IPv4 address.</p></details>
         <details><summary>Can I scan a network I do not own?</summary><p>Only scan networks where you have permission to perform these checks.</p></details>
       </div>
