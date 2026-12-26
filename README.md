@@ -56,7 +56,7 @@ Use LanScanner only on networks you own or have permission to test.
 
 ## Privacy
 
-Scanning takes place in the browser. Requests are sent to the local IP addresses in the selected range. The project does not include analytics, advertising scripts, cookies or a service that receives scan results.
+Scanning takes place in the browser, and scan results are not sent to a LanScanner application server. The informational homepage loads the Google AdSense advertising script; the scanner page does not load that script. See the [privacy notice](https://lanscanner.toptstudio.xyz/privacy.html) for details about hosting, advertising and browser storage.
 
 ## Source code and issues
 
