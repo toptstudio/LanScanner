@@ -45,8 +45,8 @@ main{padding-bottom:64px}
 .contents a[aria-current=location]{font-weight:780}
 .contents a[aria-current=location] .contents-number{color:#2563eb}
 .contents a:focus-visible{outline:2px solid #76a0ed;outline-offset:3px}
-.policy{min-width:0;padding:clamp(22px,4vw,38px);border:1px solid #dfe5ed;border-radius:15px;background:var(--paper);box-shadow:0 8px 24px rgba(20,38,64,.035)}
-.policy-section{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid #e9edf2;scroll-margin-top:96px}
+.policy{min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.policy-section{padding:0;margin:0 0 30px;border:0;scroll-margin-top:96px}
 .policy-section:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
 .policy h2{margin:0 0 11px;color:#1c304b;font-size:1.22rem;font-weight:770;line-height:1.3;letter-spacing:-.03em}
 .policy h3{margin:19px 0 7px;color:#30445f;font-size:.94rem;font-weight:750;line-height:1.45}
@@ -56,13 +56,13 @@ main{padding-bottom:64px}
 .policy li{padding-left:3px;font-size:.86rem;line-height:1.75}
 .policy a{color:#2159b9;font-weight:650;text-decoration-thickness:1px;text-underline-offset:3px}
 .policy a:hover{color:#153f8e}
-.notice{margin:15px 0 0;padding:14px 16px;border:1px solid #dce6f4;border-radius:9px;background:#f1f6ff;color:#465d7b;font-size:.81rem;line-height:1.7}
+.notice{margin:14px 0 0;padding:0;border:0;border-radius:0;background:transparent;color:#58697e;font-size:.81rem;line-height:1.7}
 .notice strong{color:#204d94}
 .data-list{display:grid;gap:0;margin:13px 0 0;border-top:1px solid #e8edf3}
 .data-row{display:grid;grid-template-columns:165px minmax(0,1fr);gap:17px;padding:13px 0;border-bottom:1px solid #e8edf3}
 .data-row dt{color:#30445f;font-size:.81rem;font-weight:750}
 .data-row dd{margin:0;color:#5d6d81;font-size:.82rem;line-height:1.7}
-.policy-end{padding:20px;border:1px solid #dce5f1;border-radius:11px;background:#f8faff}
+.policy-end{padding:0;border:0;border-radius:0;background:transparent}
 .policy-end p{margin:0}
 .site-footer{padding:22px 0 31px;border-top:1px solid #dfe5ed;color:#5f6d80;font-size:.75rem}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
@@ -97,8 +97,8 @@ main{padding-bottom:48px}
 .contents nav{grid-template-columns:1fr;row-gap:5px}
 .contents a{font-size:.76rem}
 .contents-number{font-size:.66rem}
-.policy{padding:21px 18px;border-radius:12px}
-.policy-section{padding-bottom:21px;margin-bottom:21px}
+.policy{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.policy-section{padding:0;margin-bottom:25px;border:0}
 .policy h2{font-size:1.11rem}
 .policy p,.policy li{font-size:.82rem;line-height:1.75}
 .policy h3{font-size:.88rem}
@@ -155,20 +155,26 @@ html{scroll-behavior:auto}
     <aside class="contents" aria-label="Privacy notice navigation">
       <div class="contents-heading"><strong>On this page</strong></div>
       <nav aria-label="Privacy notice sections">
-        <a href="#scanning"><span class="contents-number">01</span><span class="contents-label">Network scanning</span></a>
-        <a href="#not-uploaded"><span class="contents-number">02</span><span class="contents-label">What is not uploaded</span></a>
-        <a href="#hosting"><span class="contents-number">03</span><span class="contents-label">Website hosting</span></a>
-        <a href="#advertising"><span class="contents-number">04</span><span class="contents-label">Google advertising</span></a>
-        <a href="#storage"><span class="contents-number">05</span><span class="contents-label">Cookies and offline support</span></a>
-        <a href="#retention"><span class="contents-number">06</span><span class="contents-label">Data retention</span></a>
-        <a href="#email-links"><span class="contents-number">07</span><span class="contents-label">Email and external links</span></a>
-        <a href="#children"><span class="contents-number">08</span><span class="contents-label">Children's privacy</span></a>
-        <a href="#choices"><span class="contents-number">09</span><span class="contents-label">Your privacy choices</span></a>
-        <a href="#changes"><span class="contents-number">10</span><span class="contents-label">Updates and contact</span></a>
+        <a href="#operator"><span class="contents-number">01</span><span class="contents-label">Who operates LanScanner</span></a>
+        <a href="#scanning"><span class="contents-number">03</span><span class="contents-label">Network scanning</span></a>
+        <a href="#not-uploaded"><span class="contents-number">03</span><span class="contents-label">What is not uploaded</span></a>
+        <a href="#hosting"><span class="contents-number">04</span><span class="contents-label">Website hosting</span></a>
+        <a href="#advertising"><span class="contents-number">05</span><span class="contents-label">Google advertising</span></a>
+        <a href="#storage"><span class="contents-number">06</span><span class="contents-label">Cookies and offline support</span></a>
+        <a href="#retention"><span class="contents-number">07</span><span class="contents-label">Data retention</span></a>
+        <a href="#email-links"><span class="contents-number">08</span><span class="contents-label">Email and external links</span></a>
+        <a href="#children"><span class="contents-number">09</span><span class="contents-label">Children's privacy</span></a>
+        <a href="#choices"><span class="contents-number">10</span><span class="contents-label">Your privacy choices</span></a>
+        <a href="#changes"><span class="contents-number">11</span><span class="contents-label">Updates and contact</span></a>
       </nav>
     </aside>
 
     <article class="policy">
+      <section class="policy-section" id="operator">
+        <h2>Who operates LanScanner</h2>
+        <p>LanScanner is a browser-based local IPv4 reachability utility operated by Topt Studio. The website does not require an account to use the scanner. This notice covers the public website, the informational homepage and the browser tool at <a href="app.html">app.html</a>.</p>
+      </section>
+
 
       <section class="policy-section" id="scanning">
         <h2>What happens when you scan your network</h2>
