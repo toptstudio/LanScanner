@@ -2,7 +2,11 @@
 
 LanScanner is a free, browser-based IPv4 LAN reachability scanner. It checks selected addresses on your Wi-Fi or local network with HTTP requests to port 80 and displays the results as they arrive.
 
-[Open LanScanner](https://lanscanner.toptstudio.xyz/) · [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html) · [Source repository](https://github.com/toptstudio/LanScanner)
+[Open LanScanner](https://lanscanner.toptstudio.xyz/)
+
+[Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html)
+
+[Source repository](https://github.com/toptstudio/LanScanner)
 
 ## Features
 
@@ -49,7 +53,6 @@ Scanning runs in your browser. Requests go to the selected local IPv4 addresses,
 
 ## Project
 
-- **Website:** https://lanscanner.toptstudio.xyz/
-- **Scanner:** https://lanscanner.toptstudio.xyz/app.html
-- **Source:** https://github.com/toptstudio/LanScanner
-- **Maintainer:** Topt Studio — https://toptstudio.xyz/
+- [WEBSITE](https://lanscanner.toptstudio.xyz/)
+- [SCANNER](https://lanscanner.toptstudio.xyz/app.html)
+- [MAINTAINER](https://toptstudio.xyz/)
