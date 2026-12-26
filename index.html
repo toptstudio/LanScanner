@@ -459,10 +459,10 @@ body{letter-spacing:.006em}
 }
 @media(prefers-color-scheme:dark){
  :root{
-  --surface-lift:#fff;
-  --surface-subtle:#f3f6fb;
-  --surface-line:#dce5ef;
-  --surface-shadow:0 18px 46px rgba(0,0,0,.24)
+  --surface-lift:#142137;
+  --surface-subtle:#192a41;
+  --surface-line:#2d4058;
+  --surface-shadow:0 18px 46px rgba(0,0,0,.28)
  }
 }
 .hero h1{max-width:620px;line-height:1.04;letter-spacing:-.042em}
@@ -545,6 +545,41 @@ th{background:var(--surface-subtle)}
 
 .privacy-panel a{display:inline-flex;align-items:center;gap:8px}
 .privacy-panel a svg{width:15px;height:15px;flex:none}
+
+@media(prefers-color-scheme:dark){
+ .limits-copy p{color:#b9c7d8}
+ .results-panel{background:transparent;border-color:var(--surface-line)}
+ .results-panel-head{background:transparent;border-color:var(--surface-line)}
+ .results-panel-head strong{color:#e5eefb}
+ .results-panel-head span{color:#a8b8cc}
+ .results-footnote{background:transparent;border-color:var(--surface-line);color:#aebdd0}
+ th{background:var(--surface-subtle);color:#b4c3d7}
+ td{background:transparent;border-color:var(--surface-line);color:#bdcada}
+ td:first-child{color:#e8f0fb}
+ .scanner-preview{background:var(--surface-lift);border-color:var(--surface-line);color:#e5eefb;box-shadow:var(--surface-shadow)}
+ .preview-content{background:transparent;color:inherit}
+ .preview-block-title{color:#e5eefb}
+ .preview-block-title small{color:#a8b8cc}
+ .preview-network{border-color:var(--surface-line);background:transparent}
+ .preview-network strong{color:#e5eefb}
+ .preview-network small{color:#aebdd0}
+ .preview-auto{border-color:#36577f;background:#1a304e;color:#b9d0ff}
+ .preview-settings{border-color:var(--surface-line)}
+ .preview-setting{border-color:var(--surface-line);background:transparent}
+ .preview-setting span{color:#aebdd0}
+ .preview-setting strong{color:#edf4ff}
+ .preview-controls-foot span{color:#aebdd0}
+ .preview-results{border-color:var(--surface-line);background:transparent}
+ .preview-results-head{border-color:var(--surface-line);background:transparent}
+ .preview-results-head strong{color:#e5eefb}
+ .preview-results-head span{color:#a8b8cc}
+ .preview-table-head{background:var(--surface-subtle);color:#b4c3d7}
+ .preview-empty{border-color:var(--surface-line);background:transparent}
+ .preview-empty-icon{border-color:#354a67;background:var(--surface-subtle);color:#a9c5f5}
+ .preview-empty strong{color:#e5eefb}
+ .preview-empty small{color:#aebdd0}
+ .preview-foot{border-color:var(--surface-line);background:transparent;color:#9eafc4}
+}
 </style></head>
 
 <body>
@@ -763,7 +798,7 @@ th{background:var(--surface-subtle)}
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
-      <p class="about-meta">LanScanner is a Topt Studio browser utility for lightweight local IPv4 reachability checks.<br>Questions: <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.<br><a href="https://github.com/toptstudio/LanScanner">View the source code</a>.</p>
+      <p class="about-meta">LanScanner is a Topt Studio browser utility for lightweight local IPv4 reachability checks.</p>
     </section>
     </div>
   </div>
