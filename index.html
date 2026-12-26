@@ -201,6 +201,7 @@ html{scroll-behavior:auto}
     <nav class="nav" aria-label="Main navigation">
       <a href="#how-to">How it works</a>
       <a href="#results">Result guide</a>
+      <a href="#troubleshooting">Troubleshooting</a>
       <a href="privacy.html">Privacy</a>
       <a class="button" href="app.html">Open scanner
         <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -322,6 +323,19 @@ html{scroll-behavior:auto}
           <li>Browser security policies, local-network permissions and router settings can affect discovery.</li>
           <li>The app can load from its offline cache after a successful visit, but scanning still needs an active local network connection.</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="troubleshooting">
+      <div class="section-heading">
+        <h2>When a scan doesn't go as expected.</h2>
+        <p>Local network discovery depends on the browser, the device being checked and the rules on your Wi-Fi or router.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>The local IP address is not detected</summary><p>Try a current browser, reload while connected to the target network and review browser permissions. Some browsers limit the local network information exposed to web pages.</p></details>
+        <details><summary>Known devices do not appear</summary><p>Confirm that the devices are on the same subnet and that the Wi-Fi does not enable client isolation. A device that does not answer HTTP requests on port 80 may not appear as Online.</p></details>
+        <details><summary>The scan is slow</summary><p>Test a smaller host range first. Increase concurrency gradually and choose a timeout that gives slower devices enough time to respond.</p></details>
+        <details><summary>Results change between scans</summary><p>Network conditions, device sleep states, firewalls and temporary request failures can change the outcome. Treat the list as a best-effort snapshot, not a permanent inventory.</p></details>
       </div>
     </section>
 
