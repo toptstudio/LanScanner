@@ -723,6 +723,10 @@ body{letter-spacing:.006em}
   });
   if(activeItem)currentLabel.textContent=activeItem.link.textContent.trim();
  };
+ const scrollToItem=(item,behavior='auto')=>{
+  const top=Math.max(0,Math.round(item.target.getBoundingClientRect().top+window.scrollY-anchorOffset));
+  window.scrollTo({top,behavior});
+ };
  const update=()=>{
   if(Math.ceil(window.scrollY+window.innerHeight)>=document.documentElement.scrollHeight-2){
    activate(items[items.length-1].id);
@@ -742,28 +746,41 @@ body{letter-spacing:.006em}
   scheduled=true;
   requestAnimationFrame(()=>{scheduled=false;update()});
  };
-
- items.forEach(item=>item.link.addEventListener('click',()=>{
+ items.forEach(item=>item.link.addEventListener('click',event=>{
+  event.preventDefault();
   activate(item.id);
+  const hash='#'+encodeURIComponent(item.id);
+  if(location.hash!==hash)history.pushState(null,'',hash);
   if(mobile.matches){
-   requestAnimationFrame(()=>{
-    details.open=false;
-    summary.focus({preventScroll:true});
-   });
+   details.open=false;
+   summary.focus({preventScroll:true});
   }
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollToItem(item,reduced?'auto':'smooth');
  }));
+ const restoreHashTarget=()=>{
+  let id;
+  try{id=decodeURIComponent(location.hash.slice(1))}
+  catch{return}
+  const item=items.find(entry=>entry.id===id);
+  if(!item)return;
+  activate(item.id);
+  scrollToItem(item,'auto');
+  scheduleUpdate();
+ };
  window.addEventListener('scroll',scheduleUpdate,{passive:true});
  window.addEventListener('resize',()=>{
   syncAnchorOffset();
   scheduleUpdate();
  },{passive:true});
+ window.addEventListener('popstate',restoreHashTarget);
  window.addEventListener('hashchange',()=>{
   let id;
   try{id=decodeURIComponent(location.hash.slice(1))}
   catch{return}
   if(items.some(item=>item.id===id)){
    activate(id);
-   scheduleUpdate();
+   requestAnimationFrame(restoreHashTarget);
   }
  });
  if(mobile.addEventListener)mobile.addEventListener('change',()=>{
@@ -778,9 +795,13 @@ body{letter-spacing:.006em}
  let initial='';
  try{initial=decodeURIComponent(location.hash.slice(1))}
  catch{}
- if(items.some(item=>item.id===initial))activate(initial);
- scheduleUpdate();
- requestAnimationFrame(scheduleUpdate);
+ if(items.some(item=>item.id===initial)){
+  activate(initial);
+  requestAnimationFrame(restoreHashTarget);
+ }else{
+  scheduleUpdate();
+  requestAnimationFrame(scheduleUpdate);
+ }
 })();</script>
 
 </body></html>
