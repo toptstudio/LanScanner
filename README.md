@@ -6,7 +6,7 @@ A free browser-based LAN scanner for checking which devices respond on your Wi-F
 
 ## What it does
 
-LanScanner checks IPv4 addresses on the local network your device is connected to. It detects the local IPv4 address exposed by the browser, uses its first three octets as a /24 network prefix, probes the selected host range with HTTP requests and displays responding addresses as results arrive. Networks using another subnet mask may not be scanned correctly.
+LanScanner checks IPv4 addresses on the local network your device is connected to. It attempts to detect a private IPv4 address through browser WebRTC, then uses a user-selected CIDR prefix (default /24, configurable from /16 to /30) to calculate the scan range. If the browser hides the address, it can be entered manually.
 
 The scanner runs in the browser. It does not require an account or an application backend, and scan results are not uploaded to a LanScanner server.
 
@@ -24,7 +24,7 @@ The scanner runs in the browser. It does not require an account or an applicatio
 ## Using the scanner
 
 1. Open LanScanner in a browser on the Wi-Fi or LAN you are authorized to check.
-2. Set the first and last host values. The default range checks host addresses 1 through 254 in the detected subnet.
+2. Confirm the local IPv4 address and network prefix. Set the first and last host offsets; the default range is 1 through 254.
 3. Adjust the probe timeout and concurrent probe count if needed.
 4. Select **Begin Discovery** and review the results as they appear.
 
