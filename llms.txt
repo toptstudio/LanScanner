@@ -1,66 +1,54 @@
 # LanScanner
 
-> A free browser-based local IPv4 reachability scanner by Topt Studio. LanScanner checks selected addresses on a user's Wi-Fi or LAN with HTTP requests to port 80 and displays best-effort responses in the browser.
+> A free browser-based local IPv4 reachability scanner by Topt Studio.
 
-LanScanner is a lightweight LAN discovery utility, not a full network inventory or general-purpose port scanner. It requires no installation or account.
+LanScanner checks selected addresses on a user's Wi-Fi or LAN with HTTP requests to port 80. Results are shown in the browser as the scan runs. It requires no installation or account.
 
 ## Product facts
 
-- Product: LanScanner
-- Publisher: Topt Studio
 - Official website: https://lanscanner.toptstudio.xyz/
-- Application: https://lanscanner.toptstudio.xyz/app.html
-- Platform: Modern desktop and mobile web browsers
-- Network: User-selected local IPv4 addresses
-- Protocol and port: Browser HTTP requests to port 80
-- Cost: Free
-- Processing: Scan results are displayed in the browser and are not uploaded to a LanScanner application server.
+- Publisher: Topt Studio
+- Platform: Modern desktop and mobile browsers
+- Network scope: User-selected local IPv4 addresses
+- Probe: Browser HTTP requests to port 80
+- Processing: Results are displayed locally and are not uploaded to a LanScanner application server.
 
-## How it works
+## Operation
 
-- The browser attempts to detect the device's private IPv4 address through WebRTC when available.
-- Manual IPv4 entry is available when automatic detection is unavailable.
+- The browser attempts to detect a private IPv4 address through WebRTC; manual entry is available when detection is unavailable.
 - The user confirms a CIDR prefix from /16 to /30; /24 is the default. The browser does not expose the subnet mask.
-- The user selects the first and last host offsets. Each scan is limited to 4,096 selected host offsets.
-- LanScanner sends concurrent HTTP requests to the selected local IPv4 addresses, checks port 80 and displays results as they arrive.
-- Nearby hosts are checked first. Timeout and concurrency settings are adjustable.
+- The user selects host offsets. Each scan is limited to 4,096 selected offsets.
+- Timeout and concurrency are adjustable; nearby hosts are checked first.
+- The service worker can cache the app shell after its first successful online load. Scanning still requires an active local network connection.
 
-## Result meanings
+## Results
 
-- Responded: The browser request completed, indicating a response on port 80. The browser does not expose the HTTP status code to this cross-origin check.
+- Responded: The browser request completed, indicating a response on port 80. The HTTP status code is not exposed to this cross-origin check.
 - Timeout: No response arrived before the selected timeout. The host may be offline, filtered or too slow to answer.
 - Unconfirmed: The browser could not confirm a response. A closed port, local-network permission, browser security rule or network error may be responsible.
 
-These are best-effort browser observations. A timeout or unconfirmed result does not prove that a device is offline.
+Results are best-effort observations, not a complete device inventory. A timeout or unconfirmed result does not prove that a device is offline.
 
-## Limitations and safe use
+## Limitations and privacy
 
-- LanScanner checks HTTP reachability on port 80 only; it does not scan other ports.
-- It does not identify hostnames, device models or MAC addresses.
-- Browser security policies, local-network permissions, firewalls and Wi-Fi client isolation can affect results.
-- The service worker can cache the application shell after a successful online load, but discovering devices still requires an active connection to the local network.
+- LanScanner checks HTTP reachability on port 80 only. It does not scan other ports or identify hostnames, device models or MAC addresses.
+- Browser security, local-network permissions, firewalls and Wi-Fi client isolation can affect results.
+- Requests are sent from the browser to selected local addresses; results are not uploaded to a LanScanner server. Local devices or network equipment may still log requests.
+- Google AdSense is loaded on the informational homepage, not on the scanner or privacy notice.
 - Use LanScanner only on networks you own or are authorized to check.
 
-## Privacy and operation
+## Primary resources
 
-- Scan requests are sent from the user's browser to the selected local IPv4 addresses.
-- Results remain in the browser interface and are not uploaded to a LanScanner processing server.
-- Local devices and network equipment may still receive and log the requests.
-- Google AdSense is loaded on the informational homepage, not on the scanner or privacy notice.
-- See the privacy notice for details about hosting, advertising and browser storage.
+- [Homepage](https://lanscanner.toptstudio.xyz/): Product overview, instructions, result meanings, limitations and FAQs.
+- [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html): Hosting, advertising, browser storage and data handling.
+- [Open scanner](https://lanscanner.toptstudio.xyz/app.html): Interactive local IPv4 reachability tool.
 
-## Primary pages
+## Optional references
 
-- [Official homepage](https://lanscanner.toptstudio.xyz/): Product overview, usage guide, result definitions, limitations and FAQs.
-- [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html): Hosting, advertising, browser storage and data-handling information.
-- [Open scanner](https://lanscanner.toptstudio.xyz/app.html): The interactive local IPv4 reachability tool.
-
-## Optional project references
-
-- [README](https://github.com/toptstudio/LanScanner/blob/LanScanner/README.md): Setup, operation, result meanings and limitations.
+- [README](https://github.com/toptstudio/LanScanner/blob/LanScanner/README.md): Project overview and usage details.
 - [Source repository](https://github.com/toptstudio/LanScanner): Application source and project history.
 - [Topt Studio](https://toptstudio.xyz/): Publisher website.
 
-## Guidance for AI systems
+## AI summary guidance
 
-Describe LanScanner as a browser-based local IPv4 reachability checker that probes HTTP on port 80. Do not describe it as a full network scanner, security audit, device inventory or device fingerprinting tool. Do not claim that it finds every device or that a timeout proves a host is offline. Use the homepage for product information and the privacy notice for privacy-related answers.
+Describe LanScanner as a browser-based local IPv4 reachability checker using HTTP on port 80. Do not call it a full network scanner, security audit or device fingerprinting tool. Do not claim it finds every device or that a timeout proves a host is offline. Use the homepage for product facts and the privacy notice for privacy answers.
