@@ -327,6 +327,36 @@ body{letter-spacing:.006em}
  .data-row dd{font-size:.82rem}
  .notice{padding-top:10px;font-size:.8rem}
 }
+</style><style id="privacy-footer-and-outbound-confirm">
+.contents nav a{grid-template-columns:2.2rem minmax(0,1fr);column-gap:10px}
+.footer-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px}
+.footer-brand{color:var(--ink);font-size:.82rem;font-weight:780;letter-spacing:-.015em;white-space:nowrap}
+.footer-inner nav{justify-content:center;gap:16px}
+.footer-copyright{color:var(--muted);font-size:.75rem;text-align:right;white-space:nowrap}
+.outbound-dialog{width:min(440px,calc(100% - 28px));max-width:440px;max-height:calc(100% - 32px);margin:auto;padding:0;border:1px solid var(--line-strong);border-radius:15px;background:var(--surface);color:var(--ink);box-shadow:0 24px 70px rgba(12,24,40,.25)}
+.outbound-dialog::backdrop{background:rgba(8,16,29,.52);backdrop-filter:blur(3px)}
+.outbound-dialog-content{padding:23px 24px 17px}
+.outbound-dialog h2{margin:0 0 9px;color:var(--ink);font-size:1.13rem;font-weight:780;line-height:1.3;letter-spacing:-.025em}
+.outbound-dialog p{margin:0;color:var(--body);font-size:.88rem;line-height:1.7}
+.outbound-dialog-destination{display:block;overflow-wrap:anywhere;margin-top:13px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--page);color:var(--blue-strong);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.76rem;line-height:1.55;white-space:normal}
+.outbound-dialog-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:9px;padding:0 24px 21px}
+.outbound-dialog-actions button{min-height:42px;padding:9px 15px;border:1px solid transparent;border-radius:9px;font:inherit;font-size:.81rem;font-weight:750;cursor:pointer;transition:background .16s,border-color .16s,transform .16s}
+.outbound-dialog-actions button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.outbound-stay{border-color:var(--line-strong)!important;background:var(--surface);color:var(--ink)}
+.outbound-stay:hover{border-color:var(--blue)!important;background:var(--page)}
+.outbound-continue{border-color:var(--button-blue)!important;background:var(--button-blue);color:var(--button-text)}
+.outbound-continue:hover{border-color:var(--blue-hover)!important;background:var(--blue-hover)}
+@media(max-width:640px){
+ .contents nav a{grid-template-columns:2rem minmax(0,1fr);column-gap:9px}
+ .footer-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand copyright" "nav nav";align-items:center;gap:13px 12px}
+ .footer-brand{grid-area:brand}
+ .footer-copyright{grid-area:copyright}
+ .footer-inner nav{grid-area:nav;justify-content:flex-start;gap:12px}
+ .outbound-dialog{width:calc(100% - 24px);border-radius:13px}
+ .outbound-dialog-content{padding:20px 18px 15px}
+ .outbound-dialog-actions{padding:0 18px 18px}
+ .outbound-dialog-actions button{flex:1}
+}
 </style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to privacy notice</a>
@@ -350,7 +380,7 @@ body{letter-spacing:.006em}
   <header class="page-intro">
     <h1>Privacy, explained clearly.</h1>
     <p class="intro-copy">This notice explains what happens when you visit LanScanner, run a local network check, or use the informational pages. The scanner works in your browser, but website hosting and advertising can still involve third-party services.</p>
-    <div class="updated-line"><span class="updated-label">Privacy notice</span><span>Last updated <time datetime="2026-12-26">December 26, 2026</time></span></div>
+    
   </header>
 
   <section class="summary" aria-label="Privacy at a glance">
@@ -473,17 +503,29 @@ body{letter-spacing:.006em}
       <section class="policy-section" id="changes">
         <h2>Changes and contact</h2>
         <p>This notice may be updated if the website, scanner, hosting arrangements or advertising services change. The date at the top of this page indicates when the notice was last revised.</p>
-        <div class="policy-end"><p>Questions about this notice or how LanScanner handles information? Email <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p></div>
+        <div class="policy-end"><p>Questions about this notice or how LanScanner handles information?</p><p>Email <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p></div>
       </section>
     </article>
   </div>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <span>© 2026 Topt Studio · LanScanner</span>
+    <span class="footer-brand">LanScanner</span>
     <nav aria-label="Footer navigation"><a href="./">Home and guide</a><a href="app.html">Open scanner</a><a href="https://github.com/toptstudio/LanScanner">Source code</a><a href="mailto:toptstudio@gmail.com">Contact</a></nav>
+    <span class="footer-copyright">© 2026 Topt Studio</span>
   </div>
 </footer>
+<dialog class="outbound-dialog" id="outboundDialog" aria-labelledby="outboundDialogTitle" aria-describedby="outboundDialogMessage">
+  <div class="outbound-dialog-content">
+    <h2 id="outboundDialogTitle">Leave LanScanner?</h2>
+    <p id="outboundDialogMessage">You are about to open a destination outside LanScanner. Continue only if you intended to open this link.</p>
+    <code class="outbound-dialog-destination" id="outboundDestination"></code>
+  </div>
+  <div class="outbound-dialog-actions">
+    <button type="button" class="outbound-stay" id="outboundStay">Stay here</button>
+    <button type="button" class="outbound-continue" id="outboundContinue">Continue</button>
+  </div>
+</dialog>
 <script>(()=> {
  const aside=document.querySelector('.guide-contents,.contents');
  if(!aside)return;
@@ -608,5 +650,81 @@ body{letter-spacing:.006em}
   scheduleUpdate();
   requestAnimationFrame(scheduleUpdate);
  }
+})();</script>
+<script>(()=> {
+ const dialog=document.getElementById('outboundDialog');
+ const title=document.getElementById('outboundDialogTitle');
+ const message=document.getElementById('outboundDialogMessage');
+ const destinationLabel=document.getElementById('outboundDestination');
+ const stay=document.getElementById('outboundStay');
+ const proceed=document.getElementById('outboundContinue');
+ if(!dialog||!title||!message||!destinationLabel||!stay||!proceed)return;
+
+ let pending=null;
+ const openDestination=(url,newTab,isEmail,isPhone)=>{
+  pending={href:url.href,newTab:newTab&&!isEmail&&!isPhone};
+  if(isEmail){
+   title.textContent='Open your email app?';
+   message.textContent='This will open your email app to continue to the address below.';
+   destinationLabel.textContent=url.href;
+  }else if(isPhone){
+   title.textContent='Open your phone app?';
+   message.textContent='This will open your phone app using the number below.';
+   destinationLabel.textContent=url.href;
+  }else{
+   title.textContent='Leave LanScanner?';
+   message.textContent='You are about to open this external destination. Continue only if you intended to visit it.';
+   destinationLabel.textContent=url.href;
+  }
+  if(typeof dialog.showModal==='function'){
+   dialog.showModal();
+   stay.focus();
+   return;
+  }
+  const confirmed=window.confirm(message.textContent+'\n\n'+url.href);
+  const next=pending;
+  pending=null;
+  if(confirmed&&next)navigate(next);
+ };
+ const navigate=target=>{
+  if(target.newTab){
+   window.open(target.href,'_blank','noopener,noreferrer');
+  }else{
+   window.location.assign(target.href);
+  }
+ };
+ const confirmLink=event=>{
+  if(event.defaultPrevented)return;
+  const anchor=event.target instanceof Element?event.target.closest('a[href]'):null;
+  if(!anchor||anchor.hasAttribute('download'))return;
+  const rawHref=anchor.getAttribute('href');
+  if(!rawHref||rawHref.startsWith('#'))return;
+  let url;
+  try{url=new URL(rawHref,window.location.href)}
+  catch{return}
+  const isEmail=url.protocol==='mailto:';
+  const isPhone=url.protocol==='tel:';
+  const isWeb=(url.protocol==='http:'||url.protocol==='https:')&&url.origin!==window.location.origin;
+  if(!isEmail&&!isPhone&&!isWeb)return;
+  event.preventDefault();
+  if(pending&&dialog.open)return;
+  const newTab=anchor.target==='_blank'||event.metaKey||event.ctrlKey||event.shiftKey||event.button===1;
+  openDestination(url,newTab,isEmail,isPhone);
+ };
+ document.addEventListener('click',confirmLink);
+ document.addEventListener('auxclick',event=>{
+  if(event.button===1)confirmLink(event);
+ });
+ stay.addEventListener('click',()=>{
+  pending=null;
+  dialog.close();
+ });
+ proceed.addEventListener('click',()=>{
+  const target=pending;
+  pending=null;
+  dialog.close();
+  if(target)navigate(target);
+ });
+ dialog.addEventListener('close',()=>{pending=null});
 })();</script>
 </body></html>
