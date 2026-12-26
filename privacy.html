@@ -290,7 +290,7 @@ body{letter-spacing:.006em}
 }
 @media(any-pointer:coarse){
  .contents a{min-height:44px}
- .contents a:active,.contents .page-nav-summary:active{background:rgba(59,130,246,.09)}
+ .contents a:active{background:rgba(59,130,246,.09)}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -499,6 +499,10 @@ body{letter-spacing:.006em}
   if(activeItem)currentLabel.textContent=activeItem.link.textContent.trim();
  };
  const update=()=>{
+  if(Math.ceil(window.scrollY+window.innerHeight)>=document.documentElement.scrollHeight-2){
+   activate(items[items.length-1].id);
+   return;
+  }
   const line=anchorOffset+8;
   let active=items[0];
   for(const item of items){
