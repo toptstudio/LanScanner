@@ -1,2 +1,3 @@
 https://lanscanner.toptstudio.xyz/
+https://lanscanner.toptstudio.xyz/app.html
 https://lanscanner.toptstudio.xyz/privacy.html
