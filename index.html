@@ -639,6 +639,18 @@ th{background:var(--surface-subtle)}
 .steps li:before{content:counter(step,decimal-leading-zero);display:block;grid-column:1;grid-row:1 / span 2;margin:2px 0 0;padding:0;border:0;border-radius:0;background:none;color:var(--blue);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.7rem;font-weight:760;line-height:1.35;letter-spacing:.025em;font-variant-numeric:tabular-nums}
 .steps h3{grid-column:2;align-self:start;margin:0 0 3px}
 .steps p{grid-column:2;margin:0}
+
+
+@media(min-width:941px){
+ .guide-contents nav{
+  max-height:calc(100vh - 136px);
+  max-height:calc(100dvh - 136px);
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent
+ }
+}
 </style></head>
 
 <body>
@@ -739,7 +751,7 @@ th{background:var(--surface-subtle)}
           <span class="page-nav-current" data-current-label>How it works</span>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
-        <nav id="guide-nav-list" aria-label="Guide sections">
+        <nav id="guide-nav-list" aria-label="Guide sections" tabindex="0">
           <a href="#how-to"><span>How it works</span></a>
           <a href="#results"><span>Result guide</span></a>
           <a href="#limits"><span>Limitations</span></a>
