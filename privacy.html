@@ -12,7 +12,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 .site-header{position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(220,227,236,.9);background:rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:70px}
 .brand{display:inline-flex;align-items:center;gap:11px;min-width:0;text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:11px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:850;letter-spacing:-.04em}
+.brand-mark{display:block;width:37px;height:37px;flex:none;object-fit:contain;border-radius:11px;filter:drop-shadow(0 4px 9px rgba(37,99,235,.16))}
 .brand-name{display:block;color:#14243a;font-size:.98rem;font-weight:800;line-height:1.15;letter-spacing:-.035em}
 .brand-by{display:block;margin-top:3px;color:#5f6d80;font-size:.67rem;font-weight:550;line-height:1.2}
 .nav{display:flex;align-items:center;gap:23px}
@@ -33,13 +33,22 @@ main{padding-bottom:64px}
 .summary-item+.summary-item{border-left:1px solid #dfe5ed}
 .summary-item strong{display:block;color:#263a54;font-size:.8rem;font-weight:760}
 .summary-item p{margin:4px 0 0;color:#647389;font-size:.73rem;line-height:1.55}
-.policy-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:26px;align-items:start}
-.contents{position:sticky;top:92px;padding:17px 15px;border:1px solid #dfe5ed;border-radius:12px;background:#fff}
-.contents strong{display:block;margin:0 0 10px;color:#283b55;font-size:.78rem;font-weight:800}
-.contents nav{display:grid;gap:3px}
-.contents a{display:flex;align-items:center;min-height:44px;padding:7px 9px;border-radius:7px;color:#5c6c81;font-size:.74rem;font-weight:620;line-height:1.4;text-decoration:none}
-.contents a:hover{background:#f0f5ff;color:#1f56b6}
-.contents a:focus-visible{background:#eef4ff}
+.policy-layout{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
+.contents{padding:20px;border:1px solid #dfe5ed;border-radius:15px;background:linear-gradient(145deg,#fff,#f8faff);box-shadow:0 6px 20px rgba(20,38,64,.035)}
+.contents-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}
+.contents-heading-copy{min-width:0}
+.contents-kicker{display:block;margin:0 0 5px;color:#6480a4;font-size:.63rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.contents strong{display:block;color:#283b55;font-size:1rem;font-weight:800;line-height:1.3}
+.contents-description{margin:4px 0 0;color:#738197;font-size:.76rem;line-height:1.5}
+.contents-count{display:inline-flex;align-items:center;flex:none;min-height:29px;padding:4px 9px;border:1px solid #dfe7f3;border-radius:999px;background:#fff;color:#667894;font-size:.67rem;font-weight:750;white-space:nowrap}
+.contents nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.contents a{display:flex;align-items:center;gap:10px;min-width:0;min-height:49px;padding:8px 11px;border:1px solid #e1e8f1;border-radius:10px;background:#fff;color:#53647c;font-size:.76rem;font-weight:650;line-height:1.35;text-decoration:none;transition:border-color .16s,background .16s,color .16s,box-shadow .16s}
+.contents-number{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:8px;background:#f0f4fa;color:#657994;font-size:.65rem;font-weight:800;font-variant-numeric:tabular-nums}
+.contents-label{min-width:0}
+.contents a:hover{border-color:#b9ccef;background:#f8fbff;color:#1f56b6}
+.contents a[aria-current=location]{border-color:#9db9ee;background:#edf4ff;color:#174da9;box-shadow:0 0 0 2px rgba(37,99,235,.055)}
+.contents a[aria-current=location] .contents-number{background:#2563eb;color:#fff}
+.contents a:focus-visible{outline:3px solid #76a0ed;outline-offset:2px}
 .policy{min-width:0;padding:clamp(22px,4vw,38px);border:1px solid #dfe5ed;border-radius:15px;background:var(--paper);box-shadow:0 8px 24px rgba(20,38,64,.035)}
 .policy-section{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid #e9edf2;scroll-margin-top:96px}
 .policy-section:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
@@ -68,10 +77,10 @@ main{padding-bottom:64px}
 @media(max-width:900px){
 .page-intro{margin-top:39px}
 .policy-layout{grid-template-columns:1fr;gap:13px}
-.contents{position:static;padding:13px 14px}
-.contents nav{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin}
-.contents a{flex:none;min-height:44px;padding:7px 10px;border:1px solid #e3e9f1;border-radius:999px;background:#fff;white-space:nowrap}
-.contents strong{margin-bottom:8px}
+.contents{padding:16px}
+.contents nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.contents a{min-height:49px;padding:8px 9px;font-size:.73rem}
+.contents-heading{margin-bottom:12px}
 }
 @media(max-width:620px){
 .wrap{width:calc(100% - 28px)}
@@ -91,6 +100,13 @@ main{padding-bottom:48px}
 .summary-item{padding:12px 3px}
 .summary-item+.summary-item{border-top:1px solid #dfe5ed;border-left:0}
 .summary-item p{font-size:.7rem}
+.contents{padding:14px}
+.contents nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.contents a{gap:7px;padding:8px 7px;font-size:.7rem}
+.contents-number{flex-basis:24px;width:24px;height:24px;border-radius:7px}
+.contents-heading{gap:9px}
+.contents-description{font-size:.72rem}
+.contents-count{padding:4px 7px;font-size:.62rem}
 .policy{padding:21px 18px;border-radius:12px}
 .policy-section{padding-bottom:21px;margin-bottom:21px}
 .policy h2{font-size:1.11rem}
@@ -103,10 +119,14 @@ main{padding-bottom:48px}
 .footer-inner{align-items:flex-start;flex-direction:column;gap:10px}
 .footer-inner nav{gap:12px}
 }
+@media(max-width:380px){
+.contents nav{grid-template-columns:1fr}
+}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .button{transition:none}
 .button:hover{transform:none}
+.contents a{transition:none}
 }
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner","item":"https://lanscanner.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>
@@ -115,7 +135,7 @@ html{scroll-behavior:auto}
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="./" aria-label="LanScanner home">
-      <span class="brand-mark" aria-hidden="true">LS</span>
+      <img class="brand-mark" src="./icon.svg" alt="" aria-hidden="true" width="37" height="37">
       <span><span class="brand-name">LanScanner</span><span class="brand-by">by Topt Studio</span></span>
     </a>
     <nav class="nav" aria-label="Main navigation">
@@ -142,20 +162,27 @@ html{scroll-behavior:auto}
   </section>
 
   <div class="policy-layout">
-    <aside class="contents">
-      <strong>On this page</strong>
-      <nav aria-label="Privacy notice contents">
-        <a href="#operator">Who operates LanScanner</a>
-        <a href="#scanning">Network scanning</a>
-        <a href="#not-uploaded">What is not uploaded</a>
-        <a href="#hosting">Website hosting</a>
-        <a href="#advertising">Google advertising</a>
-        <a href="#storage">Cookies and storage</a>
-        <a href="#retention">Retention</a>
-        <a href="#email-links">Email and external links</a>
-        <a href="#children">Children</a>
-        <a href="#choices">Your choices</a>
-        <a href="#changes">Changes and contact</a>
+    <aside class="contents" aria-label="Privacy notice navigation">
+      <div class="contents-heading">
+        <div class="contents-heading-copy">
+          <span class="contents-kicker">Quick navigation</span>
+          <strong>On this page</strong>
+          <p class="contents-description">Choose a topic to jump directly to that part of the privacy notice.</p>
+        </div>
+        <span class="contents-count">11 sections</span>
+      </div>
+      <nav aria-label="Privacy notice sections">
+        <a href="#operator"><span class="contents-number">01</span><span class="contents-label">Who operates LanScanner</span></a>
+        <a href="#scanning"><span class="contents-number">02</span><span class="contents-label">Network scanning</span></a>
+        <a href="#not-uploaded"><span class="contents-number">03</span><span class="contents-label">What is not uploaded</span></a>
+        <a href="#hosting"><span class="contents-number">04</span><span class="contents-label">Website hosting</span></a>
+        <a href="#advertising"><span class="contents-number">05</span><span class="contents-label">Google advertising</span></a>
+        <a href="#storage"><span class="contents-number">06</span><span class="contents-label">Cookies and offline support</span></a>
+        <a href="#retention"><span class="contents-number">07</span><span class="contents-label">Data retention</span></a>
+        <a href="#email-links"><span class="contents-number">08</span><span class="contents-label">Email and external links</span></a>
+        <a href="#children"><span class="contents-number">09</span><span class="contents-label">Children's privacy</span></a>
+        <a href="#choices"><span class="contents-number">10</span><span class="contents-label">Your privacy choices</span></a>
+        <a href="#changes"><span class="contents-number">11</span><span class="contents-label">Updates and contact</span></a>
       </nav>
     </aside>
 
@@ -172,14 +199,15 @@ html{scroll-behavior:auto}
           <div class="data-row"><dt>Local address detection</dt><dd>The app asks the browser for local IPv4 information so it can derive the subnet. Browser privacy protections may hide or limit this information, and detection may fail on some devices.</dd></div>
           <div class="data-row"><dt>Host checks</dt><dd>When discovery runs, the browser sends HTTP requests to addresses in the selected host range on port 80. The requests go to those local network addresses, not to a LanScanner application server.</dd></div>
           <div class="data-row"><dt>Router checks</dt><dd>The app also makes best-effort HTTP checks against likely gateway or router addresses to see whether a web interface responds. These checks can include the detected subnet's likely gateway and a short list of common private gateway addresses.</dd></div>
-          <div class="data-row"><dt>Results and diagnostics</dt><dd>Response states, timings and diagnostic entries are held in the page while it is open so the interface can display them. The current app code does not save scan results to an account or upload them to a Topt Studio processing endpoint.</dd></div>
+          <div class="data-row"><dt>Scan results</dt><dd>Discovered addresses, response states and probe timings are kept in the open page so the results table can update. They are not sent to a LanScanner application server or Topt Studio processing endpoint.</dd></div>
+          <div class="data-row"><dt>Activity and diagnostic log</dt><dd>The timestamped activity log is kept in page memory while the scanner is open. It is not uploaded or written to browser storage. Reloading or closing the page clears the in-memory log and current results.</dd></div>
         </dl>
         <p class="notice"><strong>Local network visibility:</strong> Devices, routers, firewalls or other equipment on your network may receive and log the HTTP requests. Their logging and retention are controlled by those devices and their providers, not by LanScanner.</p>
       </section>
 
       <section class="policy-section" id="not-uploaded">
         <h2>What the scanner does not upload</h2>
-        <p>The current scanner implementation has no account system or application backend for collecting scan results. It does not send the discovered addresses, response states or in-page diagnostic log to Topt Studio servers. The app source also does not use first-party cookies, Local Storage, Session Storage or IndexedDB to save scan results.</p>
+        <p>The current scanner implementation has no account system or application backend for collecting scan results. It does not send discovered addresses, response states, probe timings or the in-page activity and diagnostic log to Topt Studio servers. The log and results exist only in page memory and are cleared when the page is reloaded or closed. The app source does not use first-party cookies, Local Storage, Session Storage or IndexedDB to save scan results.</p>
         <p>This does not mean that every part of visiting the website is local. Your browser still requests website files from the hosting provider, and the informational homepage loads a third-party advertising script as described below.</p>
       </section>
 
@@ -258,4 +286,29 @@ html{scroll-behavior:auto}
     <nav aria-label="Footer navigation"><a href="./">Home and guide</a><a href="app.html">Open scanner</a><a href="https://github.com/toptstudio/LanScanner">Source code</a><a href="mailto:toptstudio@gmail.com">Contact</a></nav>
   </div>
 </footer>
+<script>
+(()=> {
+  const links = Array.from(document.querySelectorAll('.contents a[href^="#"]'));
+  const sections = links.map(link => document.getElementById(link.getAttribute('href').slice(1))).filter(Boolean);
+  if (!links.length || !sections.length || !('IntersectionObserver' in window)) return;
+  const activate = id => {
+    links.forEach(link => {
+      if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting).sort((a,b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (visible.length) activate(visible[0].target.id);
+  }, {rootMargin:'-18% 0px -68% 0px',threshold:0});
+  sections.forEach(section => observer.observe(section));
+  const initial = decodeURIComponent(location.hash.slice(1));
+  if (sections.some(section => section.id === initial)) activate(initial);
+  else activate(sections[0].id);
+  window.addEventListener('hashchange', () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (sections.some(section => section.id === id)) activate(id);
+  });
+})();
+</script>
 </body></html>
