@@ -588,6 +588,29 @@ th{background:var(--surface-subtle)}
 
 .trust-icon{transform:translateY(-2px)}
 .trust-icon svg{width:18px;height:18px}
+
+@media(min-width:761px){
+ .nav{gap:4px;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--surface-subtle)}
+ .nav a:not(.button){display:inline-flex;align-items:center;justify-content:center;min-height:39px;padding:0 12px;border-radius:8px}
+ .nav a:not(.button):hover{background:var(--blue-soft);color:var(--blue)}
+ .nav a.button{min-height:40px;margin-left:4px;border-radius:9px;box-shadow:0 4px 12px rgba(37,99,235,.16)}
+}
+.steps li:before{display:inline-flex;align-items:center;justify-content:center;min-width:2.1em;min-height:1.65em;margin-bottom:11px;padding:3px 7px;border-radius:5px;background:var(--blue-soft);color:var(--blue);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.66rem;line-height:1;letter-spacing:.025em}
+@media(prefers-color-scheme:dark){
+ .steps li:before{background:#1a2d49;color:#b8ceff}
+ .results-panel th{background:#192a41;color:#c2cfe0;border-bottom-color:#34465e}
+ .results-panel td{background:transparent;color:#bdcada;border-bottom-color:#2d4058}
+ .results-panel td:first-child{color:#e8f0fb}
+ .results-panel tbody tr:last-child td{border-bottom:0}
+}
+
+.preview-results{display:grid;grid-template-columns:minmax(0,1fr) 92px}
+.preview-results-head,.preview-empty{grid-column:1/-1}
+.preview-table-head{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 92px;align-items:center}
+.preview-table-head span:last-child{text-align:right;padding-right:8px}
+@media(max-width:700px){
+ .preview-table-head{grid-template-columns:minmax(0,1fr) 76px}
+}
 </style></head>
 
 <body>
@@ -719,7 +742,7 @@ th{background:var(--surface-subtle)}
         <p>These labels describe what the browser can confirm from HTTP requests on port 80. A failed browser request does not prove that a device is offline.</p>
       </div>
       <div class="results-panel">
-        <div class="results-panel-head"><strong>Result reference</strong><span>HTTP reachability · port 80</span></div>
+        <div class="results-panel-head"><strong>Result reference</strong><span>HTTP reachability</span></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">Result</th><th scope="col">Meaning</th></tr></thead>
