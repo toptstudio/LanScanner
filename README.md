@@ -12,7 +12,7 @@ The scanner runs in the browser. It does not require an account or an applicatio
 
 ## Features
 
-- Automatic local IPv4 address detection where the browser permits it
+- Automatic or manual private IPv4 address entry
 - Configurable host offsets within a selected IPv4 subnet prefix (/16–/30)
 - Concurrent HTTP probes with an adjustable timeout
 - Nearby-host-first scan order
