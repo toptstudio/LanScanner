@@ -651,6 +651,34 @@ th{background:var(--surface-subtle)}
   scrollbar-color:var(--line) transparent
  }
 }
+
+
+.guide-contents nav{counter-reset:guide-nav}
+.guide-contents a{
+ display:grid;
+ grid-template-columns:max-content minmax(0,1fr);
+ column-gap:8px;
+ align-items:baseline
+}
+.guide-contents a::before{
+ counter-increment:guide-nav;
+ content:counter(guide-nav,decimal-leading-zero);
+ color:inherit;
+ font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+ font-size:.67rem;
+ font-weight:720;
+ line-height:1.3;
+ font-variant-numeric:tabular-nums;
+ letter-spacing:.02em
+}
+@media(max-width:940px){
+ .guide-contents a{
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  column-gap:8px;
+  align-items:center
+ }
+}
 </style></head>
 
 <body>
