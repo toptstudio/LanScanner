@@ -385,6 +385,22 @@ body{letter-spacing:.006em}
 
 .policy h2{display:grid;grid-template-columns:2.2rem minmax(0,1fr);column-gap:12px;align-items:baseline}
 .policy h2:before{display:block;grid-column:1;grid-row:1;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--blue-strong);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.7rem;font-weight:760;line-height:1.3;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+
+
+@media(min-width:941px){
+ .contents nav{
+  max-height:calc(100vh - 136px);
+  max-height:calc(100dvh - 136px);
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent
+ }
+}
+@media(max-width:940px){
+ .policy h2{grid-template-columns:1.65rem minmax(0,1fr);column-gap:7px}
+ .policy h2:before{margin:0}
+}
 </style></head>
 <body>
 <a class="skip-link" href="#main-content">Skip to privacy notice</a>
@@ -425,7 +441,7 @@ body{letter-spacing:.006em}
           <span class="page-nav-current" data-current-label>Who operates LanScanner</span>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </summary>
-        <nav id="privacy-nav-list" aria-label="Privacy notice sections">
+        <nav id="privacy-nav-list" aria-label="Privacy notice sections" tabindex="0">
           <a href="#operator"><span class="contents-number">01</span> <span class="contents-label">Who operates LanScanner</span></a>
           <a href="#scanning"><span class="contents-number">02</span> <span class="contents-label">Network scanning</span></a>
           <a href="#not-uploaded"><span class="contents-number">03</span> <span class="contents-label">What is not uploaded</span></a>
