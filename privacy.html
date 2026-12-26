@@ -14,12 +14,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .brand{display:inline-flex;align-items:center;gap:11px;min-width:0;text-decoration:none}
 .brand-mark{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:11px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:850;letter-spacing:-.04em}
 .brand-name{display:block;color:#14243a;font-size:.98rem;font-weight:800;line-height:1.15;letter-spacing:-.035em}
-.brand-by{display:block;margin-top:3px;color:#748196;font-size:.67rem;font-weight:550;line-height:1.2}
+.brand-by{display:block;margin-top:3px;color:#5f6d80;font-size:.67rem;font-weight:550;line-height:1.2}
 .nav{display:flex;align-items:center;gap:23px}
 .nav a:not(.button){color:#58677b;font-size:.83rem;font-weight:650;text-decoration:none}
 .nav a:not(.button):hover{color:var(--blue)}
 .nav a[aria-current=page]{color:#1d4ed8!important}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:43px;padding:10px 15px;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-size:.84rem;font-weight:750;line-height:1.2;box-shadow:0 5px 13px rgba(37,99,235,.16);transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid var(--blue);border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-size:.84rem;font-weight:750;line-height:1.2;box-shadow:0 5px 13px rgba(37,99,235,.16);transition:background .16s,border-color .16s,transform .16s,box-shadow .16s}
 .button:hover{transform:translateY(-1px);border-color:var(--blue-dark);background:var(--blue-dark);box-shadow:0 8px 17px rgba(37,99,235,.2)}
 .button svg{width:15px;height:15px;flex:none}
 main{padding-bottom:64px}
@@ -37,7 +37,7 @@ main{padding-bottom:64px}
 .contents{position:sticky;top:92px;padding:17px 15px;border:1px solid #dfe5ed;border-radius:12px;background:#fff}
 .contents strong{display:block;margin:0 0 10px;color:#283b55;font-size:.78rem;font-weight:800}
 .contents nav{display:grid;gap:3px}
-.contents a{display:block;padding:7px 9px;border-radius:7px;color:#5c6c81;font-size:.74rem;font-weight:620;line-height:1.4;text-decoration:none}
+.contents a{display:flex;align-items:center;min-height:44px;padding:7px 9px;border-radius:7px;color:#5c6c81;font-size:.74rem;font-weight:620;line-height:1.4;text-decoration:none}
 .contents a:hover{background:#f0f5ff;color:#1f56b6}
 .contents a:focus-visible{background:#eef4ff}
 .policy{min-width:0;padding:clamp(22px,4vw,38px);border:1px solid #dfe5ed;border-radius:15px;background:var(--paper);box-shadow:0 8px 24px rgba(20,38,64,.035)}
@@ -59,10 +59,10 @@ main{padding-bottom:64px}
 .data-row dd{margin:0;color:#5d6d81;font-size:.82rem;line-height:1.7}
 .policy-end{padding:20px;border:1px solid #dce5f1;border-radius:11px;background:#f8faff}
 .policy-end p{margin:0}
-.site-footer{padding:22px 0 31px;border-top:1px solid #dfe5ed;color:#778599;font-size:.75rem}
+.site-footer{padding:22px 0 31px;border-top:1px solid #dfe5ed;color:#5f6d80;font-size:.75rem}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .footer-inner nav{display:flex;flex-wrap:wrap;gap:15px}
-.footer-inner a{color:#63738a;text-decoration:none}
+.footer-inner a{color:#56667b;text-decoration:none}
 .footer-inner a:hover{color:var(--blue);text-decoration:underline}
 :focus-visible{outline:3px solid #76a0ed;outline-offset:3px}
 @media(max-width:900px){
@@ -70,7 +70,7 @@ main{padding-bottom:64px}
 .policy-layout{grid-template-columns:1fr;gap:13px}
 .contents{position:static;padding:13px 14px}
 .contents nav{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 5px;scrollbar-width:thin}
-.contents a{flex:none;padding:7px 10px;border:1px solid #e3e9f1;border-radius:999px;background:#fff;white-space:nowrap}
+.contents a{flex:none;min-height:44px;padding:7px 10px;border:1px solid #e3e9f1;border-radius:999px;background:#fff;white-space:nowrap}
 .contents strong{margin-bottom:8px}
 }
 @media(max-width:620px){
@@ -81,7 +81,7 @@ main{padding-bottom:64px}
 .brand-by{font-size:.64rem}
 .nav{gap:0}
 .nav a:not(.button){display:none}
-.nav .button{min-height:39px;padding:8px 11px;font-size:.76rem}
+.nav .button{min-height:44px;padding:8px 11px;font-size:.76rem}
 main{padding-bottom:48px}
 .page-intro{margin:30px auto 22px}
 .page-intro h1{font-size:clamp(2.2rem,10vw,3.05rem)}
@@ -105,7 +105,8 @@ main{padding-bottom:48px}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+.button{transition:none}
+.button:hover{transform:none}
 }
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Topt Studio","item":"https://toptstudio.xyz/"},{"@type":"ListItem","position":2,"name":"LanScanner","item":"https://lanscanner.toptstudio.xyz/"},{"@type":"ListItem","position":3,"name":"Privacy Policy"}]}</script>
 </head>
