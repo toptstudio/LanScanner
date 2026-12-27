@@ -1,5 +1,5 @@
 const CACHE_PREFIX="lanscanner_";
-const CACHE_NAME=CACHE_PREFIX+"v16";
+const CACHE_NAME=CACHE_PREFIX+"v17";
 const APP_ROOT=new URL("./",self.registration.scope);
 const APP_URL=new URL("app.html",APP_ROOT).href;
 const APP_ASSETS=[
@@ -8,9 +8,6 @@ const APP_ASSETS=[
   new URL("assets/js/app.js?v=20261227-assets-v3",APP_ROOT).href,
   new URL("assets/manifest/manifest.webmanifest",APP_ROOT).href,
   new URL("assets/icons/icon.svg",APP_ROOT).href,
-  new URL("assets/icons/icon-192.png",APP_ROOT).href,
-  new URL("assets/icons/icon-512.png",APP_ROOT).href,
-  new URL("assets/icons/icon-maskable-512.png",APP_ROOT).href
 ];
 const APP_ASSET_PATHS=new Set(APP_ASSETS.map(asset=>new URL(asset).pathname));
 async function cacheRequiredResponse(cache,url,response){
