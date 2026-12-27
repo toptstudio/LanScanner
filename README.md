@@ -10,9 +10,9 @@ LanScanner is a free, browser-based IPv4 LAN reachability scanner. It checks sel
 
 ## Features
 
-- Attempts to detect a private or link-local IPv4 address through WebRTC; scanning is unavailable when the browser does not expose one.
-- Derives a /24 from the detected address; manual IP entry and custom CIDR prefixes are not currently available.
-- Lets you choose host offsets (1–254), probe timeouts (100–5,000 ms), concurrent probes (1–64) and nearby-host radius (0–50).
+- Detects a private IPv4 address when the browser exposes it, with manual entry available.
+- Supports configurable IPv4 prefixes from /16 to /30, with /24 as the default.
+- Lets you choose host offsets, request timeouts and concurrent probes.
 - Checks nearby hosts first and updates the results table during a scan.
 - Provides responsive light and dark interfaces.
 - Caches the app shell after its first successful online load.
@@ -20,7 +20,7 @@ LanScanner is a free, browser-based IPv4 LAN reachability scanner. It checks sel
 ## How to use
 
 1. Open LanScanner in a modern browser while connected to the Wi-Fi or LAN you are authorized to check.
-2. Keep the device connected to the intended Wi-Fi or LAN and allow local-network access if the browser requests permission. The app derives a /24 from the detected address; manual IP and prefix entry are not available.
+2. Confirm the detected private IPv4 address, or enter it manually. Check the CIDR prefix because browsers do not expose the subnet mask.
 3. Choose the first and last host offsets and adjust the timeout or concurrency settings.
 4. Select **Begin Discovery** and review the results as they appear.
 
@@ -39,8 +39,8 @@ Treat results as best-effort reachability checks, not a complete inventory of th
 ## Limitations and safe use
 
 - Checks HTTP reachability on port 80 only; it is not a general port scanner.
-- Uses the detected address's /24; custom CIDR prefixes and manual IP entry are not available.
-- Scans host offsets 1–254, for up to 254 addresses.
+- Supports IPv4 prefixes from /16 to /30. The browser does not provide the subnet mask, so confirm the prefix before scanning.
+- Each scan is limited to 4,096 selected host offsets.
 - Does not identify hostnames, device models or MAC addresses.
 - Browser permissions, firewalls, closed ports and Wi-Fi client isolation can affect results.
 - The app shell may load from its offline cache, but device discovery still requires an active connection to the local network.
