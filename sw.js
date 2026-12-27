@@ -1,16 +1,16 @@
 const CACHE_PREFIX="lanscanner_";
-const CACHE_NAME=CACHE_PREFIX+"v14";
+const CACHE_NAME=CACHE_PREFIX+"v15";
 const APP_ROOT=new URL("./",self.registration.scope);
 const APP_URL=new URL("app.html",APP_ROOT).href;
 const APP_ASSETS=[
-  new URL("assets/css/app.css?v=20261227-assets-v1",APP_ROOT).href,
-  new URL("assets/js/app-theme.js?v=20261227-assets-v1",APP_ROOT).href,
-  new URL("assets/js/app.js?v=20261227-assets-v1",APP_ROOT).href,
+  new URL("assets/css/app.css?v=20261227-assets-v2",APP_ROOT).href,
+  new URL("assets/js/app-theme.js?v=20261227-assets-v2",APP_ROOT).href,
+  new URL("assets/js/app.js?v=20261227-assets-v2",APP_ROOT).href,
   new URL("manifest.webmanifest",APP_ROOT).href,
-  new URL("icon.svg",APP_ROOT).href,
-  new URL("icon-192.png",APP_ROOT).href,
-  new URL("icon-512.png",APP_ROOT).href,
-  new URL("icon-maskable-512.png",APP_ROOT).href
+  new URL("assets/images/icon.svg",APP_ROOT).href,
+  new URL("assets/images/icon-192.png",APP_ROOT).href,
+  new URL("assets/images/icon-512.png",APP_ROOT).href,
+  new URL("assets/images/icon-maskable-512.png",APP_ROOT).href
 ];
 const APP_ASSET_PATHS=new Set(APP_ASSETS.map(asset=>new URL(asset).pathname));
 async function cacheRequiredResponse(cache,url,response){

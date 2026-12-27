@@ -15,9 +15,9 @@ LanScanner checks selected addresses on a user's Wi-Fi or LAN with HTTP requests
 
 ## Operation
 
-- The browser attempts to detect a private IPv4 address through WebRTC; manual entry is available when detection is unavailable.
-- The user confirms a CIDR prefix from /16 to /30; /24 is the default. The browser does not expose the subnet mask.
-- The user selects host offsets. Each scan is limited to 4,096 selected offsets.
+- The browser attempts to detect a private or link-local IPv4 address through WebRTC; scanning cannot proceed when no such address is exposed.
+- The app derives a /24 from the detected address. Manual IP entry and custom CIDR prefixes are not currently available.
+- The user selects host offsets 1–254, for up to 254 addresses.
 - Timeout and concurrency are adjustable; nearby hosts are checked first.
 - The service worker can cache the app shell after its first successful online load. Scanning still requires an active local network connection.
 
