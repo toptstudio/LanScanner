@@ -1,54 +1,36 @@
 # LanScanner
 
-> A free browser-based local IPv4 reachability scanner by Topt Studio.
+> LanScanner by Topt Studio is a browser-based local IPv4 reachability tool. It checks selected IPv4 addresses with HTTP requests on port 80 and displays observations in the browser.
 
-LanScanner checks selected addresses on a user's Wi-Fi or LAN with HTTP requests to port 80. Results are shown in the browser as the scan runs. It requires no installation or account.
+LanScanner is intended for troubleshooting on networks the user owns or is authorized to inspect. It is a narrow reachability check, not a full network scanner, port scanner, device inventory, vulnerability assessment or security audit.
 
-## Product facts
+## How it works
 
-- Official website: https://lanscanner.toptstudio.xyz/
-- Publisher: Topt Studio
-- Platform: Modern desktop and mobile browsers
-- Network scope: User-selected local IPv4 addresses
-- Probe: Browser HTTP requests to port 80
-- Processing: Results are displayed locally and are not uploaded to a LanScanner application server.
+- The browser attempts to expose a usable IPv4 address through WebRTC. When available, LanScanner uses the first three octets to derive a /24 subnet.
+- There are no manual IP-address or CIDR-prefix fields. The user selects host offsets from 1 to 254 within the derived /24.
+- Each selected address is checked on HTTP port 80 in two passes, with a three-second pause between passes.
+- Default settings are host offsets 1–254, a 700 ms probe timeout and 24 concurrent probes. The timeout, concurrency and nearby-host radius can be adjusted.
+- A separate automatic gateway diagnostic checks likely router addresses on port 80. Those checks can fall outside the selected host range.
 
-## Operation
+## Result interpretation
 
-- The browser attempts to detect a private IPv4 address through WebRTC; manual entry is available when detection is unavailable.
-- The user confirms a CIDR prefix from /16 to /30; /24 is the default. The browser does not expose the subnet mask.
-- The user selects host offsets. Each scan is limited to 4,096 selected offsets.
-- Timeout and concurrency are adjustable; nearby hosts are checked first.
-- The service worker can cache the app shell after its first successful online load. Scanning still requires an active local network connection.
+- **Online:** The browser HTTP request completed. The browser does not expose the response status code to this cross-origin check.
+- **Active:** The scanner classifies a connection failure under 150 ms as a likely reset or closed-port response. This is a timing heuristic, not proof of full device reachability.
+- **Not listed:** A timeout or slower unconfirmed network error is skipped. An absent result does not prove that a device is offline.
 
-## Results
+## Privacy and limitations
 
-- Responded: The browser request completed, indicating a response on port 80. The HTTP status code is not exposed to this cross-origin check.
-- Timeout: No response arrived before the selected timeout. The host may be offline, filtered or too slow to answer.
-- Unconfirmed: The browser could not confirm a response. A closed port, local-network permission, browser security rule or network error may be responsible.
-
-Results are best-effort observations, not a complete device inventory. A timeout or unconfirmed result does not prove that a device is offline.
-
-## Limitations and privacy
-
-- LanScanner checks HTTP reachability on port 80 only. It does not scan other ports or identify hostnames, device models or MAC addresses.
-- Browser security, local-network permissions, firewalls and Wi-Fi client isolation can affect results.
-- Requests are sent from the browser to selected local addresses; results are not uploaded to a LanScanner server. Local devices or network equipment may still log requests.
-- Google AdSense is loaded on the informational homepage, not on the scanner or privacy notice.
-- Use LanScanner only on networks you own or are authorized to check.
+- Host checks run from the user's browser. Results and activity entries remain in page memory and are not uploaded to a LanScanner application server.
+- Local devices and network equipment receive the requests and may log them.
+- The informational homepage loads Google advertising code. The scanner app and privacy notice do not.
+- A successful visit can cache the app shell for offline loading, but discovery still requires an active local network connection.
+- Browser permissions, WebRTC address privacy, mixed-content rules, firewalls, closed ports and Wi-Fi client isolation can affect detection.
+- LanScanner does not identify hostnames, device models or MAC addresses, and it does not test ports other than 80.
 
 ## Primary resources
 
-- [Homepage](https://lanscanner.toptstudio.xyz/): Product overview, instructions, result meanings, limitations and FAQs.
-- [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html): Hosting, advertising, browser storage and data handling.
-- [Open scanner](https://lanscanner.toptstudio.xyz/app.html): Interactive local IPv4 reachability tool.
-
-## Optional references
-
-- [README](https://github.com/toptstudio/LanScanner/blob/LanScanner/README.md): Project overview and usage details.
+- [Homepage](https://lanscanner.toptstudio.xyz/): Overview, setup guide, result definitions, limitations and FAQs.
+- [Open scanner](https://lanscanner.toptstudio.xyz/app.html): Interactive browser-based IPv4 reachability checks.
+- [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html): Browser requests, page memory, offline cache, hosting and advertising.
 - [Source repository](https://github.com/toptstudio/LanScanner): Application source and project history.
 - [Topt Studio](https://toptstudio.xyz/): Publisher website.
-
-## AI summary guidance
-
-Describe LanScanner as a browser-based local IPv4 reachability checker using HTTP on port 80. Do not call it a full network scanner, security audit or device fingerprinting tool. Do not claim it finds every device or that a timeout proves a host is offline. Use the homepage for product facts and the privacy notice for privacy answers.
