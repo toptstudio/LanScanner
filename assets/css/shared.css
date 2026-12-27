@@ -1,4 +1,3 @@
-/* Shared rules used by the LanScanner homepage and privacy notice. */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:var(--nav-scroll-offset,84px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a{color:inherit;text-underline-offset:4px}
