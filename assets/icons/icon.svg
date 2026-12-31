@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">LanScanner</title>
-  <desc id="desc">A balanced four-direction local network radar symbol with a Wi-Fi signal at its center.</desc>
-  <defs>
-    <linearGradient id="hubBlue" x1="194" y1="178" x2="318" y2="334" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3478E5"/>
-      <stop offset="1" stop-color="#1D4ED8"/>
-    </linearGradient>
-  </defs>
-  <circle cx="256" cy="256" r="180" fill="none" stroke="#2B60BB" stroke-width="11" opacity=".24"/>
-  <g fill="none" stroke="#2B60BB" stroke-width="13" stroke-linecap="round">
-    <path d="M256 184V102"/>
-    <path d="M328 256H410"/>
-    <path d="M256 328V410"/>
-    <path d="M184 256H102"/>
+  <desc id="desc">A four-way symmetric local network radar mark with four equally spaced devices around a central scanning hub.</desc>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#2B60BB" stroke-width="12" opacity=".22"/>
+  <g fill="none" stroke="#2B60BB" stroke-width="14" stroke-linecap="round">
+    <path d="M256 184V108"/>
+    <path d="M328 256H404"/>
+    <path d="M256 328V404"/>
+    <path d="M184 256H108"/>
   </g>
   <g fill="#FFFFFF" stroke="#2B60BB" stroke-width="12">
     <circle cx="256" cy="76" r="26"/>
@@ -26,10 +20,7 @@
     <circle cx="256" cy="436" r="8"/>
     <circle cx="76" cy="256" r="8"/>
   </g>
-  <circle cx="256" cy="256" r="72" fill="url(#hubBlue)"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round">
-    <path d="M207 237Q256 194 305 237"/>
-    <path d="M225 258Q256 231 287 258"/>
-  </g>
-  <circle cx="256" cy="284" r="9" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="76" fill="#2B60BB"/>
+  <circle cx="256" cy="256" r="51" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+  <circle cx="256" cy="256" r="14" fill="#FFFFFF"/>
 </svg>
