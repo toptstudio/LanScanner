@@ -44,21 +44,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --page: #0a1422;
-    --paper: #111e31;
-    --line: #27384e;
+    --page: #0e1827;
+    --paper: #142137;
+    --line: #2c3c52;
   }
 
   body {
-    background: radial-gradient(ellipse 840px 450px at 8% -7%, rgba(72, 123, 213, .09), transparent 72%), #0a1422;
+    background: radial-gradient(ellipse 840px 450px at 8% -7%, rgba(72, 123, 213, .13), transparent 72%), #0e1827;
   }
 
   .privacy-policy-document {
-    --page: #0a1422;
+    --page: #0e1827;
     --surface: #111e31;
-    --line: #27384e;
-    --line-strong: #354965;
-    background: radial-gradient(ellipse 900px 460px at 5% -9%, rgba(57, 112, 220, .09), transparent 72%), var(--page);
+    --line: #2c3c52;
+    --line-strong: #3b4e68;
+    background: radial-gradient(ellipse 900px 460px at 5% -9%, rgba(57, 112, 220, .13), transparent 72%), var(--page);
   }
 
   .shared-page-eyebrow {
@@ -74,36 +74,36 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #0a1422;
-    --paper: #142238;
-    --ink: #f3f7fc;
-    --muted: #c4cfdd;
-    --line: #34465f;
-    --blue: #b9d1ff;
-    --button-blue: #467bc5;
+    --page: #0e1827;
+    --paper: #142137;
+    --ink: #edf4ff;
+    --muted: #b8c6d8;
+    --line: #2c3c52;
+    --blue: #a1bdff;
+    --button-blue: #376bbd;
     --button-text: #ffffff;
-    --blue-hover: #588dd8;
-    --blue-soft: #1b304d;
-    --surface-lift: #142238;
-    --surface-subtle: #1a2b42;
-    --surface-line: #34465f;
+    --blue-hover: #2b5aa3;
+    --blue-soft: #172844;
+    --surface-lift: #142137;
+    --surface-subtle: #192a41;
+    --surface-line: #2d4058;
     --surface-shadow: 0 18px 46px rgba(0,0,0,.32);
   }
 
   body {
-    color: #f3f7fc;
+    color: #edf4ff;
     background: radial-gradient(ellipse 840px 450px at 8% -7%, rgba(72,123,213,.085), transparent 72%), #0a1422;
   }
 
   .site-header {
-    background: rgba(10,20,34,.94);
-    border-color: #34465f;
+    background: rgba(14,24,39,.94);
+    border-color: #2c3c52;
   }
 
   .brand-name,
   .hero h1,
   .section-heading h2 {
-    color: #f3f7fc;
+    color: #edf4ff;
   }
 
   .brand-by,
@@ -118,27 +118,27 @@
   .privacy-panel p,
   .site-footer,
   .footer-inner a {
-    color: #c4cfdd;
+    color: #b8c6d8;
   }
 
   .hero-eyebrow {
-    color: #b9d1ff;
+    color: #a1bdff;
   }
 
   .privacy-policy-document {
-    --page: #0a1422;
+    --page: #0e1827;
     --surface: #142238;
-    --ink: #f3f7fc;
-    --body: #c4cfdd;
-    --muted: #b8c6d6;
-    --soft: #aebed0;
-    --line: #34465f;
-    --line-strong: #405571;
-    --blue: #b9d1ff;
-    --blue-strong: #c1d6ff;
-    --blue-soft: #1b304d;
-    background: radial-gradient(ellipse 900px 460px at 5% -9%, rgba(57,112,220,.085), transparent 72%), #0a1422;
-    color: #f3f7fc;
+    --ink: #edf4ff;
+    --body: #b8c6d8;
+    --muted: #a2b1c6;
+    --soft: #8194ad;
+    --line: #2c3c52;
+    --line-strong: #3b4e68;
+    --blue: #a1bdff;
+    --blue-strong: #b4ceff;
+    --blue-soft: #172844;
+    background: radial-gradient(ellipse 900px 460px at 5% -9%, rgba(57,112,220,.13), transparent 72%), #0e1827;
+    color: #edf4ff;
   }
 
   .privacy-policy-document .page-intro h1,
@@ -147,7 +147,7 @@
   .privacy-policy-document .summary-item strong,
   .privacy-policy-document .data-row dt,
   .privacy-policy-document .contents strong {
-    color: #f3f7fc;
+    color: #edf4ff;
   }
 
   .privacy-policy-document .intro-copy,
@@ -161,21 +161,21 @@
   .privacy-policy-document .notice,
   .privacy-policy-document .footer-inner,
   .privacy-policy-document .footer-inner a {
-    color: #c4cfdd;
+    color: #b8c6d8;
   }
 
   .privacy-policy-document .page-intro .shared-page-eyebrow,
   .privacy-policy-document .policy h2:before {
-    color: #b9d1ff;
+    color: #a1bdff;
   }
 
   .privacy-policy-document .policy a,
   .privacy-policy-document .policy a.google-policy-link {
-    color: #b9d1ff;
+    color: #a1bdff;
   }
 
   .privacy-policy-document .footer-inner a:hover {
-    color: #e0ebff;
+    color: #e7efff;
   }
 }
 
@@ -504,8 +504,8 @@ html[data-theme="dark"] .brand-by {
 }
 
 html[data-theme="dark"] .site-header {
-  background: rgba(10,20,34,.94);
-  border-color: #34465f;
+  background: rgba(14,24,39,.94);
+  border-color: #2c3c52;
 }
 
 /* Desktop dark-mode header navigation consistency */
@@ -525,11 +525,23 @@ html[data-theme="dark"] .site-header {
 
 @media (min-width: 701px) and (prefers-color-scheme: dark) {
   .site-header .nav a:not(.button) {
-    color: #c4cfdd;
+    color: #b8c6d8;
   }
 
   .site-header .nav a:not(.button):hover,
   .site-header .nav a:not(.button):focus-visible {
-    color: #f3f7fc;
+    color: #edf4ff;
+  }
+}
+
+
+/* Shared scheme contract for native controls, scrollbars and page chrome. */
+:root {
+  color-scheme: light dark;
+  accent-color: var(--blue, #2b60bb);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
   }
 }
