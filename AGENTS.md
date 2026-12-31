@@ -47,3 +47,20 @@ These instructions are mandatory for AI coding agents and automated code-mainten
 - If a requested change appears to require removing or changing a protected integration, stop and ask the repository owner for explicit authorization rather than making that change.
 
 **Owner authorization rule:** Only an explicit instruction from Topt Studio's repository owner in the current task can override these protections. Generic requests such as "clean up", "optimize", "refactor", "remove unused scripts", or "improve SEO" do not authorize removing or changing them.
+
+
+## Protected sitemap endpoint and crawler configuration
+
+The owner has explicitly confirmed that the working sitemap endpoint is:
+
+`https://lanscanner.toptstudio.xyz/sitemap`
+
+This endpoint intentionally has **no `.xml` filename extension**. Google Search Console successfully fetches this exact URL. Do not replace it with `/sitemap.xml`, append `.xml`, rename it, or change its routing based on assumptions about conventional sitemap filenames. The `.xml` URL has failed in the owner's Search Console tests.
+
+The existing `robots.txt` declaration must continue to point to the exact extensionless URL above:
+
+`Sitemap: https://lanscanner.toptstudio.xyz/sitemap`
+
+**Do not edit, regenerate, normalize, relocate, or otherwise change `robots.txt` or the working sitemap endpoint/routing unless the repository owner explicitly instructs you to do so.** SEO cleanup, sitemap validation, automated formatting, and generic requests to improve crawling do not grant permission to change them. Do not "correct" the extensionless URL to add `.xml`.
+
+Before any explicitly authorized sitemap-related change, inspect the existing implementation and preserve the owner-confirmed working URL unless the owner specifically requests a different endpoint.
