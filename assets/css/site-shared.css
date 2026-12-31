@@ -115,9 +115,7 @@
   .faq-list details p,
   .limit-list li,
   .about-meta,
-  .privacy-panel p,
-  .site-footer,
-  .footer-inner a {
+  .privacy-panel p {
     color: #b8c6d8;
   }
 
@@ -158,9 +156,7 @@
   .privacy-policy-document .policy p,
   .privacy-policy-document .policy li,
   .privacy-policy-document .data-row dd,
-  .privacy-policy-document .notice,
-  .privacy-policy-document .footer-inner,
-  .privacy-policy-document .footer-inner a {
+  .privacy-policy-document .notice {
     color: #b8c6d8;
   }
 
@@ -174,9 +170,6 @@
     color: #a1bdff;
   }
 
-  .privacy-policy-document .footer-inner a:hover {
-    color: #e7efff;
-  }
 }
 
 html[data-theme="dark"] {
