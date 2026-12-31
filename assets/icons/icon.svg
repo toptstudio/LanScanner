@@ -1,27 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
   <title id="title">LanScanner</title>
-  <desc id="desc">A simple local network diagram framed by scanner corners, with one central hub connected to three devices.</desc>
+  <desc id="desc">A balanced four-direction local network radar symbol with a Wi-Fi signal at its center.</desc>
   <defs>
-    <linearGradient id="brandBlue" x1="42" y1="36" x2="470" y2="476" gradientUnits="userSpaceOnUse">
+    <linearGradient id="hubBlue" x1="194" y1="178" x2="318" y2="334" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#3478E5"/>
       <stop offset="1" stop-color="#1D4ED8"/>
     </linearGradient>
   </defs>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#brandBlue)"/>
-  <g fill="none" stroke="#F8FBFF" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M142 190v-48h48M322 142h48v48M370 322v48h-48M190 370h-48v-48" stroke-width="17"/>
-    <path d="M256 256 256 181M256 256 190 325M256 256 322 325" stroke-width="17"/>
+  <circle cx="256" cy="256" r="180" fill="none" stroke="#2B60BB" stroke-width="11" opacity=".24"/>
+  <g fill="none" stroke="#2B60BB" stroke-width="13" stroke-linecap="round">
+    <path d="M256 184V102"/>
+    <path d="M328 256H410"/>
+    <path d="M256 328V410"/>
+    <path d="M184 256H102"/>
   </g>
-  <g fill="#F8FBFF">
-    <circle cx="256" cy="256" r="27"/>
-    <circle cx="256" cy="181" r="19"/>
-    <circle cx="190" cy="325" r="19"/>
-    <circle cx="322" cy="325" r="19"/>
+  <g fill="#FFFFFF" stroke="#2B60BB" stroke-width="12">
+    <circle cx="256" cy="76" r="26"/>
+    <circle cx="436" cy="256" r="26"/>
+    <circle cx="256" cy="436" r="26"/>
+    <circle cx="76" cy="256" r="26"/>
   </g>
-  <g fill="#1D4ED8">
-    <circle cx="256" cy="256" r="8"/>
-    <circle cx="256" cy="181" r="6"/>
-    <circle cx="190" cy="325" r="6"/>
-    <circle cx="322" cy="325" r="6"/>
+  <g fill="#3478E5">
+    <circle cx="256" cy="76" r="8"/>
+    <circle cx="436" cy="256" r="8"/>
+    <circle cx="256" cy="436" r="8"/>
+    <circle cx="76" cy="256" r="8"/>
   </g>
+  <circle cx="256" cy="256" r="72" fill="url(#hubBlue)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round">
+    <path d="M207 237Q256 194 305 237"/>
+    <path d="M225 258Q256 231 287 258"/>
+  </g>
+  <circle cx="256" cy="284" r="9" fill="#FFFFFF"/>
 </svg>
