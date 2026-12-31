@@ -691,7 +691,7 @@ html[data-theme="dark"] .site-header {
 :root {
   --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --type-body: 1rem;
-  --type-small: .9375rem;
+  --type-small: 1rem;
   --type-caption: .8125rem;
   --leading-body: 1.7;
   --leading-heading: 1.16;
@@ -925,7 +925,7 @@ body.site-home,
 }
 
 .privacy-policy-document .policy li {
-  font-size: .9375rem;
+  font-size: 1rem;
   line-height: 1.72;
   letter-spacing: normal;
 }
@@ -937,12 +937,12 @@ body.site-home,
 }
 
 .privacy-policy-document .data-row dt {
-  font-size: .9375rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
 .privacy-policy-document .data-row dd {
-  font-size: .9375rem;
+  font-size: 1rem;
   line-height: 1.72;
   letter-spacing: normal;
 }
