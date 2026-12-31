@@ -6,7 +6,7 @@ LanScanner is a browser-based IPv4 reachability utility for checking selected ad
 
 [Scanner application](https://lanscanner.toptstudio.xyz/app.html)
 
-[Privacy notice](https://lanscanner.toptstudio.xyz/#privacy-policy)
+[Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html)
 
 ## How the current scanner works
 
@@ -38,7 +38,7 @@ Only scan networks you own or have explicit permission to check.
 
 ## Privacy
 
-The scan runs in your browser. Requests go from your browser to the selected local addresses and gateway candidates; scan results are not uploaded to a LanScanner application server. Devices, routers and firewalls on the local network may receive and log those requests. The combined homepage and privacy notice load Google AdSense; the separate scanner app does not. See the [privacy notice](https://lanscanner.toptstudio.xyz/#privacy-policy) on the homepage for hosting, advertising and browser-storage details.
+The scan runs in your browser. Requests go from your browser to the selected local addresses and gateway candidates; scan results are not uploaded to a LanScanner application server. Devices, routers and firewalls on the local network may receive and log those requests. The homepage loads Google AdSense; the privacy notice and separate scanner app do not. See the [privacy notice](https://lanscanner.toptstudio.xyz/privacy.html) for hosting, advertising and browser-storage details.
 
 ## Project source
 
