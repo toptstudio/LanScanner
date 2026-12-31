@@ -324,6 +324,7 @@ html[data-theme="dark"] .brand-by {
 }
 
 .site-footer {
+  --muted: #5f7085;
   padding: 44px 0 20px;
   border-top: 1px solid var(--line, #dfe5ed);
   background: var(--paper, #ffffff);
@@ -520,6 +521,7 @@ html[data-theme="dark"] .brand-by {
 
 @media (prefers-color-scheme: dark) {
   .site-footer {
+    --muted: #b8c6d8;
     border-top-color: var(--line, #2c3c52);
     background: var(--paper, #142137);
     color: var(--muted, #b8c6d8);
