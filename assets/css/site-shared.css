@@ -1788,3 +1788,19 @@ body.site-home {
   }
 }
 
+.site-app .site-breadcrumbs {
+  color: var(--text-muted);
+}
+
+.site-app .site-breadcrumbs li + li::before {
+  color: var(--text-muted);
+}
+
+.site-app .site-breadcrumbs a {
+  color: var(--accent);
+}
+
+.site-app .site-breadcrumbs [aria-current="page"] {
+  color: var(--text-primary);
+}
+
