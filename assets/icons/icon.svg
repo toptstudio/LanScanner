@@ -1,54 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title desc">
   <title id="title">LanScanner</title>
-  <desc id="desc">A network scanner emblem with a central scan hub, five connected local devices and a radar sweep.</desc>
+  <desc id="desc">A simple local network diagram framed by scanner corners, with one central hub connected to three devices.</desc>
   <defs>
-    <linearGradient id="background" x1="54" y1="30" x2="456" y2="486" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#3B82F6"/>
+    <linearGradient id="brandBlue" x1="42" y1="36" x2="470" y2="476" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3478E5"/>
       <stop offset="1" stop-color="#1D4ED8"/>
     </linearGradient>
-    <linearGradient id="node" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#DBEAFE"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(180 130) rotate(48) scale(360)">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".18"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#102F75" flood-opacity=".22"/>
-    </filter>
   </defs>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#background)"/>
-  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#glow)"/>
-  <circle cx="256" cy="256" r="174" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
-  <circle cx="256" cy="256" r="132" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2" stroke-dasharray="4 13"/>
-  <path d="M256 256 256 82A174 174 0 0 1 411 177Z" fill="#FFFFFF" fill-opacity=".12"/>
-  <path d="M256 256 256 82M256 256 411 177" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" filter="url(#softShadow)">
-    <path d="M256 256 256 130"/>
-    <path d="M256 256 366 210"/>
-    <path d="M256 256 326 365"/>
-    <path d="M256 256 186 365"/>
-    <path d="M256 256 146 210"/>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#brandBlue)"/>
+  <g fill="none" stroke="#F8FBFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 190v-48h48M322 142h48v48M370 322v48h-48M190 370h-48v-48" stroke-width="17"/>
+    <path d="M256 256 256 181M256 256 190 325M256 256 322 325" stroke-width="17"/>
   </g>
-  <g filter="url(#softShadow)">
-    <circle cx="256" cy="130" r="28" fill="url(#node)"/>
-    <circle cx="366" cy="210" r="28" fill="url(#node)"/>
-    <circle cx="326" cy="365" r="28" fill="url(#node)"/>
-    <circle cx="186" cy="365" r="28" fill="url(#node)"/>
-    <circle cx="146" cy="210" r="28" fill="url(#node)"/>
+  <g fill="#F8FBFF">
+    <circle cx="256" cy="256" r="27"/>
+    <circle cx="256" cy="181" r="19"/>
+    <circle cx="190" cy="325" r="19"/>
+    <circle cx="322" cy="325" r="19"/>
   </g>
   <g fill="#1D4ED8">
-    <circle cx="256" cy="130" r="9"/>
-    <circle cx="366" cy="210" r="9"/>
-    <circle cx="326" cy="365" r="9"/>
-    <circle cx="186" cy="365" r="9"/>
-    <circle cx="146" cy="210" r="9"/>
+    <circle cx="256" cy="256" r="8"/>
+    <circle cx="256" cy="181" r="6"/>
+    <circle cx="190" cy="325" r="6"/>
+    <circle cx="322" cy="325" r="6"/>
   </g>
-  <circle cx="256" cy="256" r="57" fill="#FFFFFF" filter="url(#softShadow)"/>
-  <circle cx="256" cy="256" r="40" fill="#1D4ED8"/>
-  <circle cx="256" cy="256" r="26" fill="none" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="4"/>
-  <path d="M256 216v18m0 44v18m-40-40h18m44 0h18" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="256" cy="256" r="9" fill="#FFFFFF"/>
-  <circle cx="410" cy="177" r="8" fill="#FFFFFF"/>
 </svg>
