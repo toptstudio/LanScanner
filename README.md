@@ -2,9 +2,10 @@
 
 LanScanner is a browser-based IPv4 reachability utility for checking selected addresses on a local Wi-Fi or LAN. It sends HTTP requests to port 80 and displays the responses it can confirm.
 
-[Open LanScanner](https://lanscanner.toptstudio.xyz/)
 
 [Scanner application](https://lanscanner.toptstudio.xyz/app.html)
+
+[Open LanScanner](https://lanscanner.toptstudio.xyz/)
 
 [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html)
 
