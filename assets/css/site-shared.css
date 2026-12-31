@@ -181,21 +181,21 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg-body: #0a1422;
-  --page-glow: rgba(77,159,255,.08);
-  --bg-card: #142238;
-  --bg-elevated: #1b2b42;
-  --bg-hover: #24364e;
-  --border: #3a4c65;
-  --border-active: #8dbaff;
-  --text-primary: #f3f7fc;
-  --text-secondary: #c4cfdd;
-  --text-muted: #b0bfd0;
+  --bg-body: #0b1118;
+  --page-glow: rgba(77,159,255,.035);
+  --bg-card: #101923;
+  --bg-elevated: #151f2a;
+  --bg-hover: #1b2733;
+  --border: #293643;
+  --border-active: #6b88af;
+  --text-primary: #e7edf4;
+  --text-secondary: #aebaca;
+  --text-muted: #8997a8;
   --accent: #4b8cf0;
   --accent-hover: #6aa2ff;
-  --accent-soft: #1b304d;
-  --status-unknown: #b4c3d3;
-  --stop-disabled-fg: #a4b2c2;
+  --accent-soft: #172738;
+  --status-unknown: #a2b1c3;
+  --stop-disabled-fg: #8190a1;
 }
 
 html[data-theme="dark"] body {
