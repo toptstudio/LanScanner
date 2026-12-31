@@ -55,7 +55,7 @@
 
   .privacy-policy-document {
     --page: #0e1827;
-    --surface: #111e31;
+    --surface: #142137;
     --line: #2c3c52;
     --line-strong: #3b4e68;
     background: radial-gradient(ellipse 900px 460px at 5% -9%, rgba(57, 112, 220, .13), transparent 72%), var(--page);
@@ -92,7 +92,7 @@
 
   body {
     color: #edf4ff;
-    background: radial-gradient(ellipse 840px 450px at 8% -7%, rgba(72,123,213,.085), transparent 72%), #0a1422;
+    background: radial-gradient(ellipse 840px 450px at 8% -7%, rgba(72,123,213,.085), transparent 72%), #0e1827;
   }
 
   .site-header {
@@ -396,12 +396,12 @@ html[data-theme="dark"] .brand-by {
 
 @media (prefers-color-scheme: dark) {
   .site-footer {
-    border-top-color: var(--line, #34465f);
-    color: var(--muted, #c4cfdd);
+    border-top-color: var(--line, #2c3c52);
+    color: var(--muted, #b8c6d8);
   }
 
   .footer-inner a {
-    color: var(--muted, #c4cfdd);
+    color: var(--muted, #b8c6d8);
   }
 
   .footer-inner a:hover {
