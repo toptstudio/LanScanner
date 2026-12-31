@@ -1577,3 +1577,58 @@ body.site-home {
     transition-duration: .01ms;
   }
 }
+
+/* Surface-system focus and forced-color support. */
+.site-home :focus-visible,
+.site-privacy :focus-visible,
+.site-app :focus-visible {
+  outline-color: var(--site-focus);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-privacy .page-nav-summary {
+    background: var(--site-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-home .site-header,
+  .site-privacy .site-header,
+  .site-app .site-header {
+    border-bottom: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .site-home .results-panel,
+  .site-home .privacy-panel,
+  .site-home .final-cta,
+  .site-privacy .summary-item,
+  .site-privacy .contents {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    color: CanvasText;
+  }
+
+  .site-home .status.online,
+  .site-home .status.active,
+  .site-home .status.responded {
+    border: 1px solid currentColor;
+  }
+
+  .site-home .final-cta h2,
+  .site-home .final-cta p,
+  .site-home .final-cta .button {
+    color: CanvasText;
+  }
+
+  .site-home .final-cta .button {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+  }
+}
