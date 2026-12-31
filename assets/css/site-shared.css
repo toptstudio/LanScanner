@@ -1514,7 +1514,7 @@ body.site-home {
     overscroll-behavior-y: contain;
     padding: 0;
     border-left: 1px solid var(--site-border);
-    counter-reset: guide-nav;
+
     scrollbar-width: thin;
     scrollbar-color: var(--site-border) transparent;
   }
@@ -1536,15 +1536,6 @@ body.site-home {
     line-height: 1.42;
     text-decoration: none;
     transition: background .16s, color .16s, border-color .16s;
-  }
-
-  .site-privacy .guide-contents a::before {
-    counter-increment: guide-nav;
-    content: counter(guide-nav, decimal-leading-zero);
-    color: var(--site-muted);
-    font-size: .65rem;
-    font-weight: 760;
-    font-variant-numeric: tabular-nums;
   }
 
   .site-privacy .guide-contents a:hover,
