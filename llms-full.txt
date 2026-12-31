@@ -45,7 +45,7 @@ A positive nearby-host radius prioritises addresses close to the detected local 
 
 ## Probe behavior and scan passes
 
-The app requests the root path at `http://<IPv4-address>/` using the Fetch API, `mode: "no-cors"`, `cache: "no-store"`, and an AbortController timeout. The request is limited to HTTP port 80.
+The app requests the root path at `http://<IPv4-address>/` using the Fetch API, `mode: "no-cors"`, `cache: "no-store"`, and an AbortController timeout. The request is limited to HTTP port 80 and uses manual redirect handling, so redirect destinations are not requested.
 
 Each scan runs two passes over the same queued addresses. The app waits three seconds after the first pass finishes, then performs the second pass. Concurrency controls how many requests are active at once. A user can request that the scan stop; requests already in progress may need to finish or reach their configured timeout.
 

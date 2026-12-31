@@ -19,7 +19,7 @@ LanScanner is a browser-based IPv4 reachability utility for checking selected ad
 
 ## Understanding the results
 
-LanScanner uses browser HTTP requests on port 80. Cross-origin browser requests do not expose every detail of the remote HTTP response, so the labels are intentionally limited.
+LanScanner uses browser HTTP requests on port 80 and does not follow HTTP redirects to other destinations. Cross-origin browser requests do not expose every detail of the remote HTTP response, so the labels are intentionally limited.
 
 - **Online** means the browser request completed and received a response on port 80.
 - **Active** is a timing heuristic: a fast connection failure may indicate a reset or closed port. It is not definitive proof that a device is online.
