@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lanscanner.toptstudio.xyz/sitemap
+Sitemap: https://lanscanner.toptstudio.xyz/sitemap.xml
