@@ -685,3 +685,343 @@ html[data-theme="dark"] .site-header {
     color-scheme: dark;
   }
 }
+
+
+/* Shared typography, spacing and reading-layout foundation. */
+:root {
+  --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --type-body: 1rem;
+  --type-small: .9375rem;
+  --type-caption: .8125rem;
+  --leading-body: 1.7;
+  --leading-heading: 1.16;
+  --measure-copy: 72ch;
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+}
+
+body.site-home,
+.privacy-policy-document {
+  font-family: var(--font-ui);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  letter-spacing: normal;
+  font-kerning: normal;
+}
+
+.site-home .hero {
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) 2.25rem;
+}
+
+.site-home .hero-copy { max-width: 44rem; }
+
+.site-home .hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2.55rem, 5.2vw, 4.25rem);
+  line-height: 1.055;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.site-home .hero-lead {
+  max-width: 58ch;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.site-home .hero-points { row-gap: .65rem; }
+
+.site-home .section {
+  margin-block-end: clamp(3.25rem, 5.8vw, 4.75rem);
+}
+
+.site-home .section-heading {
+  max-width: 68ch;
+  margin-block-end: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+.site-home .section-heading .shared-section-title {
+  max-width: 27ch;
+  font-size: clamp(1.7rem, 3.1vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.site-home .section-heading p,
+.site-home .steps p,
+.site-home .faq-list details p,
+.site-home .limit-list li,
+.site-home .privacy-panel p {
+  max-width: var(--measure-copy);
+  font-size: var(--type-small);
+  line-height: 1.72;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+.site-home .steps { gap: clamp(1rem, 2.2vw, 1.75rem); }
+
+.site-home .steps li {
+  column-gap: .875rem;
+  row-gap: .5rem;
+}
+
+.site-home .steps h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+
+.site-home .steps p { margin: 0; }
+
+.site-home .faq-list details { padding-block: 1rem 1.1rem; }
+
+.site-home .faq-list summary {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.site-home .faq-list details p { margin-block: .65rem 0; }
+
+.site-home .guide-layout { column-gap: clamp(2rem, 4.5vw, 3.75rem); }
+.site-home .guide-sections { max-width: 78ch; }
+.site-home .limit-list { row-gap: .8rem; }
+.site-home .limit-list li { font-size: .9375rem; }
+
+.site-home .final-cta {
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.site-home .about-meta {
+  max-width: 72ch;
+  font-size: var(--type-caption);
+  line-height: 1.65;
+}
+
+.privacy-policy-document .page-intro {
+  max-width: 960px;
+  margin-block-start: clamp(2.5rem, 5vw, 3.75rem);
+  padding-block-end: clamp(1.75rem, 3.2vw, 2.5rem);
+}
+
+.privacy-policy-document .page-intro h1 {
+  max-width: 22ch;
+  font-size: clamp(2.35rem, 5vw, 3.85rem);
+  line-height: 1.075;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.privacy-policy-document .intro-copy {
+  max-width: 68ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+.privacy-policy-document .updated-line {
+  gap: .75rem;
+  margin-block-start: 1.25rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+}
+
+.privacy-policy-document .summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-block: 0 clamp(2.75rem, 5vw, 4rem);
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.privacy-policy-document .summary-item { min-width: 0; padding: 0; }
+
+.privacy-policy-document .summary-item + .summary-item {
+  padding-inline-start: clamp(1rem, 2vw, 1.75rem);
+  border-top: 0;
+  border-left: 1px solid var(--line);
+}
+
+.privacy-policy-document .summary-item strong {
+  display: block;
+  margin-block-end: .4rem;
+  font-size: .9375rem;
+  line-height: 1.4;
+  letter-spacing: -.01em;
+}
+
+.privacy-policy-document .summary-item p {
+  max-width: 38ch;
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.65;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+.privacy-policy-document .policy-layout {
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: start;
+}
+
+.privacy-policy-document .contents { min-width: 0; }
+.privacy-policy-document .contents nav { gap: .25rem; }
+
+.privacy-policy-document .contents a {
+  min-height: 42px;
+  padding-block: .55rem;
+  line-height: 1.4;
+}
+
+.privacy-policy-document .policy { max-width: 76ch; }
+
+.privacy-policy-document .policy-section {
+  padding-block-end: clamp(1.75rem, 3vw, 2.25rem);
+  margin-block-end: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.privacy-policy-document .policy h2 {
+  max-width: 34ch;
+  margin-block-end: .85rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.28;
+  letter-spacing: -.025em;
+  text-wrap: pretty;
+}
+
+.privacy-policy-document .policy h3 {
+  margin-block: 1.5rem .5rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: -.005em;
+}
+
+.privacy-policy-document .policy p {
+  max-width: var(--measure-copy);
+  margin-block: 0 1.05rem;
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: normal;
+  text-wrap: pretty;
+}
+
+.privacy-policy-document .policy ul {
+  gap: .75rem;
+  margin-block: 1rem 1.25rem;
+}
+
+.privacy-policy-document .policy li {
+  font-size: .9375rem;
+  line-height: 1.72;
+  letter-spacing: normal;
+}
+
+.privacy-policy-document .data-row {
+  grid-template-columns: minmax(160px, .7fr) minmax(0, 1.3fr);
+  gap: 1.5rem;
+  padding-block: 1rem;
+}
+
+.privacy-policy-document .data-row dt {
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+
+.privacy-policy-document .data-row dd {
+  font-size: .9375rem;
+  line-height: 1.72;
+  letter-spacing: normal;
+}
+
+.privacy-policy-document .notice {
+  margin-block-start: 1.5rem;
+  padding-block-start: 1rem;
+  font-size: .875rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 940px) {
+  .site-home .guide-layout { column-gap: 1.5rem; }
+
+  .privacy-policy-document .policy-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .privacy-policy-document .contents {
+    position: sticky;
+    top: 72px;
+    z-index: 28;
+  }
+
+  .privacy-policy-document .contents nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .5rem;
+    row-gap: .2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-home .hero {
+    padding-block: 2rem 1.5rem;
+    gap: 1.75rem;
+  }
+
+  .site-home .hero h1 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 9.8vw, 3.2rem);
+  }
+
+  .site-home .section { margin-block-end: 3.25rem; }
+  .site-home .guide-sections { max-width: none; }
+
+  .privacy-policy-document .page-intro {
+    margin-block-start: 2rem;
+    padding-block-end: 1.5rem;
+  }
+
+  .privacy-policy-document .summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-block-end: 2.25rem;
+    padding-block: .25rem;
+  }
+
+  .privacy-policy-document .summary-item { padding-block: .9rem; }
+
+  .privacy-policy-document .summary-item + .summary-item {
+    padding-inline-start: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .privacy-policy-document .policy h2 { max-width: none; }
+
+  .privacy-policy-document .data-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .25rem;
+    padding-block: .85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-home .faq-list details,
+  .privacy-policy-document .contents a {
+    transition-duration: .01ms;
+  }
+}
