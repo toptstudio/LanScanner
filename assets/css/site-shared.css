@@ -507,3 +507,29 @@ html[data-theme="dark"] .site-header {
   background: rgba(10,20,34,.94);
   border-color: #34465f;
 }
+
+/* Desktop dark-mode header navigation consistency */
+@media (min-width: 701px) {
+  .site-header .nav {
+    align-items: center;
+    gap: 25px;
+  }
+
+  .site-header .nav a:not(.button) {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    line-height: 1.2;
+  }
+}
+
+@media (min-width: 701px) and (prefers-color-scheme: dark) {
+  .site-header .nav a:not(.button) {
+    color: #c4cfdd;
+  }
+
+  .site-header .nav a:not(.button):hover,
+  .site-header .nav a:not(.button):focus-visible {
+    color: #f3f7fc;
+  }
+}
