@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc" preserveAspectRatio="xMidYMid meet">
   <title id="title">LanScanner</title>
-  <desc id="desc">A white Wi-Fi signal centered inside four cyan scanning-frame corners on a blue-to-cyan square background.</desc>
+  <desc id="desc">A mathematically centered white Wi-Fi signal framed by four cyan scanning corners on a vibrant blue-to-cyan background.</desc>
   <defs>
     <linearGradient id="brandBackground" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#17439B"/>
@@ -11,25 +11,18 @@
       <stop offset="0" stop-color="#B8F5FF"/>
       <stop offset="1" stop-color="#56D9F0"/>
     </linearGradient>
-    <linearGradient id="signalGradient" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#B8F5FF"/>
-    </linearGradient>
   </defs>
-
   <rect width="512" height="512" fill="url(#brandBackground)"/>
-
   <g fill="none" stroke="url(#frameGradient)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
     <path d="M106 158V106H158"/>
     <path d="M354 106H406V158"/>
     <path d="M406 354V406H354"/>
     <path d="M158 406H106V354"/>
   </g>
-
-  <g fill="none" stroke="url(#signalGradient)" stroke-width="17" stroke-linecap="round">
+  <g transform="translate(0 -4.25)" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round">
     <path d="M151 224Q256 132 361 224"/>
     <path d="M187 263Q256 203 325 263"/>
     <path d="M220 299Q256 267 292 299"/>
+    <circle cx="256" cy="338" r="13" fill="#FFFFFF" stroke="none"/>
   </g>
-  <circle cx="256" cy="338" r="13" fill="#B8F5FF" stroke="#FFFFFF" stroke-width="5"/>
 </svg>
