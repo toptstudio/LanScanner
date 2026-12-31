@@ -26,7 +26,7 @@ The scanner does not identify MAC addresses, device models or hostnames. It does
 
 ## Site discovery and publisher
 
-- [XML sitemap](https://lanscanner.toptstudio.xyz/sitemap.xml): Canonical HTML pages published on this site.
+- [XML sitemap](https://lanscanner.toptstudio.xyz/sitemap): Canonical HTML pages published on this site.
 - [Robots policy](https://lanscanner.toptstudio.xyz/robots.txt): Public crawling policy and sitemap location.
 - [Topt Studio](https://toptstudio.xyz/): Publisher website.
 - [Contact Topt Studio](mailto:toptstudio@gmail.com): Questions about the project or privacy notice.
