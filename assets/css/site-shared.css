@@ -397,6 +397,13 @@ html[data-theme="dark"] .brand-by {
   }
 }
 
+@media (prefers-color-scheme: dark) {
+  .site-header {
+    background: rgba(14,24,39,.92);
+    border-color: #293a51;
+  }
+}
+
 html[data-theme="dark"] .site-header {
   background: rgba(10,20,34,.94);
   border-color: #34465f;
