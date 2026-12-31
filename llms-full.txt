@@ -1,0 +1,93 @@
+# LanScanner — Full Product and Technical Reference
+
+> Comprehensive, factual reference for LanScanner, a browser-based local IPv4 reachability checker published by Topt Studio.
+
+Base URL: https://lanscanner.toptstudio.xyz/
+
+## Product identity and main resources
+
+- Product: LanScanner.
+- Publisher: Topt Studio.
+- Homepage: https://lanscanner.toptstudio.xyz/
+- Scanner: https://lanscanner.toptstudio.xyz/app.html
+- Privacy notice: https://lanscanner.toptstudio.xyz/privacy.html
+- Concise AI guide: https://lanscanner.toptstudio.xyz/llms.txt
+- Source repository: https://github.com/toptstudio/LanScanner
+- Project README: https://github.com/toptstudio/LanScanner/blob/LanScanner/README.md
+- Sitemap: https://lanscanner.toptstudio.xyz/sitemap.xml
+- Robots policy: https://lanscanner.toptstudio.xyz/robots.txt
+- Publisher: https://toptstudio.xyz/
+- Contact: mailto:toptstudio@gmail.com
+
+LanScanner is a free browser-based IPv4 reachability utility. It checks selected hosts on a local network with HTTP requests to port 80 and displays the responses the browser can confirm. It is intended for users troubleshooting a network they own or are authorised to inspect.
+
+LanScanner is not a general TCP or UDP port scanner, network inventory, vulnerability scanner, penetration-testing platform, device-identification product or security audit. It does not identify MAC addresses, device models or hostnames, and it does not probe ports other than HTTP port 80.
+
+## How the application works
+
+The scanner runs in the visitor's browser. It attempts to obtain a usable IPv4 address through a WebRTC peer connection. When the browser exposes an address in an ICE candidate, the app uses the first three octets to derive a /24 subnet. It does not discover the subnet mask or routing table and does not offer manual IP or CIDR entry.
+
+Some browsers expose mDNS hostnames instead of private IPv4 candidates or restrict local-address information. If no usable IPv4 address is exposed, the scan is blocked before host probes begin.
+
+The user chooses a range of host offsets inside the derived /24. The app sends HTTP requests from the browser to each selected address on port 80. Results, timings and diagnostic entries are kept in page memory; they are not uploaded to a LanScanner application server.
+
+## Settings and defaults
+
+| Setting | Default | Range or behavior |
+|---|---:|---|
+| First Host | 1 | Integer 1–254 |
+| Last Host | 254 | Integer 1–254; must be at least First Host |
+| Probe Timeout | 700 ms | 100–5,000 ms |
+| Concurrent Probes | 24 | 1–64 |
+| Nearby Hosts Radius | 10 | 0–50 |
+
+A positive nearby-host radius prioritises addresses close to the detected local IPv4 address, but only when those addresses are also inside the selected first/last host range. It changes probe ordering and does not widen the range.
+
+## Probe behavior and scan passes
+
+The app requests the root path at `http://<IPv4-address>/` using the Fetch API, `mode: "no-cors"`, `cache: "no-store"`, and an AbortController timeout. The request is limited to HTTP port 80.
+
+Each scan runs two passes over the same queued addresses. The app waits three seconds after the first pass finishes, then performs the second pass. Concurrency controls how many requests are active at once. A user can request that the scan stop; requests already in progress may need to finish or reach their configured timeout.
+
+Because no-cors mode does not expose the remote response status, headers or body to the page, the UI reports only a limited observation. A resolved request is shown as Online. A failed request under the current 150 ms threshold may be shown as Active; this is a timing heuristic that can be affected by browser and network behavior. Other failed or timed-out requests remain unconfirmed and may not appear as discovered devices.
+
+An unlisted address is not proof that the device is offline. The host could be powered down, asleep, filtered, isolated, blocked by a firewall, not serving HTTP on port 80, or unreachable due to browser policy.
+
+## Automatic gateway diagnostics
+
+After local IP detection, a separate lightweight diagnostic probes likely gateway addresses over HTTP port 80. Candidates include the detected subnet's .1 address and common private gateway addresses: 192.168.0.1, 192.168.1.1, 192.168.2.1, 10.0.0.1, 10.0.1.1 and 172.16.0.1. Each diagnostic request uses a 1,200 ms timeout.
+
+This diagnostic may contact addresses outside the user's selected host range. It is a best-effort hint, not a guarantee of router identity or availability.
+
+## Technical requirements and limitations
+
+- A modern browser with JavaScript enabled.
+- WebRTC support that exposes a usable local IPv4 candidate.
+- Browser and operating-system permission for local-network requests where required.
+- An active connection to the network being checked.
+- IPv4 addressing; a fixed derived /24 range.
+- HTTP service availability on port 80 for a positive Online observation.
+
+The app has no manual IPv4 entry or custom CIDR option. It does not probe HTTPS port 443 or arbitrary TCP/UDP services. Browser mixed-content rules, private-network access protections, Wi-Fi client isolation, host firewalls, router policies, mDNS privacy and the actual subnet prefix may affect results.
+
+Only scan networks you own or have explicit permission to inspect.
+
+## Privacy and data handling
+
+The scanner's results, progress data, diagnostic log and timings remain in the open page's memory and are cleared when the page is reloaded or closed. The application does not upload those scan results to a LanScanner backend. Local devices, routers, firewalls and other equipment receive the HTTP requests and may independently log them.
+
+The scanner code does not intentionally store scan results in Local Storage, Session Storage or IndexedDB. The current `sw.js` registers lifecycle handlers, skips waiting at installation, and unregisters the service worker on activation; it does not create an application Cache Storage shell. LanScanner therefore does not currently provide guaranteed offline app loading. Normal browser HTTP caching, if present, is managed separately by the browser. Scanning always requires an active local network connection.
+
+GitHub Pages hosts the website. Google Tag Manager and Google Analytics 4 are present on the pages. The homepage also loads Google AdSense; the scanner page and privacy notice do not load the AdSense script. These third-party services may process technical or usage data under their own terms and privacy policies. See the site's privacy notice for detail.
+
+LanScanner does not require an account and does not expose a remote scanning API. The public GitHub repository is for source code and project history, not a database for scan results.
+
+## Search and indexing information
+
+The homepage, scanner and privacy notice each have a self-referential canonical URL. The scanner page is intended to be crawlable and is listed in the XML sitemap along with the homepage and privacy notice. The sitemap URL is declared in robots.txt.
+
+The homepage identifies the site name as LanScanner using WebSite structured data. The scanner page describes the tool with WebApplication structured data and breadcrumb markup. The application schema does not contain a user review or aggregate rating. Do not infer or fabricate a rating from the existence of the tool or its publisher.
+
+## Support
+
+Topt Studio publishes LanScanner. Questions about the project or privacy notice can be sent to toptstudio@gmail.com. The GitHub repository is the source of truth for implementation details. If this reference disagrees with current code or the privacy notice, check the published page and source before relying on the discrepancy.
