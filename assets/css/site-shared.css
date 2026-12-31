@@ -1670,3 +1670,70 @@ body.site-home {
   }
 }
 
+/* Keep homepage list markers aligned with their first line of text. */
+.site-home .limit-list {
+  display: block;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+
+.site-home .limit-list li {
+  position: static;
+  padding-inline-start: .125rem;
+}
+
+.site-home .limit-list li::before {
+  content: none;
+}
+
+.site-home .limit-list li::marker {
+  color: var(--site-accent);
+}
+
+.site-home .limit-list li + li {
+  margin-block-start: .8rem;
+}
+
+.site-home .steps li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 5px;
+  align-items: start;
+}
+
+.site-home .steps li::before {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: auto;
+  height: auto;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--site-accent);
+  font-size: .72rem;
+  font-weight: 760;
+  line-height: 1.4;
+  place-items: normal;
+}
+
+.site-home .steps h3 {
+  grid-column: 2;
+  align-self: start;
+  margin: 0 0 3px;
+}
+
+.site-home .steps p {
+  grid-column: 2;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .site-home .limit-list li + li {
+    margin-block-start: 10px;
+  }
+}
+
