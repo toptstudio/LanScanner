@@ -1,0 +1,68 @@
+:root {
+  --shared-content-heading-size: clamp(1.62rem, 2.5vw, 2.05rem);
+}
+
+.shared-page-eyebrow {
+  display: block;
+  margin: 0 0 17px;
+  color: #245bc0;
+  font-size: .7rem;
+  font-weight: 820;
+  line-height: 1.35;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.hero h1.shared-page-title,
+.privacy-policy-document .page-intro h1.shared-page-title {
+  letter-spacing: -.025em;
+  word-spacing: .012em;
+}
+
+.section-heading .shared-section-title,
+.privacy-policy-document .policy .shared-section-title {
+  font-size: var(--shared-content-heading-size);
+  font-weight: 780;
+  line-height: 1.2;
+  letter-spacing: -.014em;
+}
+
+.quiet-link,
+.quiet-link:hover {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+}
+
+.privacy-policy-document .policy a.google-policy-link,
+.privacy-policy-document .policy a.google-policy-link:hover {
+  color: #245ac2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0a1422;
+    --paper: #111e31;
+    --line: #27384e;
+  }
+
+  body {
+    background: radial-gradient(ellipse 840px 450px at 8% -7%, rgba(72, 123, 213, .09), transparent 72%), #0a1422;
+  }
+
+  .privacy-policy-document {
+    --page: #0a1422;
+    --surface: #111e31;
+    --line: #27384e;
+    --line-strong: #354965;
+    background: radial-gradient(ellipse 900px 460px at 5% -9%, rgba(57, 112, 220, .09), transparent 72%), var(--page);
+  }
+
+  .shared-page-eyebrow {
+    color: #a9c4ff;
+  }
+
+  .privacy-policy-document .policy a.google-policy-link,
+  .privacy-policy-document .policy a.google-policy-link:hover {
+    color: #a9c4ff;
+  }
+}
