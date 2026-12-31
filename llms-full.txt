@@ -55,7 +55,7 @@ An unlisted address is not proof that the device is offline. The host could be p
 
 ## Automatic gateway diagnostics
 
-After local IP detection, a separate lightweight diagnostic probes likely gateway addresses over HTTP port 80. Candidates include the detected subnet's .1 address and common private gateway addresses: 192.168.0.1, 192.168.1.1, 192.168.2.1, 10.0.0.1, 10.0.1.1 and 172.16.0.1. Each diagnostic request uses a 1,200 ms timeout.
+After local IP detection, a separate lightweight diagnostic probes likely gateway addresses over HTTP port 80. Candidates include the detected subnet's .1 address and common private gateway addresses: 192.168.0.1, 192.168.1.1, 192.168.2.1, 10.0.0.1, 10.0.1.1 and 172.16.0.1. Each diagnostic request uses a 1,200 ms timeout and does not follow HTTP redirects to another destination.
 
 This diagnostic may contact addresses outside the user's selected host range. It is a best-effort hint, not a guarantee of router identity or availability.
 
