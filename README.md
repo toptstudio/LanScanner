@@ -26,6 +26,8 @@ LanScanner uses browser HTTP requests on port 80. Cross-origin browser requests 
 
 A separate lightweight gateway diagnostic may check likely gateway addresses. Results are a best-effort snapshot and can change with browser permissions, network conditions, firewalls, host sleep states and router settings.
 
+The scanner currently requires an active network connection. It does not provide a guaranteed offline app shell.
+
 ## What LanScanner does not do
 
 - It is not a general TCP or UDP port scanner.
