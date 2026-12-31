@@ -210,3 +210,22 @@ html[data-theme="dark"] .brand-name {
 html[data-theme="dark"] .brand-by {
   color: var(--text-muted);
 }
+
+
+.privacy-policy-document .policy h2 {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+}
+
+.privacy-policy-document .policy h2::before {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  grid-row: 1;
+  width: 26px;
+  height: 26px;
+  margin: 1px 0 0;
+  transform: none;
+}
