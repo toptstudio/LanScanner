@@ -231,6 +231,84 @@ html[data-theme="dark"] .brand-by {
 }
 
 
+
+
+.guide-contents {
+  --page-nav-icon-color: #7788a0;
+}
+
+.page-nav {
+  display: block;
+}
+
+.page-nav-summary {
+  display: none;
+}
+
+@media (max-width: 940px) {
+  .page-nav {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .page-nav-summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    padding: 6px 8px;
+    cursor: pointer;
+    list-style: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .page-nav-summary:focus-visible {
+    outline: 2px solid var(--focus, #4d7dce);
+    outline-offset: -2px;
+  }
+
+  .page-nav-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .page-nav-kicker {
+    color: var(--muted);
+    font-size: .67rem;
+    font-weight: 750;
+    letter-spacing: .045em;
+  }
+
+  .page-nav-current {
+    overflow: hidden;
+    color: var(--ink);
+    font-size: .76rem;
+    font-weight: 720;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-nav-summary svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    margin-left: auto;
+    color: var(--page-nav-icon-color, var(--muted, #7788a0));
+    transition: transform .16s;
+  }
+
+  .page-nav[open] .page-nav-summary svg {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-nav-summary svg {
+    transition: none;
+  }
+}
+
 .site-footer {
   padding: 25px 0 32px;
   border-top: 1px solid var(--line, #dfe5ed);
