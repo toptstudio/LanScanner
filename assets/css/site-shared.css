@@ -13,3 +13,14 @@
 .site-header .nav .theme-toggle[data-theme-mode="light"] [data-theme-icon="light"],
 .site-header .nav .theme-toggle[data-theme-mode="dark"] [data-theme-icon="dark"]{display:block}
 @media(max-width:700px){.site-header .nav .theme-toggle{width:39px;min-width:39px;min-height:39px;flex-basis:39px;padding:8px;margin-inline-start:8px}}
+
+/* Match privacy policy bullets and section numbering to the homepage guide. */
+.site-privacy .policy ul{display:block;margin-block:1rem 1.25rem;padding-inline-start:1.25rem;list-style:disc}
+.site-privacy .policy li{padding-inline-start:.125rem}
+.site-privacy .policy li::before{content:none}
+.site-privacy .policy li::marker{color:var(--site-accent)}
+.site-privacy .policy li+li{margin-block-start:.8rem}
+.site-privacy .guide-contents nav{counter-reset:guide-nav}
+.site-privacy .guide-contents a{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px;align-items:baseline}
+.site-privacy .guide-contents a::before{counter-increment:guide-nav;content:counter(guide-nav,decimal-leading-zero);color:inherit;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.67rem;font-weight:720;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+@media(max-width:940px){.site-privacy .guide-contents a{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:8px;align-items:center}}
