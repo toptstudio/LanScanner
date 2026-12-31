@@ -22,7 +22,7 @@ LanScanner is intended for troubleshooting on networks the user owns or is autho
 
 - Host checks run from the user's browser. Results and activity entries remain in page memory and are not uploaded to a LanScanner application server.
 - Local devices and network equipment receive the requests and may log them.
-- The combined homepage and privacy notice load Google advertising code. The separate scanner app does not.
+- The homepage loads Google advertising code. The privacy notice and scanner app do not.
 - A successful visit can cache the app shell for offline loading, but discovery still requires an active local network connection.
 - Browser permissions, WebRTC address privacy, mixed-content rules, firewalls, closed ports and Wi-Fi client isolation can affect detection.
 - LanScanner does not identify hostnames, device models or MAC addresses, and it does not test ports other than 80.
@@ -31,6 +31,6 @@ LanScanner is intended for troubleshooting on networks the user owns or is autho
 
 - [Homepage](https://lanscanner.toptstudio.xyz/): Overview, setup guide, result definitions, limitations and FAQs.
 - [Open scanner](https://lanscanner.toptstudio.xyz/app.html): Interactive browser-based IPv4 reachability checks.
-- [Privacy notice](https://lanscanner.toptstudio.xyz/#privacy-policy): Browser requests, page memory, offline cache, hosting and advertising.
+- [Privacy notice](https://lanscanner.toptstudio.xyz/privacy.html): Browser requests, page memory, offline cache, hosting and advertising.
 - [Source repository](https://github.com/toptstudio/LanScanner): Application source and project history.
 - [Topt Studio](https://toptstudio.xyz/): Publisher website.
