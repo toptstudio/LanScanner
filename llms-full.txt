@@ -14,7 +14,7 @@ Base URL: https://lanscanner.toptstudio.xyz/
 - Concise AI guide: https://lanscanner.toptstudio.xyz/llms.txt
 - Source repository: https://github.com/toptstudio/LanScanner
 - Project README: https://github.com/toptstudio/LanScanner/blob/LanScanner/README.md
-- Sitemap: https://lanscanner.toptstudio.xyz/sitemap.xml
+- Sitemap: https://lanscanner.toptstudio.xyz/sitemap
 - Robots policy: https://lanscanner.toptstudio.xyz/robots.txt
 - Publisher: https://toptstudio.xyz/
 - Contact: mailto:toptstudio@gmail.com
