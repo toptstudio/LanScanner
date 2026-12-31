@@ -1622,3 +1622,51 @@ body.site-home {
 .site-privacy .policy a:hover {
   color: var(--site-accent);
 }
+
+/* Homepage preview header colors adapt to the active color scheme. */
+.site-home {
+  --site-preview-topbar-bg: #e8eef6;
+  --site-preview-topbar-ink: #24364e;
+  --site-preview-topbar-muted: #5b6d83;
+  --site-preview-idle-bg: #f4f7fb;
+  --site-preview-idle-border: #c8d5e4;
+  --site-preview-idle-ink: #536981;
+  --site-preview-idle-dot: #8092a9;
+}
+
+.site-home .preview-topbar {
+  border-bottom: 1px solid var(--site-border);
+  background: var(--site-preview-topbar-bg);
+  color: var(--site-preview-topbar-ink);
+}
+
+.site-home .preview-app-brand strong {
+  color: var(--site-preview-topbar-ink);
+}
+
+.site-home .preview-app-brand small {
+  color: var(--site-preview-topbar-muted);
+}
+
+.site-home .preview-idle {
+  border-color: var(--site-preview-idle-border);
+  background: var(--site-preview-idle-bg);
+  color: var(--site-preview-idle-ink);
+}
+
+.site-home .preview-idle::before {
+  background: var(--site-preview-idle-dot);
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-home {
+    --site-preview-topbar-bg: #1b2b42;
+    --site-preview-topbar-ink: #edf4ff;
+    --site-preview-topbar-muted: #b5c4d8;
+    --site-preview-idle-bg: #24364e;
+    --site-preview-idle-border: #405876;
+    --site-preview-idle-ink: #d3deed;
+    --site-preview-idle-dot: #9bacc2;
+  }
+}
+
